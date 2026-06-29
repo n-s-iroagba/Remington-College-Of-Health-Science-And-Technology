@@ -1,0 +1,75 @@
+name: "🪐 agent: Deterministic SDLC Orchestrator"
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - ".agent/inputs.json"
+      - ".agent/dag_manifest.yaml"
+      - "services/**"
+      - "artifacts/**"
+  pull_request:
+    branches: [ "main" ]
+
+# Secure permissions: The Agent needs to write to /artifacts
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  orchestrate:
+    name: "Sync Reality"
+    runs-on: ubuntu-latest
+
+    # Environment variables for the airgapped engine
+    env:
+      ENGINE_IMAGE: software_development_pipeline_orchestrator:latest
+      LOG_LEVEL: INFO
+
+    steps:
+      - name: "Step 1: Checkout Project Repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Step 2: Pre-Flight Input Validation"
+        run: |
+          echo "[Protocol] Validating inputs.json against immutable schema..."
+          docker run --rm \
+            -v ${{ github.workspace }}:/software_development_pipeline_template \
+            -v ${{ github.workspace }}:/app/project_root \
+            -e PIPELINE_MODE=forward \
+            ${{ env.ENGINE_IMAGE }} \
+            python main.py validate --config /software_development_pipeline_template/.agent/inputs.json
+
+      - name: "Step 3: Execute Agentic Phase Gate"
+        id: run_engine
+        run: |
+          echo "[Protocol] Engaging agent Engine..."
+          docker run --rm \
+            -v ${{ github.workspace }}:/software_development_pipeline_template \
+            -v ${{ github.workspace }}:/app/project_root \
+            -e OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }} \
+            -e PIPELINE_MODE=forward \
+            -e PROJECT_ROOT=/app/project_root \
+            ${{ env.ENGINE_IMAGE }}
+
+      - name: "Step 4: Deposit Verified Artifacts"
+        if: success()
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "🤖 agent: update ISO-compliant artifacts (Phase Gate Sync)"
+          file_pattern: "artifacts/**/*.json lexicon/glossary.json"
+          commit_user_name: "agent Protocol Agent"
+          commit_user_email: "agent@agent.internal"
+
+      - name: "Step 5: Post-Action Integrity Audit"
+        if: always()
+        run: |
+          echo "[Protocol] Verifying Traceability Matrix (RTM) integrity..."
+          docker run --rm \
+            -v ${{ github.workspace }}:/software_development_pipeline_template \
+            -v ${{ github.workspace }}:/app/project_root \
+            -e PIPELINE_MODE=forward \
+            ${{ env.ENGINE_IMAGE }} \
+            python main.py validate

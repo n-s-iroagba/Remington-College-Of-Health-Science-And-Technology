@@ -1,0 +1,227 @@
+{
+  "project_metadata": {
+    "org_name": "AI Stock Brokerage Club",
+    "project_name": "AI-Driven Portfolio Management Demo",
+    "project_scope": "A high-fidelity brokerage demo application simulating an AI-powered stock brokerage experience. Features luxury-grade onboarding, automated AI Pilot insights, manual Admin-controlled wallet balance and trade adjustments, and secondary market access for pre-IPO shares. Onboarding uses cold-emailing campaigns, clean landing pages with testimonials, a 'Security First' section, and a fixed registration button. Registration includes purpose collection (Retirement, Luxury Purchase, Generational Wealth, Aggressive Growth), a Verification Trust Badge, and a 5% welcome bonus. The UI emulates top-tier brokerages, allowing US/Local stock searches and buy/sell actions queued for Admin execution. AI Pilot mode features transparent audit logs, dynamic rebalancing, and a sentiment analysis feed. The secondary market section offers pre-IPO allocations (e.g., SpaceX, Anthropic, Stripe) with a high-contrast dark theme. Real-time notifications and an activity feed keep users engaged. Trust-building protocols include periodically generated PDF Statements of Account, digital acceptance of an Investment Policy Statement (IPS), and Trade Rationales inputted by the Admin.",
+    "lifecycle_model": "Agile/Iterative Waterfall",
+    "regulatory_domain": "Finance",
+    "regulatory_frameworks": [
+      "FINRA",
+      "SEC"
+    ],
+    "mandatory_compliance_standards": [
+      "ISO 27001",
+      "ISO 29148",
+      "WCAG 2.1 AA"
+    ],
+    "project_domain": "web"
+  },
+  "governance_and_planning": {
+    "stakeholder_list": [
+      {
+        "name": "Investor",
+        "role": "End User",
+        "authority_tier": 3
+      },
+      {
+        "name": "Admin",
+        "role": "System Owner and Operator",
+        "authority_tier": 1
+      }
+    ],
+    "stakeholder_priorities": {
+      "Investor": "Exclusivity, status, platform stability, and clear explanations for AI decisions.",
+      "Admin": "Full control over transaction verification, user wallets, and manual trade execution."
+    },
+    "acceptance_criteria_preferences": {
+      "performance": "Handles concurrent demo traffic smoothly.",
+      "security": "Ensures admin controls are properly authenticated and non-bypassable."
+    },
+    "budget_envelope": 50000,
+    "risk_appetite": "Very low tolerance for security breaches, user data leaks, and wallet balance discrepancy. Built with trust-building protocols (PDF statements, digital signatures, live verification) to counter user skepticism.",
+    "risk_taxonomy": {
+      "Skepticism": "Investor doubts platform credibility or AI autonomy.",
+      "Unauthorized Access": "Malicious actors accessing admin controls."
+    },
+    "risk_tolerance": {
+      "skepticism_mitigation": "Solved via direct concierge chat, trade rationales, and official-looking PDF statements."
+    },
+    "ccb_members": [
+      "Admin",
+      "Lead Developer",
+      "Product Manager"
+    ],
+    "qa_lead": "Admin"
+  },
+  "operational_concept": {
+    "mission_objectives": "To showcase a luxury-themed, AI-assisted stock brokerage experience that converts fear of loss into status-driven calculated ambition using a hybrid of real and simulated features.",
+    "user_classes": [
+      "Admin",
+      "Investor"
+    ],
+    "operational_scenarios": [
+      {
+        "name": "Marketing Hook and Onboarding Journey",
+        "user_class": "Investor",
+        "type": "Normal"
+      },
+      {
+        "name": "Registration, Purpose Collection, and Welcome Bonus",
+        "user_class": "Investor",
+        "type": "Normal"
+      },
+      {
+        "name": "AI Pilot Mode, Audit Logs, and Sentiment Feed",
+        "user_class": "Investor",
+        "type": "Normal"
+      },
+      {
+        "name": "Secondary Market pre-IPO Lounge Access",
+        "user_class": "Investor",
+        "type": "Normal"
+      },
+      {
+        "name": "Manual Wallet Funding and Deposit Verification",
+        "user_class": "Admin",
+        "type": "Normal"
+      },
+      {
+        "name": "Manual Trade Execution and Rationale Injection",
+        "user_class": "Admin",
+        "type": "Normal"
+      },
+      {
+        "name": "Account Status and KYC Badge Updates",
+        "user_class": "Admin",
+        "type": "Normal"
+      },
+      {
+        "name": "Home Dashboard Overview",
+        "user_class": "Investor",
+        "type": "Normal"
+      },
+      {
+        "name": "Simulated Portfolio Asset Management (CRUD)",
+        "user_class": "Investor",
+        "type": "Normal"
+      },
+      {
+        "name": "Investor Wallet Funding & Deposit Request",
+        "user_class": "Investor",
+        "type": "Normal"
+      }
+    ],
+    "operational_constraints": "Backend execution, trade fulfillment, and account verification are handled manually by the Admin to ensure complete control over the user experience."
+  },
+  "technical_constraints": {
+    "system_boundary": "Public-facing Web Application and Private API Service",
+    "software_boundary": "Containerized Docker Deployments",
+    "attack_surface": "Public SPA client routes and Express REST API endpoints",
+    "threat_actor_profiles": [
+      "Script Kiddie",
+      "Malicious User"
+    ],
+    "security_objectives": [
+      "Stateless JWT Session Management",
+      "Tamper-Evident Admin Log Audits",
+      "Secure API Payload Validations",
+      "Admin Verification of all wallet deposits and transactions"
+    ],
+    "performance_targets": {
+      "latency": "300ms p95",
+      "availability": "99.9%",
+      "concurrency": "100 concurrent users"
+    },
+    "data_residency": "US East (N. Virginia)",
+    "technology_preference": {
+      "language": "TypeScript / JavaScript",
+      "runtime": "Node.js (Express) / Next.js",
+      "iac_tooling": "Docker"
+    },
+    "decomposition_preference": "microservices",
+    "service_decomposition": [
+      {
+        "name": "client",
+        "type": "presentation",
+        "description": "Next.js web client"
+      },
+      {
+        "name": "server",
+        "type": "non-presentation",
+        "description": "Express backend server"
+      }
+    ]
+  },
+  "design_specifications": {
+    "brand_guidelines": {
+      "theme": "High-contrast dark-themed UI to convey luxury and exclusivity, with soft blue tones for risk indicators/AI Safety Guards.",
+      "emotional_design_map": [
+        {
+          "current_emotion": "Fear of Loss",
+          "target_emotion": "Security & Confidence",
+          "application_strategy": "Use of soft blue tones and 'AI Safety Guards' indicators that explain risk mitigation."
+        },
+        {
+          "current_emotion": "FOMO (Pre-IPO)",
+          "target_emotion": "Exclusivity & Status",
+          "application_strategy": "Limited-time 'allocations' for pre-IPO stocks and 'Invite Only' tags on specific assets."
+        },
+        {
+          "current_emotion": "Overwhelm",
+          "target_emotion": "Clarity & Empowerment",
+          "application_strategy": "Removing technical jargon; using AI-summarized 'Why this matters' snippets for every trade."
+        },
+        {
+          "current_emotion": "Greed/Urgency",
+          "target_emotion": "Calculated Ambition",
+          "application_strategy": "The 5% welcome bonus visual progress bar, showing how much 'extra' wealth is being generated."
+        }
+      ]
+    },
+    "accessibility_target": "WCAG 2.1 AA",
+    "component_library": "TailwindCSS + Radix UI",
+    "identity_provider": "Custom JWT implementation",
+    "mfa_requirements": {
+      "type": "TOTP"
+    },
+    "log_storage_target": "Relational AuditLog Table",
+    "tamper_evidence_level": "SHA-256 HMAC Webhook Signatures",
+    "api_style": "RESTful JSON",
+    "versioning_scheme": "Semantic Versioning",
+    "auth_mechanism": "Bearer Token Authorization",
+    "normalisation_preference": "3NF for RDBMS",
+    "naming_conventions": "camelCase",
+    "role_definitions": {
+      "Admin": "Full control over all user accounts, wallet adjustments, and trade execution. Manages payment details (bank/crypto) and direct customer messaging.",
+      "Investor": "Emulates luxury brokerage interaction. Performs portfolio configuration, simulated trades, pre-IPO purchases, and chats with concierge support."
+    },
+    "permission_matrix": {
+      "Investor": [
+        "read:portfolio",
+        "write:portfolio",
+        "read:price_feed",
+        "write:chat",
+        "read:statements"
+      ],
+      "Admin": [
+        "read:all_accounts",
+        "write:balances",
+        "write:trades",
+        "write:chat",
+        "write:alerts"
+      ]
+    }
+  },
+  "execution_and_maintenance": {
+    "team_size": 1,
+    "iteration_length": "2 weeks",
+    "style_guide": "ESLint + Prettier",
+    "test_framework": "Jest / Cypress",
+    "documentation_platform": "Markdown"
+  },
+  "lifecycle_exit": {
+    "cutover_date": "2026-09-01",
+    "data_destruction_standard": "DoD 5220.22-M",
+    "data_hold_requirements": "5 years audit retention"
+  }
+}

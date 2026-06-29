@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  orchestrator:
+    image: software_development_pipeline_orchestrator:latest
+    environment:
+      # Pipeline control
+      - PIPELINE_MODE=${PIPELINE_MODE:-forward}
+      - AUTO_APPROVE=${AUTO_APPROVE:-0}
+      - PROJECT_ROOT=/app/project_root
+      # LLM provider configuration
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o}
+      - LLM_TEMPERATURE=${LLM_TEMPERATURE:-0.0}
+      # API keys (set at least one for automated mode; leave all unset for Antigravity/bypass)
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      # Google Stitch MCP integration (optional)
+      - STITCH_MCP_URL=${STITCH_MCP_URL:-}
+      - STITCH_MCP_API_KEY=${STITCH_MCP_API_KEY:-}
+    volumes:
+      # Mount the entire template directory
+      # The engine expects /software_development_pipeline_template/artifacts and /software_development_pipeline_template/lexicon
+      - .:/software_development_pipeline_template
+      # Also mount it to /app/project_root so the 'projectize' skill can write code
+      # For reverse mode, override this with the target codebase path:
+      #   PROJECT_ROOT_HOST=/path/to/codebase docker-compose up
+      - ${PROJECT_ROOT_HOST:-.}:/app/project_root
+    stdin_open: true
+    tty: true

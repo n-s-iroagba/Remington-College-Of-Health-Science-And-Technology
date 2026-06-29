@@ -1,0 +1,523 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "agent Global Inputs Schema (Full)",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "project_metadata",
+        "governance_and_planning",
+        "operational_concept",
+        "technical_constraints",
+        "design_specifications",
+        "execution_and_maintenance",
+        "lifecycle_exit"
+    ],
+    "properties": {
+        "project_metadata": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "org_name",
+                "project_name",
+                "project_scope",
+                "regulatory_frameworks"
+            ],
+            "properties": {
+                "org_name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "project_name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "project_scope": {
+                    "type": "string",
+                    "minLength": 10
+                },
+                "lifecycle_model": {
+                    "type": "string",
+                    "default": "V-Model Waterfall"
+                },
+                "regulatory_domain": {
+                    "type": "string"
+                },
+                "project_domain": {
+                    "type": "string",
+                    "enum": ["web", "mobile", "iot", "embedded systems", "desktop", "system"]
+                },
+                "regulatory_frameworks": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1
+                },
+                "mandatory_compliance_standards": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "governance_and_planning": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "stakeholder_list",
+                "budget_envelope",
+                "risk_appetite",
+                "ccb_members",
+                "qa_lead"
+            ],
+            "properties": {
+                "stakeholder_list": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "name",
+                            "role",
+                            "authority_tier"
+                        ],
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "role": {
+                                "type": "string"
+                            },
+                            "authority_tier": {
+                                "type": "integer",
+                                "enum": [
+                                    1,
+                                    2,
+                                    3
+                                ]
+                            }
+                        }
+                    }
+                },
+                "stakeholder_priorities": {
+                    "type": "object"
+                },
+                "acceptance_criteria_preferences": {
+                    "type": "object"
+                },
+                "team_structure": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "team": {
+                                "type": "string"
+                            },
+                            "roles": {
+                                "type": "string"
+                            },
+                            "reporting_line": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "budget_envelope": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "schedule_constraints": {
+                    "type": "string"
+                },
+                "risk_appetite": {
+                    "type": "string",
+                    "minLength": 5
+                },
+                "risk_tolerance": {
+                    "type": "object"
+                },
+                "risk_taxonomy": {
+                    "type": "object"
+                },
+                "risk_owners": {
+                    "type": "object"
+                },
+                "vcs_system": {
+                    "type": "string"
+                },
+                "branching_strategy": {
+                    "type": "string"
+                },
+                "ccb_members": {
+                    "type": "array",
+                    "minItems": 3
+                },
+                "storage_location": {
+                    "type": "string"
+                },
+                "access_control_rules": {
+                    "type": "object"
+                },
+                "audit_frequency": {
+                    "type": "string"
+                },
+                "quality_thresholds": {
+                    "type": "object"
+                },
+                "qa_lead": {
+                    "type": "string"
+                },
+                "kpi_targets": {
+                    "type": "object"
+                },
+                "reporting_cadence": {
+                    "type": "string"
+                },
+                "metrics_tooling": {
+                    "type": "string"
+                },
+                "ivv_team": {
+                    "type": "array"
+                },
+                "ivv_funding": {
+                    "type": "string"
+                },
+                "ivv_reporting_line": {
+                    "type": "string"
+                },
+                "decision_authority_levels": {
+                    "type": "object"
+                },
+                "trade_study_criteria": {
+                    "type": "object"
+                },
+                "adr_tooling": {
+                    "type": "string"
+                }
+            }
+        },
+        "operational_concept": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "mission_objectives",
+                "user_classes"
+            ],
+            "properties": {
+                "mission_objectives": {
+                    "type": "string"
+                },
+                "user_classes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "operational_scenarios": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "user_class": {
+                                "type": "string"
+                            },
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "Normal",
+                                    "Off-Nominal",
+                                    "Emergency"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "operational_constraints": {
+                    "type": "string"
+                },
+                "as_is_description": {
+                    "type": "string"
+                },
+                "external_systems": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "owner": {
+                                "type": "string"
+                            },
+                            "interaction": {
+                                "type": "string"
+                            },
+                            "data": {
+                                "type": "string"
+                            },
+                            "protocol": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "technical_constraints": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "system_boundary",
+                "technology_preference",
+                "performance_targets"
+            ],
+            "properties": {
+                "system_boundary": {
+                    "type": "string"
+                },
+                "software_boundary": {
+                    "type": "string"
+                },
+                "attack_surface": {
+                    "type": "string"
+                },
+                "threat_actor_profiles": {
+                    "type": "array"
+                },
+                "security_objectives": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "performance_targets": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "latency": {
+                            "type": "string"
+                        },
+                        "availability": {
+                            "type": "string"
+                        },
+                        "concurrency": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "data_residency": {
+                    "type": "string"
+                },
+                "technology_preference": {
+                    "type": "object",
+                    "properties": {
+                        "language": {
+                            "type": "string"
+                        },
+                        "runtime": {
+                            "type": "string"
+                        },
+                        "iac_tooling": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "technology_constraints": {
+                    "type": "array"
+                },
+                "existing_interface_definitions": {
+                    "type": "array"
+                },
+                "decomposition_preference": {
+                    "type": "string"
+                },
+                "service_decomposition": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["name", "type"],
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "type": {
+                                "type": "string",
+                                "enum": ["presentation", "non-presentation"],
+                                "description": "Presentation services process UI/UX docs, non-presentation bypass them."
+                            },
+                            "description": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "deployment_model": {
+                    "type": "string"
+                },
+                "licensing_constraints": {
+                    "type": "array"
+                },
+                "existing_technology": {
+                    "type": "array"
+                }
+            }
+        },
+        "design_specifications": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "brand_guidelines": {
+                    "type": "object"
+                },
+                "accessibility_target": {
+                    "type": "string"
+                },
+                "target_devices": {
+                    "type": "array"
+                },
+                "component_library": {
+                    "type": "string"
+                },
+                "role_definitions": {
+                    "type": "object"
+                },
+                "permission_matrix": {
+                    "type": "object"
+                },
+                "identity_provider": {
+                    "type": "string"
+                },
+                "mfa_requirements": {
+                    "type": "object"
+                },
+                "log_storage_target": {
+                    "type": "string"
+                },
+                "tamper_evidence_level": {
+                    "type": "string"
+                },
+                "api_style": {
+                    "type": "string"
+                },
+                "versioning_scheme": {
+                    "type": "string"
+                },
+                "auth_mechanism": {
+                    "type": "string"
+                },
+                "sdk_target_languages": {
+                    "type": "array"
+                },
+                "developer_portal_requirements": {
+                    "type": "string"
+                },
+                "sandbox_requirements": {
+                    "type": "string"
+                },
+                "normalisation_preference": {
+                    "type": "string"
+                },
+                "naming_conventions": {
+                    "type": "string"
+                },
+                "partitioning_strategy": {
+                    "type": "string"
+                }
+            }
+        },
+        "execution_and_maintenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "team_size": {
+                    "type": "integer"
+                },
+                "iteration_length": {
+                    "type": "string"
+                },
+                "skill_availability": {
+                    "type": "object"
+                },
+                "style_guide": {
+                    "type": "string"
+                },
+                "complexity_limit": {
+                    "type": "integer"
+                },
+                "length_limits": {
+                    "type": "object"
+                },
+                "hook_enforcement_level": {
+                    "type": "string"
+                },
+                "coverage_target": {
+                    "type": "object"
+                },
+                "test_framework": {
+                    "type": "string"
+                },
+                "seed_volume": {
+                    "type": "object"
+                },
+                "anonymisation_requirements": {
+                    "type": "object"
+                },
+                "oncall_rotation": {
+                    "type": "string"
+                },
+                "escalation_contacts": {
+                    "type": "object"
+                },
+                "sla_breach_thresholds": {
+                    "type": "object"
+                },
+                "audience_types": {
+                    "type": "array"
+                },
+                "documentation_platform": {
+                    "type": "string"
+                },
+                "patch_sla": {
+                    "type": "object"
+                },
+                "maintenance_team": {
+                    "type": "array"
+                }
+            }
+        },
+        "lifecycle_exit": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "deployment_authority": {
+                    "type": "string"
+                },
+                "cutover_date": {
+                    "type": "string"
+                },
+                "rollback_window": {
+                    "type": "string"
+                },
+                "validation_authorities": {
+                    "type": "array"
+                },
+                "decommission_date": {
+                    "type": "string"
+                },
+                "data_destruction_standard": {
+                    "type": "string"
+                },
+                "data_hold_requirements": {
+                    "type": "string"
+                },
+                "contract_termination_obligations": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
