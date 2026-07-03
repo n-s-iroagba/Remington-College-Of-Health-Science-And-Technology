@@ -1,0 +1,206 @@
+{
+  "artifact_id": 5,
+  "artifact_title": "Quality Assurance Plan (QAP)",
+  "standard": "ISO 15288 \u00a76.3.7 | IEEE 730",
+  "document_version": "1.0",
+  "project": "Remington Admissions Portal",
+  "organization": "Remington College of Health Science and Technology",
+  "release_date": "2026-09-01",
+  "1_scope": {
+    "1_1_identification": "Quality Assurance Plan v1.0 \u2014 Remington Admissions Portal | Remington College of Health Science and Technology | Release Date: 2026-09-01. This plan governs all QA activities for the project.",
+    "1_2_document_overview": "This QAP defines the quality standards, reviews, audits, and automated test pipelines required to ensure that the Remington Admissions Portal meets its functional and non-functional requirements. Audience: Head of ICT (SE Lead), System Admin, and development team.",
+    "1_3_system_overview": "The Remington Admissions Portal processes critical financial transactions and sensitive PII. Given the high fraud risk in student admissions, this plan establishes strict quality gates, test coverage targets, and vulnerability screening to guarantee system integrity."
+  },
+  "2_referenced_documents": [
+    "IEEE 730-2014 \u2014 Standard for Software Quality Assurance Processes",
+    "ISO 15288 \u00a76.3.7 \u2014 Quality Assurance Process",
+    "ISO/IEC 25010 \u2014 System and Software Quality Models",
+    "Upstream SEMP (Doc 01)",
+    "Upstream ISMS (Doc 02)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, Remington College has no formal QA plan or automated testing. Software changes are deployed directly to production and manually verified by users, resulting in frequent regressions.",
+    "3_2_operational_policies_and_constraints": "Constraints: Budget ceiling of \u20a66,000,000 NGN. Implementation team of 2 developers. 100% compliance with NDPR and NUC requirements. Zero critical vulnerabilities permitted in production.",
+    "3_3_description_of_current_system_or_situation": "The current state is characterized by manual testing on local developer environments. There is no central tracking of defects or regression test history.",
+    "3_4_modes_of_operation_for_current_system": "QA operates reactively. Defects are reported by end users after release and patched without regression testing.",
+    "3_5_operational_environment": "No isolated testing environment or automated testing pipeline exists.",
+    "3_6_support_environment": "Basic unit testing tools are installed on developer machines but are not integrated into a continuous integration system.",
+    "3_7_deficiencies_and_limitations": "Lack of automated test coverage, no static analysis for security vulnerabilities, absent defect lifecycle tracking, and zero regression testing."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Manual testing fails to catch payment spoofing and score manipulation vulnerabilities. A structured QAP with automated checks is essential to satisfy IEEE 730 and secure the admissions platform.",
+    "4_2_description_of_desired_changes": "Establish an automated CI testing pipeline. Enforce a minimum 80% code coverage threshold. Implement static application security testing (SAST). Define a defect lifecycle and resolution SLAs.",
+    "4_3_priorities_among_changes": "Essential: CI test pipeline, 80% coverage check, SAST security scan, and defect SLA tracking. Desirable: E2E UI testing. Optional: automated load testing.",
+    "4_4_changes_considered_but_not_included": "100% code coverage was considered but rejected because it would delay the 2-person team's schedule without proportional quality improvements. Manual-only QA was rejected as non-scalable.",
+    "4_5_assumptions_and_constraints": "CI pipeline must pass successfully before code is merged. Any SAST security issue marked as Critical or High blocks release deployment."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: Ensure all releases are free of functional defects and security gaps. Objective: Zero unresolved Critical or High defects in production.",
+    "5_2_operational_policies_and_constraints": "Every pull request must pass the automated CI pipeline. Code coverage under 80% fails the build. Any Critical/High SAST finding fails the build.",
+    "5_3_description_of_the_proposed_system": "Quality Gate Stack: (1) Unit Tests (Jest), (2) Integration Tests, (3) Static Analysis (ESLint/SonarQube), (4) Security Scans (Snyk). Defect status flow: Open \u2192 In Progress \u2192 Fixed \u2192 Verified \u2192 Closed.",
+    "5_4_operational_environment": "GitHub Actions CI pipeline. Isolated staging environment matching production for validation testing.",
+    "5_5_support_environment": "The Head of ICT acts as the QA Lead. Defects are logged and tracked with strict resolution timelines.",
+    "5_6_modes_of_operation": "Continuous: automated unit tests run on every branch push. Pre-release: full integration and SAST suites. Release: deployment smoke tests.",
+    "5_7_operational_features": "Key features: automated test runners, coverage gatekeepers, vulnerability blockers, defect SLA tracking, and V-Model trace checks."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "CI Quality Gate \u2014 Pull Request Quality Check",
+      "6_x_1_scenarios_scenario_details": "A developer submits a pull request containing changes to the user registration controller. The CI pipeline must run unit tests, check coverage, and verify security.",
+      "6_x_2_interactions": "PR submitted \u2192 CI triggers \u2192 Unit tests execute \u2192 Code coverage calculated \u2192 SAST scans code \u2192 All pass \u2192 PR marked green for review.",
+      "6_x_3_capabilities": "System must run all tests, calculate line coverage, detect vulnerable packages, and fail the PR if coverage is below 80%.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "Developer submitting a feature, expecting a quick build result."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "Clear, fast feedback from the CI pipeline helps developers fix coverage or security issues before review, reducing friction."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Developer pushes code and opens a pull request targeting the develop branch.",
+          "system_response": "CI pipeline triggers and starts running the test suite.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Executes all unit tests and calculates code coverage percentage.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Runs SAST security scanning to check for vulnerabilities and hardcoded secrets.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 4,
+          "actor": "System",
+          "action": "Confirms coverage is 84% and SAST finds 0 issues, marking the quality gate as passed.",
+          "system_response": "PR updated with a green checkmark and 'Quality Gate Passed' status.",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "user_error",
+          "trigger_description": "New controller lacks unit tests, dropping total coverage to 77%.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Fails the build and comments on the PR: 'Coverage failed: 77% (required 80%).'",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "User",
+              "action": "Developer adds unit tests for the new controller and pushes the commit.",
+              "system_response": "CI pipeline triggers, passes test execution, and measures 81% coverage.",
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "Rejoins at Step 3",
+          "emotion_impact": "frustrated \u2192 reassured by automated coverage reports specifying untested files"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Code merges require successful CI status. Test creation is a mandatory part of feature work. Security issues block deployments.",
+    "7_2_organizational_impacts": "Head of ICT acts as the QA Lead. Developers must include test files in their PRs. Defect SLAs are monitored and reported.",
+    "7_3_impacts_during_development": "Developers must write tests concurrently with features. Linting and local testing are encouraged before committing code."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Catches bugs early when they are cheapest to fix. Enforces security standards before deployment. Minimizes regression risk.",
+    "8_2_summary_of_disadvantages_and_limitations": "Writing tests increases initial feature time. Mocking external services (Paystack, Cloudinary) requires test maintenance.",
+    "8_3_alternatives_and_trade_offs_considered": "Manual testing was rejected because it is slow and cannot verify webhook security. A 100% coverage goal was rejected as it would slow down delivery for a small team."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "QAP",
+        "definition": "Quality Assurance Plan"
+      },
+      {
+        "acronym": "CI",
+        "definition": "Continuous Integration"
+      },
+      {
+        "acronym": "SAST",
+        "definition": "Static Application Security Testing"
+      },
+      {
+        "acronym": "SLA",
+        "definition": "Service Level Agreement"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Quality Gate",
+        "definition": "A mandatory automated check that blocks code integration if quality criteria are not met."
+      },
+      {
+        "term": "Defect SLA",
+        "definition": "The agreed timeframe within which a reported software issue must be fixed based on its severity."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track defect escape rate to monitor QA pipeline efficiency.",
+        "metric_to_track": "Percentage of defects discovered in production vs staging."
+      },
+      {
+        "objective": "Measure testing velocity to prevent build bottlenecks.",
+        "metric_to_track": "Average execution time of the CI test suite."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 0,
+      "peak_traffic_hours_description": "N/A \u2014 internal quality assurance plan.",
+      "peak_traffic_percentage_of_daily": 0,
+      "average_session_duration_minutes": 0,
+      "average_requests_per_user_per_minute": 0
+    }
+  },
+  "items": [
+    {
+      "id": "QAP-001",
+      "parent_id": null,
+      "title": "Code Coverage Gate Policy",
+      "description": "Enforce a minimum of 80% line and branch coverage for all production source code, monitored and blocked by the CI pipeline.",
+      "rationale": "IEEE 730 requires defined, measurable quality metrics to ensure test completeness.",
+      "validation": {
+        "test_case": "Decrease coverage to 79% in a test pull request and verify that the build is rejected.",
+        "expected_result": "CI pipeline fails with code coverage error. Merge button is blocked in GitHub."
+      }
+    },
+    {
+      "id": "QAP-002",
+      "parent_id": "SEMP-001",
+      "title": "Defect Classification and Resolution SLA",
+      "description": "Establish defect levels: Critical (system down, payment failure \u2014 fix in 4 hrs), High (feature broken, e.g. admission upload \u2014 fix in 24 hrs), Medium (minor feature broken \u2014 fix in 5 days), Low (cosmetic issues \u2014 fix in 30 days).",
+      "rationale": "IEEE 730 requires a formal defect tracking and management strategy with remediation targets.",
+      "validation": {
+        "test_case": "Log a Critical defect ticket and verify that alerts are sent to the Head of ICT and the SLA timer starts.",
+        "expected_result": "On-call alert triggers. Ticket is logged with a 4-hour countdown."
+      }
+    }
+  ]
+}

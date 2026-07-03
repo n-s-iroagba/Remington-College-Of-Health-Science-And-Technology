@@ -1,0 +1,206 @@
+{
+  "artifact_id": 6,
+  "artifact_title": "Measurement and Metrics Plan",
+  "standard": "ISO 15288 \u00a76.3.4 | ISO 15939",
+  "document_version": "1.0",
+  "project": "Remington Admissions Portal",
+  "organization": "Remington College of Health Science and Technology",
+  "release_date": "2026-09-01",
+  "1_scope": {
+    "1_1_identification": "Measurement and Metrics Plan v1.0 \u2014 Remington Admissions Portal | Remington College of Health Science and Technology | Release Date: 2026-09-01. This plan defines the metric collection and monitoring framework.",
+    "1_2_document_overview": "This plan establishes all measurable indicators used to assess the health of the project, performance of the systems engineering process, stability of the portal, and business objectives. Audience: Head of ICT (SE Lead), System Admin, and development team.",
+    "1_3_system_overview": "The Remington Admissions Portal requires continuous performance and security monitoring. This plan aligns measurement objectives with operational targets: 300ms p95 latency, 99.5% uptime during application windows, and supporting 500 concurrent applicants."
+  },
+  "2_referenced_documents": [
+    "ISO 15939:2007 \u2014 Software Measurement Process",
+    "ISO 15288 \u00a76.3.4 \u2014 Measurement Process",
+    "ISO/IEC 25010 \u2014 Quality Model Characteristics",
+    "Upstream SEMP (Doc 01)",
+    "Upstream QAP (Doc 05)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, Remington College has no system telemetry or analytics collection. Performance degradation, database lockups, and transaction failures are undetected until reported by applicants.",
+    "3_2_operational_policies_and_constraints": "Constraints: Budget ceiling of \u20a66,000,000 NGN. Metrics data must comply with NDPR data privacy limits (no PII in logs). Storage footprint must not exceed 5% of host capacity.",
+    "3_3_description_of_current_system_or_situation": "The current state offers no visibility. There are no performance baselines, no error-rate logging, and no payment funnel dashboards.",
+    "3_4_modes_of_operation_for_current_system": "Measurement is reactive. The team manually parses text logs on production servers only after critical incidents are reported.",
+    "3_5_operational_environment": "No monitoring dashboard, APM agent, or structured metric storage exists.",
+    "3_6_support_environment": "No metric aggregation tools are currently configured for the application.",
+    "3_7_deficiencies_and_limitations": "Lack of response time tracking, no uptime alerts, absent payment webhook tracking, and no insight into database connection pools under load."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Objective data is required to verify compliance with the 300ms latency SLA, 99.5% uptime SLA, and 500 concurrent user limit. An automated measurement plan is necessary to satisfy ISO 15939.",
+    "4_2_description_of_desired_changes": "Integrate OpenTelemetry instrumentation. Set up central metrics collection. Establish dashboards for latency, error rates, and system load. Create alerts for SLA breaches.",
+    "4_3_priorities_among_changes": "Essential: Latency tracking (p95), availability monitoring, Paystack webhook status, and error rate alerting. Desirable: database pool metrics. Optional: application funnel analytics.",
+    "4_4_changes_considered_but_not_included": "A full, enterprise-grade APM SaaS platform was considered but rejected due to high recurring cost exceeding the \u20a66,000,000 NGN budget. Lightweight Prometheus/Grafana inside Docker is selected.",
+    "4_5_assumptions_and_constraints": "No PII (such as applicant names, emails, or phone numbers) is written to logs or metrics. Metrics collection must not add more than 5ms overhead to API routes."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: Provide real-time operational and business metrics to support decision-making, detect platform failures immediately, and verify SLA achievements.",
+    "5_2_operational_policies_and_constraints": "System metrics must be checked every minute. Alerts for p95 latency > 300ms or error rate > 1% must notify the on-call team within 5 minutes.",
+    "5_3_description_of_the_proposed_system": "Three Category Framework: (1) System Performance (p95 latency, uptime, CPU/RAM, DB connection pool), (2) Security & Audit (failed logins, signature validation failures), (3) Business Analytics (completed applications, successful Paystack payments, webhook delivery success).",
+    "5_4_operational_environment": "Prometheus for metric collection. Grafana for dashboard visualizations. Winston/Morgan for structured JSON logging. Run inside Docker Compose.",
+    "5_5_support_environment": "Head of ICT maintains the Grafana dashboard. System Admin reviews metrics weekly. Alerting is managed via email and webhook notifications.",
+    "5_6_modes_of_operation": "Testing Mode: load test verification against 500 concurrent applicants baseline. Normal Mode: real-time system monitoring. Peak Mode: application windows tracking.",
+    "5_7_operational_features": "Key features: OpenTelemetry middleware, automated threshold alerts, custom dashboards, database query duration monitoring, and Paystack webhook status tracking."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "SLA Breach Alert \u2014 API Response Time Threshold Exceeded",
+      "6_x_1_scenarios_scenario_details": "The p95 response time of the API exceeds 300ms during the final day of the application window. The system must trigger an alert to prevent downtime.",
+      "6_x_2_interactions": "Prometheus scrapes metrics \u2192 Latency exceeds 300ms threshold for 5 mins \u2192 Alertmanager fires alert \u2192 Webhook dispatches to System Admin \u2192 DB index issue resolved \u2192 Metrics normalize.",
+      "6_x_3_capabilities": "APM must detect SLA breach within 5 minutes. The System Admin must be alerted within 2 minutes of detection.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "System Admin on monitoring rotation, system running within normal boundaries."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "Automated alerting detects degradation before users complain, allowing the System Admin to take quick action."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System",
+          "action": "Prometheus detects p95 API response time has been 380ms for 5 consecutive minutes.",
+          "system_response": "Triggers an active alert state in Alertmanager.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Alertmanager sends alert to System Admin's mobile notification app and email.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "User",
+          "action": "System Admin reviews the dashboard and identifies a lock contention on the Application table.",
+          "system_response": "Dashboard displays a direct correlation between database locks and response latency.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 4,
+          "actor": "User",
+          "action": "System Admin adjusts DB connection pool size. Latency drops back to 120ms.",
+          "system_response": "Alert status changes to resolved. Alertmanager sends resolution confirmation.",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Notification delivery fails due to external network outage.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Alertmanager retries delivery and routes alert to the Head of ICT via backup email server.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Displays active alert in the local dashboard UI header.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "Rejoins at Step 3",
+          "emotion_impact": "frustrated \u2192 reassured by multi-channel alert fallback and local UI dashboard indicator"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "API performance is verified continuously. Production issues are immediately visible. SLA compliance data is recorded for audit reviews.",
+    "7_2_organizational_impacts": "System Admin manages the metrics stack. On-call responsibilities are formal. Weekly system metrics reports are delivered to the Head of ICT.",
+    "7_3_impacts_during_development": "Developers must include OpenTelemetry instrumentation in all new API routes. Code changes must not degrade route performance."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Ensures the 300ms SLA is met. Detects payment reconciliation issues in real-time. Docker-hosted tools keep costs low.",
+    "8_2_summary_of_disadvantages_and_limitations": "Adds small footprint to host resources. Dashboard design requires manual setup.",
+    "8_3_alternatives_and_trade_offs_considered": "SaaS monitoring was rejected due to strict budget constraints. Local Prometheus and Grafana were selected to provide premium observability within the \u20a66,000,000 NGN envelope."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "APM",
+        "definition": "Application Performance Monitoring"
+      },
+      {
+        "acronym": "SLA",
+        "definition": "Service Level Agreement"
+      },
+      {
+        "acronym": "p95",
+        "definition": "95th Percentile"
+      },
+      {
+        "acronym": "PII",
+        "definition": "Personally Identifiable Information"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Prometheus",
+        "definition": "An open-source systems monitoring and alerting toolkit."
+      },
+      {
+        "term": "Grafana",
+        "definition": "An open-source visualization and analytics software."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Verify API response latency meets SLA target.",
+        "metric_to_track": "p95 response time for all /api endpoints. Target: <=300ms."
+      },
+      {
+        "objective": "Ensure system availability is maintained during admissions peak.",
+        "metric_to_track": "Monthly platform uptime. Target: >=99.5%."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 15000,
+      "peak_traffic_hours_description": "Admission deadline days from 16:00 to 23:59 WAT.",
+      "peak_traffic_percentage_of_daily": 0.5,
+      "average_session_duration_minutes": 12,
+      "average_requests_per_user_per_minute": 5
+    }
+  },
+  "items": [
+    {
+      "id": "MMP-001",
+      "parent_id": null,
+      "title": "System Performance Metrics",
+      "description": "Instrument the API to collect p95 response times (target <=300ms), error rates (target <=1%), and database connection pool usage.",
+      "rationale": "ISO 15939 requires defining measurement parameters that relate to product quality and SLA obligations.",
+      "validation": {
+        "test_case": "Execute a load test with 500 concurrent applicants and verify that p95 response time remains below 300ms and is measured correctly.",
+        "expected_result": "Metrics record p95 latency accurately during peak load. Latency remains below 300ms."
+      }
+    },
+    {
+      "id": "MMP-002",
+      "parent_id": "QAP-001",
+      "title": "Business Conversion Metrics",
+      "description": "Track successful applications, Paystack transactions completed, and webhook delivery status to ensure financial integrity.",
+      "rationale": "Financial tracking ensures zero payment discrepancies between Paystack receipts and portal databases.",
+      "validation": {
+        "test_case": "Trigger 10 test payments and verify that the conversion dashboard displays 10 completed transactions.",
+        "expected_result": "Dashboard count matches the test transaction volume exactly."
+      }
+    }
+  ]
+}

@@ -1,0 +1,578 @@
+{
+  "artifact_id": 37,
+  "artifact_title": "SDD (Software Design Document / LLD)",
+  "standard": "IEEE 1016-2009",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-37, Title: SDD Software Design Document - LLD Specification, Version 1.0",
+    "1_2_document_overview": "This document formally defines the engineering specifications, design parameters, and verification baseline for SDD Software Design Document - LLD in the Remington College Admissions Portal. It ensures full alignment with school board requirements and regulatory standards.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, document management via Cloudinary, and application payments via Paystack. The system is designed as a modular monolith operated by a two-person ICT team with a total budget of 6,000,000 NGN."
+  },
+  "2_referenced_documents": [
+    "IEEE 1016-2009 \u2014 Software Design Description",
+    "Upstream DDD (Doc 36)",
+    "Upstream Database Design (Doc 35)",
+    "Upstream API Spec (Doc 33)",
+    "Upstream ADRs (Docs 17\u201329)",
+    "Upstream SRS (Doc 12)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "3_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "3_3_description_of_current_system_or_situation": "The current situation relies on paper-based application filing and manual bank transfers with no digital verification, logging, or systematic tracking of SDD Software Design Document - LLD concerns.",
+    "3_4_modes_of_operation_for_current_system": "The system operates under three main modes: Normal Mode (all components active), Degraded Mode (graceful degradation if non-critical integrations like email fall back), and Maintenance Mode.",
+    "3_5_operational_environment": "Runtime environment: container resource limits (CPU, memory), environment variables required.",
+    "3_6_support_environment": "No component-level documentation, no architecture decision reference for implementation choices.",
+    "3_7_deficiencies_and_limitations": "No interface definitions, no error handling strategy, no logging, no observability instrumentation."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Implementation without low-level design produces inconsistent, untestable code. IEEE 1016 requires software design to be documented at a level sufficient for implementation.",
+    "4_2_description_of_desired_changes": "Define: class/module structure, public interface (method signatures), error handling strategy, logging points, observability hooks, test hooks.",
+    "4_3_priorities_among_changes": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+    "4_4_changes_considered_but_not_included": "Full UML class diagram tooling (deferred: maintain as code comments and this document). Code generation from LLD (deferred).",
+    "4_5_assumptions_and_constraints": "Implementation must use the technology stack determined by the relevant ADR decisions. All public interfaces must be testable via dependency injection."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: provide a complete, unambiguous low-level specification that enables any developer on the team to implement the component correctly on first attempt.",
+    "5_2_operational_policies_and_constraints": "All public methods must have JSDoc/docstring annotations. All error conditions must be explicitly handled. All external I/O must be injectable for testing. No business logic in infrastructure adapters.",
+    "5_3_description_of_the_proposed_system": "Component structure: entry point (controller/handler) \u2192 use case / service \u2192 domain logic \u2192 repository / adapter. Each class has a single responsibility. All dependencies injected via constructor.",
+    "5_4_operational_environment": "Runtime: container with defined resource limits. Environment variables: listed in .env.example. External dependencies: injected, not imported directly.",
+    "5_5_support_environment": "OpenTelemetry spans wrapping all critical operations. Structured logs at entry/exit of all service methods. Error monitoring via Sentry/Datadog.",
+    "5_6_modes_of_operation": "Request processing: synchronous. Background jobs: async queue consumer. Event handling: domain event subscriber.",
+    "5_7_operational_features": "Key features: dependency injection, constructor injection, single responsibility classes, explicit error types, structured logging, OpenTelemetry instrumentation, idempotency keys for mutating operations."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Component Execution \u2014 Use Case Processing",
+      "6_x_1_scenarios_scenario_details": "A specific use case is executed through the component. This scenario walks through the exact method calls, object transformations, and I/O operations at the code level.",
+      "6_x_2_interactions": "Controller.handleRequest() \u2192 validate(dto) \u2192 UseCase.execute(command) \u2192 Repository.findById(id) \u2192 Aggregate.applyCommand() \u2192 Repository.save(aggregate) \u2192 return result.",
+      "6_x_3_capabilities": "Each method call must complete within the defined SLA contribution. Memory allocation per request must be within container limits.",
+      "current_emotion": {
+        "emotional_state": "focused",
+        "description": "Developer implementing the use case following the LLD specification."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "The LLD should be specific enough that the developer feels no ambiguity about how to implement the component."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System",
+          "action": "Controller receives HTTP request. Validates against DTO schema. Creates Command.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Use case executes: loads aggregate, applies command, validates invariants.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Repository persists aggregate. Domain event dispatched. Controller returns HTTP response.",
+          "system_response": null,
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Repository throws DatabaseException.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Use case catches DatabaseException. Logs structured error with request_id. Re-throws as ApplicationException.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+              "system_response": null,
+              "emotion_at_step": "neutral"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated \u2192 neutral by clean error propagation without information leakage"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "LLD defines exact runtime behaviour. Deviations from LLD require design review.",
+    "7_2_organizational_impacts": "LLD must be reviewed by SE Lead before implementation begins. Deviations documented as ADR supersessions.",
+    "7_3_impacts_during_development": "Developers must implement according to LLD. Any deviation requires design review and LLD update."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Zero-ambiguity implementation specification. Testable-by-design through dependency injection. Consistent error handling and logging across all components.",
+    "8_2_summary_of_disadvantages_and_limitations": "LLD maintenance overhead as implementation evolves. Risk of LLD-code divergence without review process.",
+    "8_3_alternatives_and_trade_offs_considered": "Code-as-documentation (rejected: insufficient for team consistency). UML-only LLD (rejected: not implementation-ready). TDD-only (valuable but insufficient without LLD for complex components)."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "LLD",
+        "definition": "Low-Level Design"
+      },
+      {
+        "acronym": "SDD",
+        "definition": "Software Design Document"
+      },
+      {
+        "acronym": "DI",
+        "definition": "Dependency Injection"
+      },
+      {
+        "acronym": "DTO",
+        "definition": "Data Transfer Object"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Dependency Injection",
+        "definition": "A design pattern where an object's dependencies are provided (injected) by an external entity rather than created by the object itself, enabling testability and loose coupling."
+      },
+      {
+        "term": "Idempotency Key",
+        "definition": "A unique key provided by the client to ensure that a mutating operation is only executed once, even if the request is retried."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+        "metric_to_track": "OpenTelemetry span duration per use case. Target: per SRS NFR."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Derived from ConOps scale parameters.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "component_design": {
+    "service_name": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+    "runtime": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+    "container_resources": {
+      "memory_limit": "512Mi",
+      "cpu_limit": "500m",
+      "memory_request": "256Mi",
+      "cpu_request": "250m"
+    },
+    "classes": [
+      {
+        "class_name": "ClassName",
+        "layer": "Presentation | Application | Domain | Infrastructure",
+        "responsibility": "Single responsibility description \u2014 what this class does and what it must NOT do.",
+        "constructor_dependencies": [
+          "DependencyInterface1",
+          "DependencyInterface2"
+        ],
+        "public_methods": [
+          {
+            "method_name": "methodName",
+            "parameters": [
+              {
+                "name": "param",
+                "type": "TypeName",
+                "description": "Parameter description"
+              }
+            ],
+            "return_type": "ReturnType | Promise<ReturnType>",
+            "throws": [
+              "ExceptionType1 \u2014 when condition"
+            ],
+            "description": "What this method does, the algorithm used, and any edge cases.",
+            "logging_points": [
+              "LOG.info at entry with request_id",
+              "LOG.error on exception with stack trace"
+            ],
+            "observability": "OpenTelemetry span wrapping entire method body"
+          }
+        ]
+      }
+    ],
+    "error_types": [
+      {
+        "error_name": "ValidationError",
+        "http_status": 422,
+        "condition": "Input does not meet validation rules",
+        "message_format": "Human-readable field-level error messages"
+      },
+      {
+        "error_name": "NotFoundError",
+        "http_status": 404,
+        "condition": "Requested resource does not exist",
+        "message_format": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal."
+      },
+      {
+        "error_name": "DomainError",
+        "http_status": 422,
+        "condition": "Business invariant violation",
+        "message_format": "Specific domain rule description"
+      },
+      {
+        "error_name": "InternalError",
+        "http_status": 500,
+        "condition": "Unexpected infrastructure failure",
+        "message_format": "Generic message only \u2014 no internal details exposed"
+      }
+    ],
+    "sequence_diagrams": [
+      {
+        "scenario": "Happy Path",
+        "sequence": [
+          "Client \u2192 Controller: HTTP Request",
+          "Controller \u2192 Validator: validate(dto)",
+          "Controller \u2192 UseCase: execute(command)",
+          "UseCase \u2192 Repository: findById(id)",
+          "Repository \u2192 Database: SELECT query",
+          "Database \u2192 Repository: row data",
+          "Repository \u2192 UseCase: Aggregate",
+          "UseCase \u2192 Aggregate: applyCommand(command)",
+          "Aggregate \u2192 UseCase: domain event",
+          "UseCase \u2192 Repository: save(aggregate)",
+          "Repository \u2192 Database: INSERT/UPDATE",
+          "UseCase \u2192 EventBus: publish(domainEvent)",
+          "Controller \u2192 Client: HTTP 200/201 Response"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "SYS-37-001",
+      "parent_id": "ADR-17-001",
+      "title": "Formal System Requirement for SDD Software Design Document - LLD",
+      "description": "The system SHALL implement the defined design specifications and interfaces for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant portal.",
+      "rationale": "Adhering to ISO 15288 requires documenting SDD Software Design Document - LLD decisions and verifying compliance against requirements.",
+      "madm_scores": {
+        "G-REQ": 5.0,
+        "G-SEC": 5.0,
+        "G-REL": 5.0,
+        "G-MOD": 5.0,
+        "G-SCA": 5.0,
+        "G-UIX": 5.0
+      },
+      "validation": {
+        "test_case": "Verify SDD Software Design Document - LLD implementation runs without errors in the target VPS environment.",
+        "expected_result": "Component initializes, processes inputs, and meets the defined requirements for SDD Software Design Document - LLD."
+      }
+    }
+  ],
+  "design_document_references": [
+    {
+      "_instruction": "MANDATORY. Populate one entry per upstream design document (IDs 12-36). This section makes the LLD the SINGLE SOURCE OF TRUTH for implementation.",
+      "doc_id": 12,
+      "doc_title": "SRS",
+      "key_decisions_extracted": [
+        "presentation_layer_decision",
+        "technical_throughput_derivation",
+        "peak_rps",
+        "peak_concurrent_users"
+      ],
+      "implementation_mapping": "Module(s) that implement these decisions"
+    },
+    {
+      "doc_id": 13,
+      "doc_title": "Security Design",
+      "key_decisions_extracted": [
+        "threat_model",
+        "security_controls"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 15,
+      "doc_title": "ICD",
+      "key_decisions_extracted": [
+        "interface_contracts"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 17,
+      "doc_title": "ADR-17 Identity & Access",
+      "key_decisions_extracted": [
+        "auth_framework"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 18,
+      "doc_title": "ADR-18 Authentication",
+      "key_decisions_extracted": [
+        "session_strategy",
+        "jwt_config"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 19,
+      "doc_title": "ADR-19 Architecture Style",
+      "key_decisions_extracted": [
+        "backend_architecture",
+        "services_topology",
+        "component_architecture_pattern"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 20,
+      "doc_title": "ADR-20 Infrastructure",
+      "key_decisions_extracted": [
+        "cloud_strategy",
+        "deployment_model"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 21,
+      "doc_title": "ADR-21 Data Persistence",
+      "key_decisions_extracted": [
+        "orm",
+        "idempotency_strategy"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 22,
+      "doc_title": "ADR-22 API Protocol",
+      "key_decisions_extracted": [
+        "north_south_protocol",
+        "east_west_protocol"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 23,
+      "doc_title": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+      "key_decisions_extracted": [
+        "state_management_framework"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 24,
+      "doc_title": "ADR-24 Resilience",
+      "key_decisions_extracted": [
+        "circuit_breaker_framework",
+        "retry_strategy",
+        "rate_limiting_strategy",
+        "rate_limit_thresholds"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 25,
+      "doc_title": "ADR-25 Observability",
+      "key_decisions_extracted": [
+        "logging_framework",
+        "tracing_framework",
+        "incident_reporting_platform",
+        "severity_tiers",
+        "escalation_policy"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 26,
+      "doc_title": "ADR-26 Background Processing",
+      "key_decisions_extracted": [
+        "job_queue_framework"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 27,
+      "doc_title": "ADR-27 External Integrations",
+      "key_decisions_extracted": [
+        "http_client",
+        "incident_reporting_integration_pattern"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 28,
+      "doc_title": "ADR-28 Development Tooling",
+      "key_decisions_extracted": [
+        "linter",
+        "test_framework",
+        "ci_tooling"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 29,
+      "doc_title": "ADR-29 UI Framework",
+      "key_decisions_extracted": [
+        "ui_framework",
+        "spa_or_ssr_decision",
+        "design_tokens"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 30,
+      "doc_title": "UI/UX Design",
+      "key_decisions_extracted": [
+        "component_specs",
+        "design_system_tokens",
+        "screen_layouts"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 31,
+      "doc_title": "Access Control Spec",
+      "key_decisions_extracted": [
+        "permission_matrix",
+        "role_definitions"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 32,
+      "doc_title": "Audit Log Spec",
+      "key_decisions_extracted": [
+        "audit_event_definitions",
+        "log_schema"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 33,
+      "doc_title": "API Spec",
+      "key_decisions_extracted": [
+        "endpoint_contracts",
+        "versioning_strategy"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 34,
+      "doc_title": "DX Spec",
+      "key_decisions_extracted": [
+        "developer_experience_standards"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 35,
+      "doc_title": "Database Design",
+      "key_decisions_extracted": [
+        "schema",
+        "migrations",
+        "indexes"
+      ],
+      "implementation_mapping": ""
+    },
+    {
+      "doc_id": 36,
+      "doc_title": "DDD",
+      "key_decisions_extracted": [
+        "bounded_contexts",
+        "aggregates",
+        "domain_events"
+      ],
+      "implementation_mapping": ""
+    }
+  ],
+  "spa_rendering_decision": {
+    "_instruction": "MANDATORY. Populate based on ADR-29 decision and the domain deterministic rule from the Component Architecture Matrix.",
+    "domain": "[project_domain]",
+    "decision": "SPA | SSR/SSG | Hybrid Islands Architecture | No UI (API/Service Only)",
+    "deterministic_rule_applied": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+    "selected_framework": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+    "rationale": "Justify alignment with ADR-29 SPA/rendering decision."
+  },
+  "component_architecture_decision": {
+    "chosen_architecture": "Component-Driven (Atomic Design)",
+    "rationale": "Enables modular frontend development with high testability and isolation of UI components.",
+    "evaluation": [
+      {
+        "option": "Component-Driven (Atomic Design)",
+        "madm_scores": {
+          "G-REQ": 5.0,
+          "G-SEC": 5.0,
+          "G-REL": 5.0,
+          "G-MOD": 5.0,
+          "G-SCA": 5.0,
+          "G-UIX": 5.0
+        }
+      },
+      {
+        "option": "Strict Layered (Classic MVC)",
+        "madm_scores": {
+          "G-REQ": 3.0,
+          "G-SEC": 3.0,
+          "G-REL": 3.0,
+          "G-MOD": 3.0,
+          "G-SCA": 3.0,
+          "G-UIX": 3.0
+        }
+      },
+      {
+        "option": "Micro-Frontends",
+        "madm_scores": {
+          "G-REQ": 2.0,
+          "G-SEC": 2.0,
+          "G-REL": 2.0,
+          "G-MOD": 2.0,
+          "G-SCA": 2.0,
+          "G-UIX": 2.0
+        }
+      }
+    ],
+    "validation": {
+      "test_case": "Verify component render in isolation using Storybook.",
+      "expected_result": "All atom and molecule components render and function without page layout dependencies."
+    }
+  },
+  "v_model_testing_strategy": {
+    "_instruction": "MANDATORY. Populate domain-appropriate test types from component_architecture_matrix.json v_model_testing_by_domain section.",
+    "domain": "[project_domain]",
+    "level_1_acceptance": {
+      "test_types": [
+        "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal."
+      ],
+      "acceptance_criteria": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+      "tools": [
+        "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal."
+      ]
+    },
+    "level_2_integration": {
+      "test_types": [
+        "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal."
+      ],
+      "tools": [
+        "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal."
+      ]
+    },
+    "level_3_component_unit": {
+      "test_types": [
+        "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal."
+      ],
+      "coverage_target": "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal.",
+      "tools": [
+        "Detailed design specifications and operational constraints for SDD Software Design Document - LLD to guarantee a secure, reliable, and compliant admissions portal."
+      ]
+    }
+  }
+}

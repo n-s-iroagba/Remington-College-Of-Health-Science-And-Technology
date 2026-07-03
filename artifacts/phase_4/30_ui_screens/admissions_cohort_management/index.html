@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remington College | Admissions Cohort Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Shared Style & Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#060e20",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "on-primary-container": "#ff828a",
+                    "secondary-fixed": "#d5e3fd",
+                    "tertiary-fixed-dim": "#bcc7de",
+                    "surface-container-high": "#222a3d",
+                    "background": "#0b1326",
+                    "inverse-primary": "#af2b3e",
+                    "inverse-on-surface": "#283044",
+                    "secondary": "#b9c7e0",
+                    "on-primary": "#680018",
+                    "on-tertiary-fixed": "#111c2d",
+                    "on-primary-fixed": "#40000b",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "on-secondary-container": "#abb9d2",
+                    "tertiary-container": "#333e51",
+                    "on-surface-variant": "#e0bfbf",
+                    "error": "#ffb4ab",
+                    "on-surface": "#dae2fd",
+                    "accent-warning": "#f59e0b",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "surface-card": "#1e293b",
+                    "on-tertiary-container": "#9ea9c0",
+                    "surface-container": "#171f33",
+                    "secondary-container": "#3c4a5e",
+                    "primary-fixed-dim": "#ffb3b5",
+                    "on-secondary": "#233144",
+                    "outline": "#a78a8a",
+                    "tertiary": "#bcc7de",
+                    "primary-fixed": "#ffdada",
+                    "outline-variant": "#584141",
+                    "surface-tint": "#ffb3b5",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-low": "#131b2e",
+                    "on-error": "#690005",
+                    "inverse-surface": "#dae2fd",
+                    "surface-bright": "#31394d",
+                    "surface": "#0b1326",
+                    "text-primary": "#f8fafc",
+                    "on-background": "#dae2fd",
+                    "surface-variant": "#2d3449",
+                    "accent-success": "#10b981",
+                    "surface-container-highest": "#2d3449",
+                    "surface-overlay": "rgba(15, 23, 42, 0.8)",
+                    "border-subtle": "#334155",
+                    "primary-container": "#800020",
+                    "primary": "#ffb3b5",
+                    "surface-dim": "#0b1326",
+                    "on-tertiary": "#263143",
+                    "tertiary-fixed": "#d8e3fb",
+                    "error-container": "#93000a",
+                    "text-secondary": "#94a3b8",
+                    "on-tertiary-fixed-variant": "#3c475a",
+                    "on-primary-fixed-variant": "#8e0f28"
+            },
+            "borderRadius": {
+                    "DEFAULT": "8px",
+                    "lg": "8px",
+                    "xl": "12px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "stack-md": "16px",
+                    "sidebar-width": "280px",
+                    "gutter": "24px",
+                    "stack-sm": "8px",
+                    "stack-lg": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0b1326; color: #dae2fd; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-effect { backdrop-filter: blur(8px); background-color: rgba(30, 41, 59, 0.7); }
+        .active-indicator { width: 4px; height: 100%; position: absolute; left: 0; background-color: #800020; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0b1326; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="w-[280px] h-full fixed left-0 top-0 bg-surface-container-low flex flex-col py-stack-lg shadow-sm border-r border-border-subtle z-50">
+<div class="px-6 mb-10 flex items-center gap-4">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">Admissions Portal</h1>
+<p class="text-[10px] uppercase tracking-widest text-secondary-fixed-dim font-bold">Registrar Office</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-secondary-fixed-dim hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">Faculties</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-secondary-fixed-dim hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-label-md text-label-md">Departments</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-secondary-fixed-dim hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Programs</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-primary border-l-4 border-primary bg-primary-container/10 cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-md text-label-md">Cohort Management</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-primary-container hover:bg-inverse-primary text-white font-label-md text-label-md rounded-lg shadow-lg flex items-center justify-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Cohort
+            </button>
+<div class="mt-6 border-t border-border-subtle pt-4">
+<a class="flex items-center gap-3 px-2 py-3 text-secondary-fixed-dim hover:bg-surface-container-high transition-colors cursor-pointer rounded" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-background flex justify-between items-center px-margin-desktop border-b border-border-subtle z-40">
+<div class="flex items-center gap-8 w-1/2">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface whitespace-nowrap">Admissions Dashboard</h2>
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary-fixed-dim text-lg">search</span>
+<input class="w-full bg-surface-container-low border border-border-subtle rounded-lg pl-10 pr-4 py-2 text-body-md focus:outline-none focus:border-primary-container transition-all" placeholder="Search cohorts, programs, or students..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-secondary-fixed-dim">
+<button class="hover:text-primary transition-colors cursor-pointer relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary-container rounded-full border border-background"></span>
+</button>
+<button class="hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-border-subtle mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-body-md font-bold text-on-surface leading-tight">Admin User</p>
+<p class="text-[11px] text-secondary-fixed-dim leading-tight">Registrar Office</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden group-hover:scale-105 transition-transform">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a university administrator in their late 40s wearing a dark navy suit and spectacles. The background is a blurred academic library with leather-bound books and warm incandescent lighting. The lighting is soft and corporate, matching the premium midnight slate and wine red aesthetic of the dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvZNA_AgBuBOr_TyriwlGYLZ4O-Xe33dhdyqaWWrfobPgNT4FhNg7-lnqrussNk-xPW5Ue94utZC-P6rdDkKRWJnM3e_R6WZBg-mjSplNWpUCUqb00N3HAqtpT7xAvy_4GelllJCYACPDoh9_2k4rGR9wWy624gjGgBbMFLj7GsQ9Cp0eWrWlyZxzhIf1fU3eIg52bzkpEdAINN8ISw0Mi9kFZxQB_h7N82WE7tHefwjQpdNxqLP1DxIjhKuvPSj-MbPoXklHuwRw"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[280px] pt-24 px-margin-desktop pb-12 min-h-screen">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center gap-2 text-label-md text-secondary-fixed-dim mb-2">
+<span>Admin</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary-container font-bold">Cohort Management</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Admissions Cohort Management</h1>
+<p class="text-body-lg text-secondary-fixed-dim mt-1">Configure and monitor upcoming enrollment windows and academic program prerequisites.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary-container hover:bg-inverse-primary text-white px-6 py-3 rounded-lg font-label-md text-label-md shadow-lg shadow-primary-container/20 transition-all active:scale-95">
+<span class="material-symbols-outlined">add_circle</span>
+                Create New Cohort
+            </button>
+</div>
+<!-- Stats Grid (Window Status) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-8">
+<div class="bg-surface-card border border-border-subtle p-stack-lg rounded-xl flex flex-col gap-2 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container opacity-50"></div>
+<div class="flex justify-between items-start">
+<span class="text-label-md text-secondary-fixed-dim uppercase tracking-wider">Current Window</span>
+<span class="material-symbols-outlined text-primary-container">calendar_today</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">Fall 2024</p>
+<div class="flex items-center gap-1 text-[11px] text-accent-success font-bold">
+<span class="material-symbols-outlined text-xs">arrow_upward</span>
+                    Standard Cycle
+                </div>
+</div>
+<div class="bg-surface-card border border-border-subtle p-stack-lg rounded-xl flex flex-col gap-2 group">
+<div class="flex justify-between items-start">
+<span class="text-label-md text-secondary-fixed-dim uppercase tracking-wider">Days Remaining</span>
+<span class="material-symbols-outlined text-accent-warning">hourglass_empty</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">45</p>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-accent-warning h-full w-2/3"></div>
+</div>
+</div>
+<div class="bg-surface-card border border-border-subtle p-stack-lg rounded-xl flex flex-col gap-2 group">
+<div class="flex justify-between items-start">
+<span class="text-label-md text-secondary-fixed-dim uppercase tracking-wider">Total Applications</span>
+<span class="material-symbols-outlined text-on-primary-container">person_add</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">1,248</p>
+<div class="flex items-center gap-1 text-[11px] text-accent-success font-bold">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                    +12% from Fall 2023
+                </div>
+</div>
+<div class="bg-surface-card border border-border-subtle p-stack-lg rounded-xl flex flex-col gap-2 group">
+<div class="flex justify-between items-start">
+<span class="text-label-md text-secondary-fixed-dim uppercase tracking-wider">Status</span>
+<span class="material-symbols-outlined text-accent-success">verified</span>
+</div>
+<p class="font-headline-md text-headline-md text-accent-success flex items-center gap-2">
+                    Active
+                    <span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-success opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-accent-success"></span>
+</span>
+</p>
+<p class="text-[11px] text-secondary-fixed-dim">All systems operational</p>
+</div>
+</div>
+<!-- Management Sections (Bento-style layout) -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Application Windows Management -->
+<section class="col-span-12 lg:col-span-7 bg-surface-card border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-border-subtle flex justify-between items-center bg-surface-container-low">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Application Windows</h3>
+<p class="text-body-md text-secondary-fixed-dim">Manage timelines and enrollment periods.</p>
+</div>
+<button class="text-label-md text-primary-container hover:text-primary transition-colors flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Filter
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="px-6 py-4 font-label-md text-label-md text-secondary-fixed-dim border-b border-border-subtle">Title</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary-fixed-dim border-b border-border-subtle">Start Date</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary-fixed-dim border-b border-border-subtle">End Date</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary-fixed-dim border-b border-border-subtle">Status</th>
+<th class="px-6 py-4 font-label-md text-label-md text-secondary-fixed-dim border-b border-border-subtle">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Fall 2024</div>
+<div class="text-[11px] text-secondary-fixed-dim">Main Intake</div>
+</td>
+<td class="px-6 py-4 text-body-md">Jan 15, 2024</td>
+<td class="px-6 py-4 text-body-md">Mar 30, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-10 h-5 bg-primary-container rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+<span class="text-label-sm font-bold text-accent-success uppercase">Active</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-all text-secondary-fixed-dim hover:text-primary-container">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Spring 2025</div>
+<div class="text-[11px] text-secondary-fixed-dim">Late Entry</div>
+</td>
+<td class="px-6 py-4 text-body-md">Jul 01, 2024</td>
+<td class="px-6 py-4 text-body-md">Aug 15, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-10 h-5 bg-surface-container-highest rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute left-1 top-1 w-3 h-3 bg-secondary-fixed-dim rounded-full"></div>
+</div>
+<span class="text-label-sm font-bold text-secondary-fixed-dim uppercase">Inactive</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-all text-secondary-fixed-dim hover:text-primary-container">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Summer 2024</div>
+<div class="text-[11px] text-secondary-fixed-dim">Short Term</div>
+</td>
+<td class="px-6 py-4 text-body-md">Nov 10, 2023</td>
+<td class="px-6 py-4 text-body-md">Dec 15, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-10 h-5 bg-surface-container-highest rounded-full relative cursor-pointer shadow-inner opacity-50">
+<div class="absolute left-1 top-1 w-3 h-3 bg-secondary-fixed-dim rounded-full"></div>
+</div>
+<span class="text-label-sm font-bold text-secondary-fixed-dim uppercase">Closed</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-all text-secondary-fixed-dim hover:text-primary-container">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Program Requirements Configuration -->
+<section class="col-span-12 lg:col-span-5 bg-surface-card border border-border-subtle rounded-xl flex flex-col shadow-sm">
+<div class="p-6 border-b border-border-subtle bg-surface-container-low">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Program Prereqs</h3>
+<p class="text-body-md text-secondary-fixed-dim mb-4">Set criteria for academic eligibility.</p>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary-fixed-dim text-sm">search</span>
+<input class="w-full bg-surface-container-high border border-border-subtle rounded-lg pl-9 pr-4 py-2 text-body-md focus:outline-none focus:border-primary-container" placeholder="Search programs..." type="text"/>
+</div>
+</div>
+<div class="p-6 space-y-4 overflow-y-auto max-h-[400px]">
+<!-- Program Item 1 -->
+<div class="p-4 border border-border-subtle rounded-lg bg-surface-container-low hover:border-primary-container/40 transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-on-surface">Computer Science (B.Sc)</h4>
+<button class="text-primary-container opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">edit_square</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface-variant font-bold rounded uppercase">5 SSCE Credits</span>
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface-variant font-bold rounded uppercase">200 Cutoff</span>
+<span class="px-2 py-1 bg-primary-container/10 text-[10px] text-primary-container font-bold rounded uppercase border border-primary-container/20">Math Required</span>
+</div>
+</div>
+<!-- Program Item 2 -->
+<div class="p-4 border border-border-subtle rounded-lg bg-surface-container-low hover:border-primary-container/40 transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-on-surface">Business Admin (B.A)</h4>
+<button class="text-primary-container opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">edit_square</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface-variant font-bold rounded uppercase">5 SSCE Credits</span>
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface-variant font-bold rounded uppercase">180 Cutoff</span>
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface-variant font-bold rounded uppercase">English Prof.</span>
+</div>
+</div>
+<!-- Program Item 3 -->
+<div class="p-4 border border-border-subtle rounded-lg bg-surface-container-low hover:border-primary-container/40 transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-on-surface">Nursing (B.Sc)</h4>
+<button class="text-primary-container opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">edit_square</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface-variant font-bold rounded uppercase">6 SSCE Credits</span>
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] text-on-surface-variant font-bold rounded uppercase">240 Cutoff</span>
+<span class="px-2 py-1 bg-primary-container/10 text-[10px] text-primary-container font-bold rounded uppercase border border-primary-container/20">Bio/Chem Req.</span>
+</div>
+</div>
+</div>
+<div class="mt-auto p-6 bg-surface-container border-t border-border-subtle">
+<button class="w-full py-3 border border-border-subtle text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-colors">
+                        View All 42 Programs
+                    </button>
+</div>
+</section>
+</div>
+<!-- Recent Activity / Audit Log (Bonus) -->
+<div class="mt-8 bg-surface-card border border-border-subtle rounded-xl p-6 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Cohort Audit Log</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-sm">history_edu</span>
+</div>
+<div class="flex-1 border-b border-border-subtle pb-4">
+<p class="text-body-md text-on-surface"><strong>Admin User</strong> updated the requirements for <strong>Computer Science (B.Sc)</strong></p>
+<p class="text-[11px] text-secondary-fixed-dim mt-1">Today at 10:45 AM • Admission Office HQ</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-accent-success shrink-0">
+<span class="material-symbols-outlined text-sm">toggle_on</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md text-on-surface">Window <strong>Fall 2024</strong> was successfully set to <strong>Active</strong></p>
+<p class="text-[11px] text-secondary-fixed-dim mt-1">Yesterday at 04:22 PM • System Auto-Action</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple interactivity for the dashboard
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('click', (e) => {
+                if(el.classList.contains('cursor-pointer')) {
+                    // Placeholder for actual navigation or action
+                    console.log('Action triggered:', el.innerText || 'Icon Button');
+                }
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput?.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary-container/20');
+        });
+        searchInput?.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary-container/20');
+        });
+    </script>
+</body></html>

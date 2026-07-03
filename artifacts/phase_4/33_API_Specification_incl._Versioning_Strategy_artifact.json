@@ -1,0 +1,250 @@
+{
+  "artifact_id": 33,
+  "artifact_title": "API Specification incl. Versioning Strategy",
+  "standard": "OpenAPI 3.1 / GraphQL SDL / Protobuf v3",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-33, Title: API Specification Specification, Version 1.0",
+    "1_2_document_overview": "This document formally defines the engineering specifications, design parameters, and verification baseline for API Specification in the Remington College Admissions Portal. It ensures full alignment with school board requirements and regulatory standards.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, document management via Cloudinary, and application payments via Paystack. The system is designed as a modular monolith operated by a two-person ICT team with a total budget of 6,000,000 NGN."
+  },
+  "2_referenced_documents": [
+    "OpenAPI 3.1 Specification",
+    "RFC 7231 \u2014 HTTP/1.1 Semantics",
+    "RFC 6750 \u2014 Bearer Token Usage",
+    "Upstream ICD (Doc 15)",
+    "Upstream SRS (Doc 12)",
+    "Upstream ADR-22 (API Protocol)",
+    "Upstream Access Control Spec (Doc 31)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "3_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "3_3_description_of_current_system_or_situation": "Current API: no OpenAPI spec, inconsistent HTTP status codes, mixed response envelopes, no rate limiting.",
+    "3_4_modes_of_operation_for_current_system": "Current API modes: single version, no deprecation process.",
+    "3_5_operational_environment": "Current API deployment: direct service exposure, no API gateway, no WAF.",
+    "3_6_support_environment": "No API documentation portal, no SDK, no changelog, no deprecation notices.",
+    "3_7_deficiencies_and_limitations": "No API contract, breaking changes without notice, no versioning, no rate limiting, inconsistent error responses."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Undocumented APIs create integration failures and prevent third-party development. OpenAPI 3.1 provides machine-readable contracts enabling client SDK generation.",
+    "4_2_description_of_desired_changes": "Introduce: OpenAPI 3.1 spec for all REST endpoints, URI versioning (/v1/, /v2/), standardized response envelope, standardized error schema, rate limiting headers, API gateway.",
+    "4_3_priorities_among_changes": "Essential: OpenAPI spec, versioning, standardized errors. Desirable: SDK generation. Optional: GraphQL gateway.",
+    "4_4_changes_considered_but_not_included": "Header versioning (rejected: URI versioning selected per ADR-22 for simplicity). Date-based versioning (rejected: semantic versioning preferred).",
+    "4_5_assumptions_and_constraints": "All API changes must be backward-compatible within a major version. Breaking changes increment major version. Old versions supported for \u226590 days after deprecation notice."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: provide clear, versioned, authenticated API contracts that enable reliable integration by internal services and external consumers.",
+    "5_2_operational_policies_and_constraints": "All endpoints documented in OpenAPI 3.1 spec committed to version control. Breaking changes require CCB approval. Deprecation notice minimum 90 days.",
+    "5_3_description_of_the_proposed_system": "API gateway (Kong/AWS API Gateway) routes all requests. OpenAPI 3.1 specs per service. Standardized response envelope. Standardized error schema. Rate limiting per endpoint per client.",
+    "5_4_operational_environment": "API gateway with SSL termination, rate limiting, authentication, and routing. OpenAPI specs published to developer portal.",
+    "5_5_support_environment": "Developer portal with OpenAPI UI. Client SDK generation from spec. API changelog maintained. Deprecation notices sent via email and developer portal.",
+    "5_6_modes_of_operation": "Normal: all API versions operational. Deprecated: old version returns Deprecation header. Sunset: old version removed after notice period.",
+    "5_7_operational_features": "Key features: OpenAPI 3.1 machine-readable spec, URI versioning, standardized JSON response envelope, standardized error codes, rate limiting headers (X-RateLimit-*), API gateway enforcement."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "API Versioning \u2014 Client Using Deprecated Endpoint",
+      "6_x_1_scenarios_scenario_details": "A client calls a deprecated v1 endpoint that has been superseded by v2. The API returns the response with a Deprecation header warning the client to migrate.",
+      "6_x_2_interactions": "Client calls /v1/resource \u2192 API gateway routes to v1 handler \u2192 Response includes Deprecation and Sunset headers \u2192 Client is informed to migrate.",
+      "6_x_3_capabilities": "Deprecated API versions must continue to function for the full notice period. Deprecation headers must be present on all responses from deprecated endpoints.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "API client calling a known endpoint."
+      },
+      "target_emotion": {
+        "emotional_state": "calm",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "Clear deprecation headers give the API consumer a structured migration path, reducing anxiety about the upcoming change."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Client sends request to GET /v1/resource.",
+          "system_response": "API gateway routes to v1 service.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "v1 service processes request. Injects deprecation headers.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Detailed design specifications and operational constraints for API Specification to guarantee a secure, reliable, and compliant admissions portal.",
+          "system_response": null,
+          "emotion_at_step": "reassured"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 1",
+          "path_id": "Step 1a",
+          "trigger_type": "user_error",
+          "trigger_description": "Client calls endpoint after Sunset date.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Detailed design specifications and operational constraints for API Specification to guarantee a secure, reliable, and compliant admissions portal.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated \u2192 guided by migration URL in error response"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "API gateway introduces a network hop. Rate limiting affects high-frequency consumers. Versioning strategy requires coordination during breaking changes.",
+    "7_2_organizational_impacts": "API Owner role designated per service. OpenAPI spec must be reviewed before deployment. Developer portal requires maintenance.",
+    "7_3_impacts_during_development": "OpenAPI spec must be written alongside API implementation. Contract tests enforce spec compliance in CI."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Machine-readable OpenAPI spec enables SDK generation, documentation, and contract testing. Versioning prevents breaking changes from affecting consumers.",
+    "8_2_summary_of_disadvantages_and_limitations": "API gateway adds latency overhead (\u22645ms target). Multiple API versions require parallel maintenance. OpenAPI spec maintenance overhead.",
+    "8_3_alternatives_and_trade_offs_considered": "GraphQL for all APIs (deferred: REST selected per ADR-22). No versioning (rejected: breaking changes would cause consumer failures). Header versioning (rejected: URI versioning selected)."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "API",
+        "definition": "Application Programming Interface"
+      },
+      {
+        "acronym": "REST",
+        "definition": "Detailed design specifications and operational constraints for API Specification to guarantee a secure, reliable, and compliant admissions portal."
+      },
+      {
+        "acronym": "RPC",
+        "definition": "Remote Procedure Call"
+      },
+      {
+        "acronym": "SDL",
+        "definition": "Schema Definition Language (GraphQL)"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Deprecation",
+        "definition": "The formal process of announcing that an API endpoint will be retired, giving consumers time to migrate to the replacement."
+      },
+      {
+        "term": "Sunset",
+        "definition": "The date on which a deprecated API endpoint is permanently removed."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Monitor deprecated endpoint usage to plan sunset timing.",
+        "metric_to_track": "Number of unique consumers calling deprecated endpoints per day."
+      },
+      {
+        "objective": "Detailed design specifications and operational constraints for API Specification to guarantee a secure, reliable, and compliant admissions portal.",
+        "metric_to_track": "HTTP 4xx and 5xx rates per endpoint. Target: \u22640.1%."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Derived from ConOps scale parameters.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "api_standards": {
+    "versioning_strategy": "Detailed design specifications and operational constraints for API Specification to guarantee a secure, reliable, and compliant admissions portal.",
+    "response_envelope": {
+      "success": {
+        "status": "success",
+        "data": "Detailed design specifications and operational constraints for API Specification to guarantee a secure, reliable, and compliant admissions portal.",
+        "meta": {
+          "timestamp": "ISO8601",
+          "request_id": "UUID",
+          "version": "1.0"
+        }
+      },
+      "error": {
+        "status": "error",
+        "error": {
+          "code": "MACHINE_READABLE_CODE",
+          "message": "Human-readable message. No internal details.",
+          "details": []
+        },
+        "meta": {
+          "timestamp": "ISO8601",
+          "request_id": "UUID"
+        }
+      }
+    },
+    "http_status_codes": {
+      "200": "OK \u2014 request succeeded",
+      "201": "Created \u2014 resource created",
+      "204": "No Content \u2014 success, no body",
+      "400": "Bad Request \u2014 invalid input",
+      "401": "Unauthorized \u2014 authentication required",
+      "403": "Forbidden \u2014 insufficient permissions",
+      "404": "Not Found \u2014 resource does not exist",
+      "409": "Detailed design specifications and operational constraints for API Specification to guarantee a secure, reliable, and compliant admissions portal.",
+      "422": "Unprocessable Entity \u2014 validation failure",
+      "429": "Too Many Requests \u2014 rate limit exceeded",
+      "500": "Internal Server Error \u2014 server fault"
+    },
+    "rate_limiting": {
+      "strategy": "Token bucket per client IP and per authenticated user",
+      "headers": [
+        "X-RateLimit-Limit",
+        "X-RateLimit-Remaining",
+        "X-RateLimit-Reset",
+        "Retry-After"
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "SYS-33-001",
+      "parent_id": "ADR-22-001",
+      "title": "Formal System Requirement for API Specification",
+      "description": "The system SHALL implement the defined design specifications and interfaces for API Specification to guarantee a secure, reliable, and compliant portal.",
+      "rationale": "Adhering to ISO 15288 requires documenting API Specification decisions and verifying compliance against requirements.",
+      "madm_scores": {
+        "G-REQ": 5,
+        "G-SEC": 5,
+        "G-REL": 5,
+        "G-MOD": 5,
+        "G-SCA": 5,
+        "G-UIX": 5
+      },
+      "validation": {
+        "test_case": "Verify API Specification implementation runs without errors in the target VPS environment.",
+        "expected_result": "Component initializes, processes inputs, and meets the defined requirements for API Specification."
+      },
+      "schema_content": "openapi: 3.1.0\ninfo:\n  title: Remington Admissions API\n  version: 1.0.0\n  description: Comprehensive Core API for applicant portals and administrative dashboards including strict Maker-Checker workflows, Paystack integration, and Cloudinary proxies, derived solely from upstream SRS.\nservers:\n  - url: /api/v1\ncomponents:\n  securitySchemes:\n    bearerAuth:\n      type: http\n      scheme: bearer\n      bearerFormat: JWT\n  schemas:\n    ApplicationDTO:\n      type: object\n      properties:\n        id: { type: string }\n        applicantId: { type: string }\n        status:\n          type: string\n          enum: [DRAFT, PAID, BIO_DATA, SSC_QUAL, PROGRAMME_QUAL, SUBMITTED, EXAM_SCHEDULED, SCORED, DECISION_PENDING, ADMITTED, REJECTED, ACCEPTANCE_PAID]\n        score: { type: number, nullable: true }\n        examCentre: { type: string, nullable: true }\n    UserDTO:\n      type: object\n      properties:\n        id: { type: string }\n        email: { type: string }\n        role: \n          type: string\n          enum: [Applicant, Admission Officer, Head of Admissions, ICT Officer, Head of ICT, System Admin, School Board Chairman]\n        status: { type: string }\n    PaymentDTO:\n      type: object\n      properties:\n        id: { type: string }\n        amount: { type: number }\n        reference: { type: string }\n        status: { type: string, enum: [PENDING, SUCCESS, FAILED] }\n        type: { type: string, enum: [APPLICATION_FEE, ACCEPTANCE_FEE] }\npaths:\n  /api/v1/auth/register:\n    post:\n      operationId: AUTH_REGISTER\n      summary: Applicant Registration\n      description: \"Registers a new applicant account.\"\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              properties:\n                email: { type: string }\n                password: { type: string }\n                firstName: { type: string }\n                lastName: { type: string }\n      responses:\n        '201':\n          description: Created\n  /api/v1/auth/login:\n    post:\n      operationId: AUTH_LOGIN\n      summary: User Authentication\n      description: \"[RTM: SRS-004] Validates credentials and returns JWT tokens for authentication.\"\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              properties:\n                email: { type: string }\n                password: { type: string }\n      responses:\n        '200':\n          description: Login successful\n  /api/v1/auth/refresh-token:\n    post:\n      operationId: AUTH_REFRESH\n      summary: Refresh JWT Token\n      description: \"[RTM: SRS-004] Generates a new access token via HttpOnly refresh cookie.\"\n      responses:\n        '200':\n          description: Success\n  /api/v1/auth/forgot-password:\n    post:\n      operationId: AUTH_FORGOT_PASSWORD\n      summary: Request Password Reset\n      description: \"[RTM: SRS-004] Triggers password reset email.\"\n      responses:\n        '200':\n          description: Success\n  /api/v1/auth/reset-password:\n    post:\n      operationId: AUTH_RESET_PASSWORD\n      summary: Execute Password Reset\n      description: \"[RTM: SRS-004] Resets password using provided reset token.\"\n      responses:\n        '200':\n          description: Success\n  /api/v1/auth/me:\n    get:\n      operationId: AUTH_ME\n      summary: Get current profile\n      description: \"[RTM: SRS-001, SRS-004] Utilizes API Token Extraction Middleware to return the authenticated user's profile.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: Success\n  /api/v1/admin/users:\n    get:\n      operationId: ADMIN_GET_USERS\n      summary: List all users (System Admin)\n      description: \"[RTM: SRS-005, STRS-002] Returns a list of users mapped to their RBAC roles.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ADMIN_CREATE_USER\n      summary: Create new admin user\n      description: \"[RTM: SRS-005] Allows System Admins to manage users and assign roles based on strict RBAC policies.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/admin/users/{id}/status:\n    patch:\n      operationId: ADMIN_UPDATE_USER_STATUS\n      summary: Disable/Enable User\n      description: \"[RTM: SRS-005] System Admin capability to revoke access.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Status updated\n  /api/v1/academic/faculties:\n    get:\n      operationId: ACADEMIC_GET_FACULTIES\n      summary: Get Faculties\n      description: \"[RTM: SRS-006] Retrieves hierarchy.\"\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ACADEMIC_CREATE_FACULTY\n      summary: Create Faculty\n      description: \"[RTM: SRS-006] Manages the core academic hierarchy.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/academic/departments:\n    get:\n      operationId: ACADEMIC_GET_DEPARTMENTS\n      summary: Get Departments\n      description: \"[RTM: SRS-006] Retrieves hierarchy.\"\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ACADEMIC_CREATE_DEPARTMENT\n      summary: Create Department\n      description: \"[RTM: SRS-006] Manages the core academic hierarchy.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/academic/programs:\n    get:\n      operationId: ACADEMIC_GET_PROGRAMS\n      summary: Get Programs\n      description: \"[RTM: SRS-006] Retrieves hierarchy.\"\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ACADEMIC_CREATE_PROGRAM\n      summary: Create Program\n      description: \"[RTM: SRS-006] Manages the core academic hierarchy.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/academic/windows:\n    get:\n      operationId: ACADEMIC_GET_WINDOWS\n      summary: Get Application Windows\n      description: \"[RTM: SRS-007] View active/inactive application windows.\"\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ACADEMIC_CREATE_WINDOW\n      summary: Configure Application Window (Head of Admissions)\n      description: \"[RTM: SRS-007] Manages Application Windows (cohorts/intakes) against which applicants are validated.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Configured\n  /api/v1/applications:\n    get:\n      operationId: APP_LIST_ALL\n      summary: List all applications (Admin)\n      description: \"[RTM: SRS-007, STRS-002] List all submitted applications for processing.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: APP_INITIALIZE\n      summary: Initialize New Application Draft\n      description: \"[RTM: CONOPS-001] Initiates the admissions workflow validation process.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/applications/my:\n    get:\n      operationId: APP_LIST_MY\n      summary: Get My Applications\n      description: \"[RTM: STRS-002] Retrieves the authenticated applicant's application status.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: OK\n  /api/v1/applications/{id}:\n    get:\n      operationId: APP_GET_DETAILS\n      summary: Get Application Details\n      description: \"[RTM: SRS-007] Retrieves full data for an application (Bio-data, etc).\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: OK\n  /api/v1/applications/{id}/bio-data:\n    put:\n      operationId: APP_SUBMIT_BIODATA\n      summary: Submit Bio-Data Form\n      description: \"[RTM: CONOPS-001] Saves bio-data ensuring it complies with the Admissions Management requirements.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Saved\n  /api/v1/applications/{id}/ssc-qualifications:\n    put:\n      operationId: APP_SUBMIT_SSC\n      summary: Submit SSC Qualifications\n      description: \"[RTM: CONOPS-001] Verifies SSC qualification entry.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Saved\n  /api/v1/applications/{id}/program-qualifications:\n    put:\n      operationId: APP_SUBMIT_PROGRAM_QUAL\n      summary: Submit Programme-Specific Qualifications\n      description: \"[RTM: CONOPS-001] Verifies Program requirements (SSCE subjects and minimum grades).\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Saved\n  /api/v1/applications/{id}/submit:\n    post:\n      operationId: APP_FINALIZE_SUBMISSION\n      summary: Finalize Application Submission\n      description: \"[RTM: CONOPS-001] Finalizes application validation against active windows.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Submitted\n  /api/v1/applications/{id}/exam-centre:\n    post:\n      operationId: APP_ASSIGN_EXAM_CENTRE\n      summary: Assign Exam Centre and Venue\n      description: \"[RTM: SRS-007] Updates the application with examination centre assignment.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Assigned\n  /api/v1/applications/{id}/score:\n    post:\n      operationId: APP_MAKER_ENTER_SCORE\n      summary: Maker - Enter Exam Score\n      description: \"[RTM: SRS-007, STRS-002] Maker action to submit exam score, logged in the audit trail.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Score recorded\n  /api/v1/applications/scores/publish:\n    post:\n      operationId: APP_CHECKER_PUBLISH_SCORES\n      summary: Checker - Publish Exam Scores in Batch\n      description: \"[RTM: SRS-007] Checker action to publish previously entered scores.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: Published\n  /api/v1/applications/{id}/recommend:\n    post:\n      operationId: APP_MAKER_RECOMMEND\n      summary: Maker - Recommend Admission\n      description: \"[RTM: SRS-007] Maker action to propose admission.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Recommended\n  /api/v1/applications/{id}/approve:\n    post:\n      operationId: APP_CHECKER_APPROVE\n      summary: Checker - Approve Admission Grant\n      description: \"[RTM: SRS-007] Checker action to finalize admission grant.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Approved\n  /api/v1/applications/{id}/reject:\n    post:\n      operationId: APP_CHECKER_REJECT\n      summary: Checker - Reject Admission\n      description: \"[RTM: SRS-007] Checker action to reject admission.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Rejected\n  /api/v1/payments/initialize:\n    post:\n      operationId: PAYMENT_INITIALIZE\n      summary: Initialize Paystack Payment\n      description: \"[RTM: SYRS-001, STRS-001] Initiates a secure online transaction process to pay application or acceptance fees.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: URL returned\n  /api/v1/payments/webhook:\n    post:\n      operationId: PAYMENT_WEBHOOK\n      summary: Paystack Webhook Receiver\n      description: \"[RTM: SYRS-001] Validates the Paystack webhook signature and transitions application state to PAID.\"\n      responses:\n        '200':\n          description: Webhook received\n  /api/v1/files/upload-preset:\n    post:\n      operationId: FILES_GET_PRESET\n      summary: Request Cloudinary Signed Upload Preset\n      description: \"[RTM: CONOPS-001] Securely generates an upload proxy parameter for Cloudinary document submission.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: Returned\n  /api/v1/applications/{id}/exam-slip:\n    get:\n      operationId: DOC_GET_EXAM_SLIP\n      summary: Download Exam Slip PDF\n      description: \"[RTM: SRS-003, STRS-002] Generates and serves printable A4-sized exam slip documents.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: PDF stream\n  /api/v1/applications/{id}/admission-letter:\n    get:\n      operationId: DOC_GET_ADMISSION_LETTER\n      summary: Download Admission Letter PDF\n      description: \"[RTM: SRS-003, STRS-002] Generates and serves printable A4-sized admission letter documents.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: PDF stream\n  /api/v1/payments/{id}/receipt:\n    get:\n      operationId: DOC_GET_RECEIPT\n      summary: Download Transaction Receipt PDF\n      description: \"[RTM: SRS-003] Generates and serves printable A4-sized receipt documents.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: PDF stream\n"
+    }
+  ],
+  "versioning_strategy": {
+    "strategy_type": "Header-Based (Accept Versioning)",
+    "details": "Client must send Accept: application/vnd.remington.v1+json header to request the specific version."
+  },
+  "schema_first_definitions": [
+    {
+      "interface_name": "Submit Application API",
+      "traffic_direction": "North-South",
+      "chosen_protocol": "REST",
+      "schema_type": "OpenAPI v3",
+      "schema_content": "openapi: 3.1.0\ninfo:\n  title: Remington Admissions API\n  version: 1.0.0\n  description: Comprehensive Core API for applicant portals and administrative dashboards including strict Maker-Checker workflows, Paystack integration, and Cloudinary proxies, derived solely from upstream SRS.\nservers:\n  - url: /api/v1\ncomponents:\n  securitySchemes:\n    bearerAuth:\n      type: http\n      scheme: bearer\n      bearerFormat: JWT\n  schemas:\n    ApplicationDTO:\n      type: object\n      properties:\n        id: { type: string }\n        applicantId: { type: string }\n        status:\n          type: string\n          enum: [DRAFT, PAID, BIO_DATA, SSC_QUAL, PROGRAMME_QUAL, SUBMITTED, EXAM_SCHEDULED, SCORED, DECISION_PENDING, ADMITTED, REJECTED, ACCEPTANCE_PAID]\n        score: { type: number, nullable: true }\n        examCentre: { type: string, nullable: true }\n    UserDTO:\n      type: object\n      properties:\n        id: { type: string }\n        email: { type: string }\n        role: \n          type: string\n          enum: [Applicant, Admission Officer, Head of Admissions, ICT Officer, Head of ICT, System Admin, School Board Chairman]\n        status: { type: string }\n    PaymentDTO:\n      type: object\n      properties:\n        id: { type: string }\n        amount: { type: number }\n        reference: { type: string }\n        status: { type: string, enum: [PENDING, SUCCESS, FAILED] }\n        type: { type: string, enum: [APPLICATION_FEE, ACCEPTANCE_FEE] }\npaths:\n  /api/v1/auth/register:\n    post:\n      operationId: AUTH_REGISTER\n      summary: Applicant Registration\n      description: \"Registers a new applicant account.\"\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              properties:\n                email: { type: string }\n                password: { type: string }\n                firstName: { type: string }\n                lastName: { type: string }\n      responses:\n        '201':\n          description: Created\n  /api/v1/auth/login:\n    post:\n      operationId: AUTH_LOGIN\n      summary: User Authentication\n      description: \"[RTM: SRS-004] Validates credentials and returns JWT tokens for authentication.\"\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              properties:\n                email: { type: string }\n                password: { type: string }\n      responses:\n        '200':\n          description: Login successful\n  /api/v1/auth/refresh-token:\n    post:\n      operationId: AUTH_REFRESH\n      summary: Refresh JWT Token\n      description: \"[RTM: SRS-004] Generates a new access token via HttpOnly refresh cookie.\"\n      responses:\n        '200':\n          description: Success\n  /api/v1/auth/forgot-password:\n    post:\n      operationId: AUTH_FORGOT_PASSWORD\n      summary: Request Password Reset\n      description: \"[RTM: SRS-004] Triggers password reset email.\"\n      responses:\n        '200':\n          description: Success\n  /api/v1/auth/reset-password:\n    post:\n      operationId: AUTH_RESET_PASSWORD\n      summary: Execute Password Reset\n      description: \"[RTM: SRS-004] Resets password using provided reset token.\"\n      responses:\n        '200':\n          description: Success\n  /api/v1/auth/me:\n    get:\n      operationId: AUTH_ME\n      summary: Get current profile\n      description: \"[RTM: SRS-001, SRS-004] Utilizes API Token Extraction Middleware to return the authenticated user's profile.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: Success\n  /api/v1/admin/users:\n    get:\n      operationId: ADMIN_GET_USERS\n      summary: List all users (System Admin)\n      description: \"[RTM: SRS-005, STRS-002] Returns a list of users mapped to their RBAC roles.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ADMIN_CREATE_USER\n      summary: Create new admin user\n      description: \"[RTM: SRS-005] Allows System Admins to manage users and assign roles based on strict RBAC policies.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/admin/users/{id}/status:\n    patch:\n      operationId: ADMIN_UPDATE_USER_STATUS\n      summary: Disable/Enable User\n      description: \"[RTM: SRS-005] System Admin capability to revoke access.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Status updated\n  /api/v1/academic/faculties:\n    get:\n      operationId: ACADEMIC_GET_FACULTIES\n      summary: Get Faculties\n      description: \"[RTM: SRS-006] Retrieves hierarchy.\"\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ACADEMIC_CREATE_FACULTY\n      summary: Create Faculty\n      description: \"[RTM: SRS-006] Manages the core academic hierarchy.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/academic/departments:\n    get:\n      operationId: ACADEMIC_GET_DEPARTMENTS\n      summary: Get Departments\n      description: \"[RTM: SRS-006] Retrieves hierarchy.\"\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ACADEMIC_CREATE_DEPARTMENT\n      summary: Create Department\n      description: \"[RTM: SRS-006] Manages the core academic hierarchy.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/academic/programs:\n    get:\n      operationId: ACADEMIC_GET_PROGRAMS\n      summary: Get Programs\n      description: \"[RTM: SRS-006] Retrieves hierarchy.\"\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ACADEMIC_CREATE_PROGRAM\n      summary: Create Program\n      description: \"[RTM: SRS-006] Manages the core academic hierarchy.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/academic/windows:\n    get:\n      operationId: ACADEMIC_GET_WINDOWS\n      summary: Get Application Windows\n      description: \"[RTM: SRS-007] View active/inactive application windows.\"\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: ACADEMIC_CREATE_WINDOW\n      summary: Configure Application Window (Head of Admissions)\n      description: \"[RTM: SRS-007] Manages Application Windows (cohorts/intakes) against which applicants are validated.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Configured\n  /api/v1/applications:\n    get:\n      operationId: APP_LIST_ALL\n      summary: List all applications (Admin)\n      description: \"[RTM: SRS-007, STRS-002] List all submitted applications for processing.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: OK\n    post:\n      operationId: APP_INITIALIZE\n      summary: Initialize New Application Draft\n      description: \"[RTM: CONOPS-001] Initiates the admissions workflow validation process.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '201':\n          description: Created\n  /api/v1/applications/my:\n    get:\n      operationId: APP_LIST_MY\n      summary: Get My Applications\n      description: \"[RTM: STRS-002] Retrieves the authenticated applicant's application status.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: OK\n  /api/v1/applications/{id}:\n    get:\n      operationId: APP_GET_DETAILS\n      summary: Get Application Details\n      description: \"[RTM: SRS-007] Retrieves full data for an application (Bio-data, etc).\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: OK\n  /api/v1/applications/{id}/bio-data:\n    put:\n      operationId: APP_SUBMIT_BIODATA\n      summary: Submit Bio-Data Form\n      description: \"[RTM: CONOPS-001] Saves bio-data ensuring it complies with the Admissions Management requirements.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Saved\n  /api/v1/applications/{id}/ssc-qualifications:\n    put:\n      operationId: APP_SUBMIT_SSC\n      summary: Submit SSC Qualifications\n      description: \"[RTM: CONOPS-001] Verifies SSC qualification entry.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Saved\n  /api/v1/applications/{id}/program-qualifications:\n    put:\n      operationId: APP_SUBMIT_PROGRAM_QUAL\n      summary: Submit Programme-Specific Qualifications\n      description: \"[RTM: CONOPS-001] Verifies Program requirements (SSCE subjects and minimum grades).\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Saved\n  /api/v1/applications/{id}/submit:\n    post:\n      operationId: APP_FINALIZE_SUBMISSION\n      summary: Finalize Application Submission\n      description: \"[RTM: CONOPS-001] Finalizes application validation against active windows.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Submitted\n  /api/v1/applications/{id}/exam-centre:\n    post:\n      operationId: APP_ASSIGN_EXAM_CENTRE\n      summary: Assign Exam Centre and Venue\n      description: \"[RTM: SRS-007] Updates the application with examination centre assignment.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Assigned\n  /api/v1/applications/{id}/score:\n    post:\n      operationId: APP_MAKER_ENTER_SCORE\n      summary: Maker - Enter Exam Score\n      description: \"[RTM: SRS-007, STRS-002] Maker action to submit exam score, logged in the audit trail.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Score recorded\n  /api/v1/applications/scores/publish:\n    post:\n      operationId: APP_CHECKER_PUBLISH_SCORES\n      summary: Checker - Publish Exam Scores in Batch\n      description: \"[RTM: SRS-007] Checker action to publish previously entered scores.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: Published\n  /api/v1/applications/{id}/recommend:\n    post:\n      operationId: APP_MAKER_RECOMMEND\n      summary: Maker - Recommend Admission\n      description: \"[RTM: SRS-007] Maker action to propose admission.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Recommended\n  /api/v1/applications/{id}/approve:\n    post:\n      operationId: APP_CHECKER_APPROVE\n      summary: Checker - Approve Admission Grant\n      description: \"[RTM: SRS-007] Checker action to finalize admission grant.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Approved\n  /api/v1/applications/{id}/reject:\n    post:\n      operationId: APP_CHECKER_REJECT\n      summary: Checker - Reject Admission\n      description: \"[RTM: SRS-007] Checker action to reject admission.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: Rejected\n  /api/v1/payments/initialize:\n    post:\n      operationId: PAYMENT_INITIALIZE\n      summary: Initialize Paystack Payment\n      description: \"[RTM: SYRS-001, STRS-001] Initiates a secure online transaction process to pay application or acceptance fees.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: URL returned\n  /api/v1/payments/webhook:\n    post:\n      operationId: PAYMENT_WEBHOOK\n      summary: Paystack Webhook Receiver\n      description: \"[RTM: SYRS-001] Validates the Paystack webhook signature and transitions application state to PAID.\"\n      responses:\n        '200':\n          description: Webhook received\n  /api/v1/files/upload-preset:\n    post:\n      operationId: FILES_GET_PRESET\n      summary: Request Cloudinary Signed Upload Preset\n      description: \"[RTM: CONOPS-001] Securely generates an upload proxy parameter for Cloudinary document submission.\"\n      security:\n        - bearerAuth: []\n      responses:\n        '200':\n          description: Returned\n  /api/v1/applications/{id}/exam-slip:\n    get:\n      operationId: DOC_GET_EXAM_SLIP\n      summary: Download Exam Slip PDF\n      description: \"[RTM: SRS-003, STRS-002] Generates and serves printable A4-sized exam slip documents.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: PDF stream\n  /api/v1/applications/{id}/admission-letter:\n    get:\n      operationId: DOC_GET_ADMISSION_LETTER\n      summary: Download Admission Letter PDF\n      description: \"[RTM: SRS-003, STRS-002] Generates and serves printable A4-sized admission letter documents.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: PDF stream\n  /api/v1/payments/{id}/receipt:\n    get:\n      operationId: DOC_GET_RECEIPT\n      summary: Download Transaction Receipt PDF\n      description: \"[RTM: SRS-003] Generates and serves printable A4-sized receipt documents.\"\n      security:\n        - bearerAuth: []\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: { type: string }\n      responses:\n        '200':\n          description: PDF stream\n"
+    }
+  ]
+}

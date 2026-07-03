@@ -1,0 +1,37 @@
+{
+  "artifact_id": 43,
+  "artifact_title": "Seeding Specification",
+  "standard": "ISO/IEC/IEEE 29119",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-43, Title: Seeding Specification, Version 1.0",
+    "1_2_document_overview": "This document formally defines the database seeding requirements, synthetic data generation constraints, and anonymisation protocols for the Remington College Admissions Portal testing and development environments.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, documents via Cloudinary, and payments via Paystack."
+  },
+  "2_referenced_documents": [
+    "Upstream SDD (Doc 37)",
+    "Upstream Access Control Spec (Doc 31)",
+    "Upstream API Spec (Doc 33)"
+  ],
+  "3_seed_volumes_and_constraints": {
+    "3_1_volume_limits": {
+      "applicants": 100,
+      "applications": 200,
+      "payments": 400,
+      "scores": 200
+    },
+    "3_2_anonymisation_requirements": {
+      "staging": "All applicant PII (Personally Identifiable Information) must be anonymised. Payment references and transaction IDs must be replaced with designated Paystack test references.",
+      "development": "Fully synthetic seed data is mandated. No production data or real PII may exist in the development environment under any circumstances."
+    }
+  },
+  "4_data_generation_procedures": {
+    "4_1_maker_checker_workflow": "Seed data must cover both pending and approved states for admission decisions and score entries to fully test the maker-checker workflows.",
+    "4_2_payment_states": "Seed data must include payments in UNPAID, PAID (application fee), and ACCEPTANCE_PAID states.",
+    "4_3_role_assignments": "Seed data must generate test users for all 7 RBAC roles (Applicant, Admissions Officer, ICT Officer, Head of ICT, System Admin, School Board Chairman, Head of Admissions) with appropriate intersection permissions."
+  },
+  "5_implementation_guidelines": {
+    "5_1_framework": "Seed scripts shall be implemented using Prisma/Sequelize seeding utilities depending on the final ORM, executed automatically during CI/CD teardown/setup.",
+    "5_2_idempotency": "All operations must be idempotent and safely re-runnable without constraint violations."
+  }
+}

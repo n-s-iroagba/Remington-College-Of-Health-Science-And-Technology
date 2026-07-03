@@ -1,0 +1,25 @@
+{
+  "artifact_id": 50,
+  "artifact_title": "Disposal and Decommissioning Plan",
+  "standard": "ISO 15288 \u00a76.4.14",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-50, Title: Disposal and Decommissioning Plan, Version 1.0",
+    "1_2_document_overview": "This document details the procedures for the secure decommissioning and safe disposal of the Remington College Admissions Portal system elements at the end of their operational lifecycle.",
+    "1_3_system_overview": "Includes procedures for terminating external service agreements (Paystack, Cloudinary), data retention, and secure destruction."
+  },
+  "2_referenced_documents": [
+    "Upstream Validation Report (Doc 49)",
+    "Upstream SEMP (Doc 01)"
+  ],
+  "3_disposal_requirements": {
+    "3_1_data_hold_requirements": "Admission records and financial transactions must be retained for 7 years in accordance with NBTE (National Board for Technical Education) requirements.",
+    "3_2_contract_termination_obligations": "Paystack and Cloudinary API keys must be explicitly revoked. All applicant data must be exported and securely transferred to cold storage before service termination.",
+    "3_3_data_destruction_standard": "Any remaining PII and application data beyond the 7-year retention period must undergo NDPR-compliant data deletion, accompanied by a formal certificate of destruction."
+  },
+  "4_disposal_execution_procedures": {
+    "4_1_system_shutdown": "1. Notify applicants and active users 30 days prior. 2. Place API in Maintenance/Read-Only Mode. 3. Export DB backups and verify hashes.",
+    "4_2_verification_of_disposal": "System Admin must verify that all Cloudinary assets are deleted and Paystack webhooks are deactivated.",
+    "4_3_final_sign_off": "Head of ICT and School Board Chairman must review and sign the final certificate of destruction."
+  }
+}

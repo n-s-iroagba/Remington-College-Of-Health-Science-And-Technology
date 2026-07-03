@@ -1,0 +1,25 @@
+{
+  "artifact_id": 46,
+  "artifact_title": "Software Maintenance Plan (SMP)",
+  "standard": "ISO 14764",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-46, Title: Software Maintenance Plan, Version 1.0",
+    "1_2_document_overview": "This document details the maintenance strategy for the Remington College Admissions Portal, covering corrective, adaptive, perfective, and preventive maintenance.",
+    "1_3_system_overview": "The portal architecture is a monolithic Node.js application deployed in containers, requiring regular maintenance of its Paystack and Cloudinary integrations."
+  },
+  "2_referenced_documents": [
+    "Upstream Incident Response (Doc 44)",
+    "Upstream SEMP (Doc 01)"
+  ],
+  "3_maintenance_process": {
+    "3_1_corrective_maintenance": "Bug fixes must be deployed within the SLA defined in inputs.json (Critical: 4 hours, High: 24 hours, Medium: 1 week, Low: Next sprint).",
+    "3_2_adaptive_maintenance": "Updates due to changes in NDPR regulations, Paystack API deprecations, or NBTE admission guidelines.",
+    "3_3_perfective_maintenance": "UI/UX enhancements, such as improving the applicant dashboard loading times and optimizing the Cloudinary signed-url delivery.",
+    "3_4_preventive_maintenance": "Weekly dependency vulnerability scans (npm audit) and monthly database index optimization to prevent latency on applicant lookups."
+  },
+  "4_maintenance_organization": {
+    "4_1_team_structure": "The maintenance team consists of 2 individuals: the Head of ICT and the System Admin.",
+    "4_2_change_control_board": "All maintenance releases must be approved by the Head of Admissions (functional) and Head of ICT (technical)."
+  }
+}

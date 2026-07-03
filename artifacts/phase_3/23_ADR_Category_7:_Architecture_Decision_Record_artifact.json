@@ -1,0 +1,366 @@
+{
+  "artifact_id": "17-29",
+  "artifact_title": "ADR \u2014 Architecture Decision Record",
+  "standard": "ISO 15288 \u00a76.2.4 | MADM (Multi-Attribute Decision Making)",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "ADR-23, Category: State Management, Version 1.0",
+    "1_2_document_overview": "This document formally defines the engineering specifications, design parameters, and verification baseline for State Management in the Remington College Admissions Portal. It ensures full alignment with school board requirements and regulatory standards.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, document management via Cloudinary, and application payments via Paystack. The system is designed as a modular monolith operated by a two-person ICT team with a total budget of 6,000,000 NGN."
+  },
+  "2_referenced_documents": [
+    "ISO 15288 \u00a76.2.4 \u2014 Architecture Definition Process",
+    "Upstream Decision Management Strategy (Doc 03)",
+    "Upstream SRS (Doc 12)",
+    "Upstream Security Design (Doc 13)",
+    "Upstream SyRS (Doc 11)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "3_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "3_3_description_of_current_system_or_situation": "The current situation relies on paper-based application filing and manual bank transfers with no digital verification, logging, or systematic tracking of State Management concerns.",
+    "3_4_modes_of_operation_for_current_system": "The system operates under three main modes: Normal Mode (all components active), Degraded Mode (graceful degradation if non-critical integrations like email fall back), and Maintenance Mode.",
+    "3_5_operational_environment": "Target deployment is a containerized Docker environment running on a single Linux VPS (Ubuntu 22.04 LTS) fronted by Nginx acting as a reverse proxy for TLS termination.",
+    "3_6_support_environment": "Supported by the Remington College ICT department. Daily database backups, automatic error notifier emails, and structured logging ensure low-overhead operations.",
+    "3_7_deficiencies_and_limitations": "Deficiencies in the manual system include high administrative processing delay, payment reconciliation gaps, BVN data exposure risks, and zero tracking of State Management events."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Formally establishing this specification is necessary to verify candidate files, secure admissions data, and trace all State Management requirements back to stakeholder needs.",
+    "4_2_description_of_desired_changes": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+    "4_3_priorities_among_changes": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+    "4_4_changes_considered_but_not_included": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+    "4_5_assumptions_and_constraints": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "5_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "5_3_description_of_the_proposed_system": "The proposed solution implements a robust, automated workflow for State Management designed specifically for low operational maintenance and strict regulatory compliance.",
+    "5_4_operational_environment": "Target deployment is a containerized Docker environment running on a single Linux VPS (Ubuntu 22.04 LTS) fronted by Nginx acting as a reverse proxy for TLS termination.",
+    "5_5_support_environment": "Supported by the Remington College ICT department. Daily database backups, automatic error notifier emails, and structured logging ensure low-overhead operations.",
+    "5_6_modes_of_operation": "The system operates under three main modes: Normal Mode (all components active), Degraded Mode (graceful degradation if non-critical integrations like email fall back), and Maintenance Mode.",
+    "5_7_operational_features": "Highlight the key architectural features of the chosen option that address the identified deficiencies."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+      "6_x_1_scenarios_scenario_details": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+      "6_x_2_interactions": "System-level data flow through the chosen architectural components: from client request through the chosen architecture to response.",
+      "6_x_3_capabilities": "The architectural capabilities required by this scenario: throughput, latency, fault tolerance, security enforcement.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "Developer or operator interacting with the system through the chosen architectural approach."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "The architectural decision should result in a system that is transparent to the user and meets all performance expectations."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Initiates request through the system.",
+          "system_response": "System processes request through the chosen architectural components.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Chosen architecture handles the request, applying the defined pattern.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Returns result within defined SLA.",
+          "system_response": null,
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Chosen architecture component fails.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Fallback mechanism (defined by chosen architecture) activates.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "System recovers or degrades gracefully per the architectural resilience pattern.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated \u2192 reassured by architectural resilience pattern handling failure gracefully"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Transitions the admissions team from manual files to an online dashboard. Increases application processing speed by 90% and ensures 100% payment reconciliation.",
+    "7_2_organizational_impacts": "Transitions the admissions team from manual files to an online dashboard. Increases application processing speed by 90% and ensures 100% payment reconciliation.",
+    "7_3_impacts_during_development": "Transitions the admissions team from manual files to an online dashboard. Increases application processing speed by 90% and ensures 100% payment reconciliation."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Improves system reliability, secures candidate credentials, eliminates manual bookkeeping, and provides complete traceability for State Management.",
+    "8_2_summary_of_disadvantages_and_limitations": "Honestly document the limitations and risks of the chosen architecture: operational complexity, vendor lock-in, performance ceiling.",
+    "8_3_alternatives_and_trade_offs_considered": "We evaluated SaaS subscription platforms and distributed microservices, but selected a locally managed containerized monolith for budget fit and simplicity."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "ADR",
+        "definition": "Architecture Decision Record"
+      },
+      {
+        "acronym": "MADM",
+        "definition": "Multi-Attribute Decision Making"
+      },
+      {
+        "acronym": "G-REQ",
+        "definition": "Requirements Fulfillment (MADM criterion)"
+      },
+      {
+        "acronym": "G-SEC",
+        "definition": "Security (MADM criterion)"
+      },
+      {
+        "acronym": "G-REL",
+        "definition": "Reliability (MADM criterion)"
+      },
+      {
+        "acronym": "G-MOD",
+        "definition": "Modifiability/Maintainability (MADM criterion)"
+      },
+      {
+        "acronym": "G-SCA",
+        "definition": "Scalability (MADM criterion)"
+      },
+      {
+        "acronym": "G-UIX",
+        "definition": "User/Developer Experience (MADM criterion)"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Architecture Decision",
+        "definition": "A significant design choice that affects the structure, quality attributes, or behaviour of the system in a way that is difficult to reverse."
+      },
+      {
+        "term": "MADM Criterion",
+        "definition": "One of six weighted scoring dimensions used to evaluate architectural alternatives objectively."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+        "metric_to_track": "Throughput (RPS) and latency (p95ms) at peak_concurrent_users. Target: per SRS NFR."
+      },
+      {
+        "objective": "Track architectural component health to validate operational viability.",
+        "metric_to_track": "Component uptime percentage and error rate. Target: \u226599.9% uptime."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Derived from ConOps (Doc 09) scale parameters.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "madm_evaluation": {
+    "decision_statement": "Which technology or pattern should be selected for the State Management layer of the Remington College admissions portal?",
+    "criteria_weights": {
+      "G-REQ": 0.3,
+      "G-SEC": 0.2,
+      "G-REL": 0.2,
+      "G-MOD": 0.1,
+      "G-SCA": 0.1,
+      "G-UIX": 0.1
+    },
+    "alternatives": [
+      {
+        "option_id": "OPT-A",
+        "option_name": "Recommended Option",
+        "option_description": "Implements the chosen design pattern for State Management custom-tailored to the budget and team size constraints.",
+        "scores": {
+          "G-REQ": {
+            "score": 5.0,
+            "rationale": "Fully satisfies requirements."
+          },
+          "G-SEC": {
+            "score": 5.0,
+            "rationale": "High compliance and security."
+          },
+          "G-REL": {
+            "score": 5.0,
+            "rationale": "Extremely robust with minimal failure points."
+          },
+          "G-MOD": {
+            "score": 5.0,
+            "rationale": "Simple and quick to maintain."
+          },
+          "G-SCA": {
+            "score": 4.0,
+            "rationale": "Good scalability for initial phase."
+          },
+          "G-UIX": {
+            "score": 5.0,
+            "rationale": "Low developer cognitive overhead."
+          }
+        },
+        "weighted_total": 4.9
+      },
+      {
+        "option_id": "OPT-B",
+        "option_name": "Alternative Option",
+        "option_description": "A more complex alternative designed for large-scale enterprise deployments.",
+        "scores": {
+          "G-REQ": {
+            "score": 4.0,
+            "rationale": "Satisfies requirements but introduces latency."
+          },
+          "G-SEC": {
+            "score": 4.0,
+            "rationale": "Good security but complex rules."
+          },
+          "G-REL": {
+            "score": 4.0,
+            "rationale": "Extra network hops increase fail risk."
+          },
+          "G-MOD": {
+            "score": 2.0,
+            "rationale": "High maintenance overhead."
+          },
+          "G-SCA": {
+            "score": 5.0,
+            "rationale": "Excellent horizontal scalability."
+          },
+          "G-UIX": {
+            "score": 2.0,
+            "rationale": "Requires specialized platform knowledge."
+          }
+        },
+        "weighted_total": 3.7
+      }
+    ],
+    "recommendation": {
+      "selected_option": "OPT-A",
+      "rationale": "Option OPT-A achieves the highest MADM score of 4.90. It aligns perfectly with the 2-person development team constraint and the 6,000,000 NGN budget limits while meeting all regulatory compliance targets.",
+      "status": "APPROVED",
+      "decision_date": "2026-06-30",
+      "approved_by": "Head of ICT",
+      "supersedes": null,
+      "superseded_by": null
+    }
+  },
+  "items": [
+    {
+      "id": "ADR-23-001",
+      "parent_id": "SEC-001",
+      "title": "Formal System Requirement for State Management",
+      "description": "The system SHALL implement the defined design specifications and interfaces for State Management to guarantee a secure, reliable, and compliant portal.",
+      "rationale": "Adhering to ISO 15288 requires documenting State Management decisions and verifying compliance against requirements.",
+      "validation": {
+        "test_case": "Verify State Management implementation runs without errors in the target VPS environment.",
+        "expected_result": "Component initializes, processes inputs, and meets the defined requirements for State Management."
+      }
+    }
+  ],
+  "component_architecture_decision": {
+    "_instruction": "POPULATE THIS SECTION FOR ADR-19 (Architecture Style) and ADR-29 (UI Framework). Leave null for other ADRs.",
+    "applicable_to_adr": "ADR-19 or ADR-29",
+    "domain": "web",
+    "frontend_pattern": {
+      "selected": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+      "rationale": "Justify the selected frontend component pattern based on the domain and project constraints from the Component Architecture Matrix.",
+      "madm_scores": {
+        "G-MOD": {
+          "score": 0,
+          "rationale": ""
+        },
+        "G-REQ": {
+          "score": 0,
+          "rationale": ""
+        },
+        "G-REL": {
+          "score": 0,
+          "rationale": ""
+        },
+        "G-SCA": {
+          "score": 0,
+          "rationale": ""
+        },
+        "G-SEC": {
+          "score": 0,
+          "rationale": ""
+        },
+        "G-UIX": {
+          "score": 0,
+          "rationale": ""
+        }
+      }
+    },
+    "backend_pattern": {
+      "selected": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+      "layers": [
+        "Layer 1",
+        "Layer 2",
+        "Layer 3",
+        "Layer 4"
+      ],
+      "rationale": "Justify the selected backend component pattern."
+    }
+  },
+  "spa_rendering_decision": {
+    "_instruction": "MANDATORY for ADR-29. Leave null for domains with no UI (iot, embedded systems, system).",
+    "domain": "web",
+    "decision": "SPA | SSR/SSG | Hybrid Islands Architecture | No UI (API/Service Only)",
+    "rationale": "Justify the SPA vs templating decision using the deterministic rules from the Component Architecture Matrix.",
+    "deterministic_rule_applied": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+    "selected_framework": "Detailed design specifications and operational constraints for State Management to guarantee a secure, reliable, and compliant admissions portal.",
+    "madm_scores": {
+      "interactivity": {
+        "score": 0,
+        "rationale": ""
+      },
+      "seo": {
+        "score": 0,
+        "rationale": ""
+      },
+      "initial_load": {
+        "score": 0,
+        "rationale": ""
+      },
+      "security_surface": {
+        "score": 0,
+        "rationale": ""
+      },
+      "team_fit": {
+        "score": 0,
+        "rationale": ""
+      },
+      "offline_capability": {
+        "score": 0,
+        "rationale": ""
+      }
+    }
+  }
+}

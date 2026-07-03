@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Applicant Dashboard | Remington College</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+        }
+        .wine-glow:focus-within {
+            box-shadow: 0 0 0 2px rgba(114, 47, 55, 0.2);
+            border-color: #722F37;
+        }
+        .chiseled-primary {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d3449;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #722F37;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#581b24",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "surface-variant": "#2d3449",
+                        "surface-dim": "#0b1326",
+                        "tertiary": "#92d6a4",
+                        "on-background": "#dae2fd",
+                        "on-tertiary-container": "#7ec191",
+                        "surface-container-low": "#131b2e",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-fixed": "#d5e3fd",
+                        "tertiary-fixed": "#adf2be",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "on-error-container": "#ffdad6",
+                        "surface-elevated": "#1e293b",
+                        "on-primary-fixed-variant": "#753139",
+                        "error": "#ffb4ab",
+                        "surface": "#0b1326",
+                        "on-tertiary": "#00391c",
+                        "accent-dark": "#5C252C",
+                        "tertiary-fixed-dim": "#92d6a4",
+                        "on-surface-variant": "#d8c1c2",
+                        "surface-container-lowest": "#060e20",
+                        "surface-tint": "#ffb2b8",
+                        "text-secondary": "#94a3b8",
+                        "primary-fixed": "#ffdadb",
+                        "accent-light": "#8B3A42",
+                        "surface-container-high": "#222a3d",
+                        "on-surface": "#dae2fd",
+                        "tertiary-container": "#04502a",
+                        "on-primary-container": "#f499a0",
+                        "inverse-primary": "#92484f",
+                        "primary": "#ffb2b8",
+                        "on-secondary-container": "#abb9d2",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "primary-container": "#722f37",
+                        "on-tertiary-fixed-variant": "#07522c",
+                        "surface-container": "#171f33",
+                        "primary-fixed-dim": "#ffb2b8",
+                        "on-primary-fixed": "#3c0610",
+                        "secondary-container": "#3c4a5e",
+                        "outline": "#a18c8c",
+                        "on-secondary": "#233144",
+                        "inverse-on-surface": "#283044",
+                        "surface-bright": "#31394d",
+                        "text-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "background": "#0b1326",
+                        "on-tertiary-fixed": "#00210e",
+                        "surface-container-highest": "#2d3449",
+                        "secondary": "#b9c7e0",
+                        "outline-variant": "#534343"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "sidebar-width": "280px",
+                        "container-max": "1440px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "sidebar-collapsed": "80px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Outfit"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Outfit"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-white">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-md border-b border-surface-container-highest h-16">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-full flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-primary font-headline-sm font-bold tracking-tight">
+                    Remington<span class="text-on-surface">College</span>
+</div>
+<div class="hidden md:flex gap-6 ml-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md" href="#">Admissions</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md" href="#">About</a>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="hidden md:flex flex-col items-end mr-2">
+<span class="font-label-md text-on-surface">Welcome, John Doe</span>
+<span class="text-[10px] uppercase tracking-widest text-text-secondary">Applicant ID: #RC-9921</span>
+</div>
+<div class="relative group cursor-pointer h-10 w-10 rounded-full border border-surface-container-highest overflow-hidden active:scale-95 transition-transform">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young medical student with a clean-cut appearance, wearing a white clinical coat in a softly blurred laboratory setting. The lighting is crisp and cool, reflecting a sterile, high-end medical institution environment. The color palette features deep slates and subtle ivory tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbWYzUdQQsSujavL7ytEXGr_q6O0s3k6J8fDqhrOOX0AHc00DdKrrrKEYfsuQutW0wVNc1XGsrOOc30y3e8qdAut_-G0Fd0jj_VJHTRF2YvyHPGnW6PtQ5L3e9iOx_YufIn2nSqbVm4X9QzpgwwW1sMTfkR6pRwvpSTTW62VeIwR_jfH5w99XFiQ2489bhS8Z6Nd9Z_f08ISCKX8zyAFWz8QKN0gSKtp8IQ81vt7ZlEPz-fzVHouBEBAsihgz8AdJ-vZ9WeJ4gsag"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="pt-24 pb-16 min-h-screen px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row gap-gutter">
+<!-- Navigation Sidebar (Mockup for Admin Portal Vibe) -->
+<aside class="hidden md:flex flex-col w-sidebar-collapsed lg:w-sidebar-width shrink-0 gap-stack-lg">
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 p-4 bg-primary-container/10 border-l-4 border-primary-container text-primary-container rounded-r-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" data-weight="fill">dashboard</span>
+<span class="hidden lg:inline font-headline-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="hidden lg:inline font-body-md">Documents</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="hidden lg:inline font-body-md">Results</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="hidden lg:inline font-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-stack-md glass-panel rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+<span class="text-body-sm text-text-secondary">System Online</span>
+</div>
+<p class="text-[11px] text-text-secondary mt-1">Institutional Support Available 24/7</p>
+</div>
+</aside>
+<!-- Dynamic Content Canvas -->
+<div class="flex-grow flex flex-col gap-stack-lg">
+<!-- Hero Header Section -->
+<section class="flex flex-col gap-2">
+<h1 class="font-headline-lg text-headline-lg md:text-display-lg text-on-surface">Application Overview</h1>
+<p class="text-text-secondary font-body-lg max-w-2xl">Monitor your progression through the Remington College Medical Health Science admission cycle. All updates are reflected in real-time.</p>
+</section>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Application Status Card -->
+<div class="lg:col-span-7 group relative overflow-hidden glass-panel rounded-xl p-stack-lg flex flex-col justify-between min-h-[240px] hover:border-primary-container transition-all duration-300">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-[10px] uppercase tracking-[0.2em] text-text-secondary font-bold">Current Standing</span>
+<h2 class="font-headline-md text-on-surface mt-1">Application Status</h2>
+</div>
+<div class="px-4 py-1.5 bg-primary-container/20 border border-primary-container/30 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary font-label-md">Review Pending</span>
+</div>
+</div>
+<div class="mt-8 flex flex-col gap-4">
+<div class="flex justify-between text-body-sm">
+<span class="text-text-secondary">Completion Progress</span>
+<span class="text-primary">85%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[85%] relative">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/20"></div>
+</div>
+</div>
+</div>
+<p class="mt-6 text-body-sm text-text-secondary italic">"Your medical records and academic transcripts are currently being validated by the Registrar's Office. Anticipated decision timeline: 10-14 business days."</p>
+</div>
+<!-- Exam Information Card -->
+<div class="lg:col-span-5 glass-panel rounded-xl p-stack-lg flex flex-col border-l-4 border-l-tertiary">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-tertiary/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+</div>
+<h2 class="font-headline-sm text-on-surface">Entrance Examination</h2>
+</div>
+<div class="flex flex-col gap-stack-md flex-grow">
+<div class="p-stack-md bg-surface-container-low rounded-lg border border-surface-container-highest">
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-text-secondary" data-icon="calendar_month">calendar_month</span>
+<div>
+<p class="font-label-md text-on-surface">15th July 2026</p>
+<p class="text-body-sm text-text-secondary">9:00 AM Prompt</p>
+</div>
+</div>
+</div>
+<div class="p-stack-md bg-surface-container-low rounded-lg border border-surface-container-highest">
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-text-secondary" data-icon="location_on">location_on</span>
+<div>
+<p class="font-label-md text-on-surface">ICT Lab C</p>
+<p class="text-body-sm text-text-secondary">Main Academic Building, North Wing</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-stack-lg pt-stack-md border-t border-surface-container-highest">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-text-secondary">Type</span>
+<span class="text-on-surface font-medium">CBT (Computer Based Test)</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons Section -->
+<div class="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-gutter mt-stack-md">
+<!-- Download Exam Slip -->
+<button class="flex flex-col items-center justify-center p-stack-lg glass-panel rounded-xl border border-primary-container/40 hover:bg-primary-container/10 transition-all duration-300 group active:scale-[0.98]">
+<div class="p-4 rounded-full bg-primary-container/20 text-primary-container mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-3xl" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<span class="font-headline-sm text-on-surface">Download Exam Slip</span>
+<p class="text-body-sm text-text-secondary text-center mt-2 px-4">Required for entry into the examination hall on July 15th.</p>
+</button>
+<!-- View Receipt -->
+<button class="flex flex-col items-center justify-center p-stack-lg bg-surface-container-high/40 border border-surface-container-highest rounded-xl hover:bg-surface-container-high transition-all duration-300 group active:scale-[0.98]">
+<div class="p-4 rounded-full bg-surface-container-highest text-on-surface mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-3xl" data-icon="receipt_long">receipt_long</span>
+</div>
+<span class="font-headline-sm text-on-surface">View Receipt</span>
+<p class="text-body-sm text-text-secondary text-center mt-2 px-4">Access and download your application fee transaction history.</p>
+</button>
+<!-- Download Admission Letter (Locked) -->
+<div class="flex flex-col items-center justify-center p-stack-lg bg-surface-container-lowest border border-dashed border-surface-container-highest rounded-xl cursor-not-allowed opacity-60">
+<div class="p-4 rounded-full bg-surface-container/50 text-text-secondary mb-4">
+<span class="material-symbols-outlined !text-3xl" data-icon="lock" data-weight="fill">lock</span>
+</div>
+<span class="font-headline-sm text-text-secondary">Admission Letter</span>
+<div class="mt-2 px-3 py-1 bg-surface-container-highest rounded text-[10px] uppercase tracking-widest text-text-secondary font-bold">
+                            Decision Pending
+                        </div>
+<p class="text-body-sm text-text-secondary text-center mt-2 px-4">This document will unlock once the admission committee reaches a verdict.</p>
+</div>
+</div>
+</div>
+<!-- Informational Message -->
+<div class="mt-auto p-stack-lg bg-surface-container-lowest/50 border border-surface-container-highest rounded-xl flex gap-stack-lg items-center">
+<div class="hidden sm:flex shrink-0 h-16 w-16 bg-surface-container rounded-full overflow-hidden">
+<img class="w-full h-full object-cover opacity-80" data-alt="A macro close-up of a high-tech medical scanner lens with circular glowing patterns in deep crimson and electric white. The style is ultra-modern and clinical, emphasizing surgical precision and advanced healthcare technology. The mood is sophisticated and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkZoa6a-EYLZ_86eA6lh9xOkmC2B8fkxh1mOCMy6AaR9HpbG08GqnVmMyI4zp7xSmXC84VK9mzI-1O3LHLxVxwAj8fJqXbSldiWV-_TlM1hU95g2VL-Zk0wvWRAic0q3do5C4tbXp64LpDqBGzbXZVNdj2BhjHJHEUJSkJuciCJhDWD6_UdSNutsMFmMqAS80admRY9QXkYCDOukhxt9VNQZlSSbVekkSzwQa0V7Cew_0SEcEUct4GvvNkmA2WrqegdxmxGuAn1OI"/>
+</div>
+<div class="flex-grow">
+<h3 class="font-label-md text-on-surface uppercase tracking-wider">Health Science Integrity</h3>
+<p class="text-body-sm text-text-secondary">Remington College maintains the highest standards of medical academia. Ensure all submitted credentials are verified copies to avoid application cancellation.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-container-lowest border-t border-surface-container-highest mt-12">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-stack-md">
+<div class="flex flex-col md:items-start items-center">
+<div class="text-label-md font-label-md uppercase tracking-wider text-on-surface">Remington College</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">© 2024 Remington College Medical Health Science Institution. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-secondary-container hover:text-primary transition-colors font-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-secondary-container hover:text-primary transition-colors font-body-sm" href="#">Terms of Service</a>
+<a class="text-on-secondary-container hover:text-primary transition-colors font-body-sm" href="#">Contact Support</a>
+<a class="text-on-secondary-container hover:text-primary transition-colors font-body-sm" href="#">Accreditation</a>
+</div>
+</div>
+</footer>
+<!-- Interactive Micro-Interactions -->
+<script>
+        // Simple hover effect for cards to simulate institutional prestige
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Handle disabled button alerts
+        document.querySelectorAll('.cursor-not-allowed').forEach(btn => {
+            btn.addEventListener('click', () => {
+                console.log("Status: Decision Pending. Please check back later.");
+            });
+        });
+    </script>
+    <script src="../demo_coordinator.js"></script>
+</body></html>

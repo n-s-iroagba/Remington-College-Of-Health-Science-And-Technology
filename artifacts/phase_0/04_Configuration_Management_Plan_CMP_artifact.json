@@ -1,0 +1,220 @@
+{
+  "artifact_id": 4,
+  "artifact_title": "Configuration Management Plan (CMP)",
+  "standard": "ISO 15288 \u00a76.3.5 | IEEE 828",
+  "document_version": "1.0",
+  "project": "Remington Admissions Portal",
+  "organization": "Remington College of Health Science and Technology",
+  "release_date": "2026-09-01",
+  "1_scope": {
+    "1_1_identification": "Configuration Management Plan v1.0 \u2014 Remington Admissions Portal | Remington College of Health Science and Technology | Release Date: 2026-09-01. This plan governs all configuration items (CIs) associated with the project.",
+    "1_2_document_overview": "This CMP defines how all project artifacts, source code, environment variables, configuration files, and dependencies are identified, tracked, versioned, and audited. It establishes branch protection, release tagging guidelines, and baseline control. Audience: Head of ICT (SE Lead), System Admin, and development team.",
+    "1_3_system_overview": "The Remington Admissions Portal comprises web clients, backend APIs, PostgreSQL databases, Docker configurations, and 50 structured lifecycle documents. All of these are classified as Configuration Items (CIs) and managed under Git-backed version control to ensure complete build reproducibility."
+  },
+  "2_referenced_documents": [
+    "IEEE 828-2012 \u2014 Standard for Configuration Management in Systems and Software Engineering",
+    "ISO 15288 \u00a76.3.5 \u2014 Configuration Management Process",
+    "Upstream SEMP (Doc 01)",
+    "Upstream ISMS (Doc 02)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, Remington College lacks formal configuration management. Development files are shared via local storage, spreadsheets track versions, and no centralized baseline or branch protections exist.",
+    "3_2_operational_policies_and_constraints": "Constraints: Budget ceiling of \u20a66,000,000 NGN. Source code must reside in a secure, private repository. Releases must be tagged. Production deployment changes require formal approval.",
+    "3_3_description_of_current_system_or_situation": "The current state is ad hoc. Different versions of spreadsheets and code files coexist without clear version history or regression tracking.",
+    "3_4_modes_of_operation_for_current_system": "Current execution lacks automated pipelines. Branch merges are done manually on local developer machines without verification tests.",
+    "3_5_operational_environment": "No centralized repository baseline or branch protection mechanisms are currently configured.",
+    "3_6_support_environment": "Basic version control tools are available, but there is no formal CCB or dependency lock verification pipeline.",
+    "3_7_deficiencies_and_limitations": "Absence of a defined branching strategy, no baseline tagging for V-Model gates, missing dependency lock controls, and no automated SBOM generation."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Undocumented changes and dependency drift lead to broken builds and insecure releases. A formal CMP is required to guarantee that the deployed code matches the exact approved baseline, satisfying IEEE 828.",
+    "4_2_description_of_desired_changes": "Implement the GitFlow branching strategy. Enforce branch protection on 'main' and 'develop'. Standardize release tagging using SemVer. Enforce dependency locking. Introduce automated build checks.",
+    "4_3_priorities_among_changes": "Essential: GitFlow setup, branch protection, dependency lock files, and gate baselines. Desirable: automated SBOM generation. Optional: automated tag signing.",
+    "4_4_changes_considered_but_not_included": "Trunk-based development was considered but rejected because strict Waterfall gates require stable, isolated release candidates. Spreadsheets for CI tracking were rejected in favor of automated Git tag baselines.",
+    "4_5_assumptions_and_constraints": "Repository must be Git-based. All production releases must be tagged. The CCB must approve all merges to the 'main' branch."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: Maintain the absolute integrity and traceability of all configuration items across the project lifecycle. Enable reproducible builds and rapid, reliable rollbacks.",
+    "5_2_operational_policies_and_constraints": "All Pull Requests targeting 'develop' or 'main' require at least one reviewer approval. No direct commits to 'main' or 'develop' are permitted. Build lock files (package-lock.json) must be committed.",
+    "5_3_description_of_the_proposed_system": "CM System: GitFlow branching. Naming scheme for configuration items: `CI-[DocID]-[Name]`. Tagging baselines at each V-Model gate. SemVer release formatting. Automated dependency lock checks during CI.",
+    "5_4_operational_environment": "Private GitHub repository. GitHub Actions CI/CD pipelines. Docker Compose configurations. Environment configs managed via vault secrets (never in source code).",
+    "5_5_support_environment": "The System Admin is designated as the Configuration Manager. Configuration audits are conducted at each phase gate review.",
+    "5_6_modes_of_operation": "Development: feature branches created from develop. Release: release branches created from develop and merged to main. Hotfix: hotfix branches created from main and merged to both develop and main.",
+    "5_7_operational_features": "Key features: branch protection rules, SemVer tagging, locked dependencies, automated build pipelines, and gate baseline snapshots."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Production Release \u2014 Baseline Establishment and Tagging",
+      "6_x_1_scenarios_scenario_details": "A new production release of the Remington Admissions Portal is prepared for cutover. The baseline must be established, versioned, and tagged in Git.",
+      "6_x_2_interactions": "Release branch created \u2192 CI runs tests and builds container images \u2192 Config audit verifies CIs \u2192 CCB approves merge \u2192 Git tag v1.0.0 pushed to main branch.",
+      "6_x_3_capabilities": "System must run automated tests, verify that package-lock.json matches package.json, and block merges if CI checks fail.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "System Admin preparing for release, following the baseline checklist."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "Automated pipeline checks ensure dependency lock and test compliance, providing confidence that the release baseline is sound."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "System Admin creates release branch: release/v1.0.0.",
+          "system_response": "CI pipeline triggers, starting build and lock file verification.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Executes full test suite, linting, and validates dependency consistency.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 3,
+          "actor": "User",
+          "action": "System Admin checks the config audit report confirming all CIs are accounted for.",
+          "system_response": "Audit report generated with matching checksums for all build artifacts.",
+          "emotion_at_step": "reassured"
+        },
+        {
+          "step_number": 4,
+          "actor": "User",
+          "action": "CCB signs off on the release. System Admin merges to main and pushes tag v1.0.0.",
+          "system_response": "Branch merged, tag pushed, and release build archived.",
+          "emotion_at_step": "confident"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "CI pipeline fails due to package-lock.json being out of sync with package.json.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Halts build and alerts System Admin: 'Dependency lock file mismatch detected.'",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "User",
+              "action": "System Admin regenerates package-lock.json, commits the update, and pushes to the release branch.",
+              "system_response": "CI pipeline restarts and passes dependency validation.",
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "Rejoins at Step 2",
+          "emotion_impact": "frustrated \u2192 reassured by automated dependency verification which protects production from drift"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Production merges require CCB sign-off and Git tagging. Branch protections prevent unauthorized code changes. Deploys are restricted to verified SemVer tags.",
+    "7_2_organizational_impacts": "System Admin is designated as Configuration Manager. Quorum (Head of ICT, Head of Admissions, School Board Chairman) is required for CCB approval of releases.",
+    "7_3_impacts_during_development": "Developers must use GitFlow and work on feature branches. Direct commits to develop or main are blocked by branch protection. Lock files must always be committed."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Guarantees reproducible builds and easy rollback to historical baselines. Prevents dependency drift and environment mismatches.",
+    "8_2_summary_of_disadvantages_and_limitations": "Adds branch management steps for a small 2-person development team. CCB reviews can introduce release latency.",
+    "8_3_alternatives_and_trade_offs_considered": "Trunk-based development was considered but rejected because V-Model gate compliance requires isolated release branches to perform audit verifications."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "CMP",
+        "definition": "Configuration Management Plan"
+      },
+      {
+        "acronym": "CI",
+        "definition": "Configuration Item"
+      },
+      {
+        "acronym": "CCB",
+        "definition": "Change Control Board"
+      },
+      {
+        "acronym": "SemVer",
+        "definition": "Semantic Versioning"
+      },
+      {
+        "acronym": "SBOM",
+        "definition": "Software Bill of Materials"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Configuration Baseline",
+        "definition": "A formally approved version of a configuration item, serving as a basis for further activities."
+      },
+      {
+        "term": "Branch Protection",
+        "definition": "Rules applied to a Git branch preventing direct pushes and requiring pull request reviews/approvals."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track release failure rate to evaluate quality baseline efficiency.",
+        "metric_to_track": "Percentage of production releases requiring a hotfix within 48 hours."
+      },
+      {
+        "objective": "Monitor build success rate to identify environment discrepancies.",
+        "metric_to_track": "Percentage of CI builds on develop branch that pass successfully."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 0,
+      "peak_traffic_hours_description": "N/A \u2014 internal configuration management document.",
+      "peak_traffic_percentage_of_daily": 0,
+      "average_session_duration_minutes": 0,
+      "average_requests_per_user_per_minute": 0
+    }
+  },
+  "items": [
+    {
+      "id": "CMP-001",
+      "parent_id": null,
+      "title": "Configuration Item Register",
+      "description": "Establish a register containing all CIs: frontend source files, backend API source files, Docker files, database scripts, environmental variables schemas, and the 50 lifecycle documents.",
+      "rationale": "IEEE 828 requires that all items constituting the system configuration be explicitly identified and placed under change control.",
+      "validation": {
+        "test_case": "Verify that every deployable artifact and document has a corresponding entry in the CI Register with version and owner.",
+        "expected_result": "100% of artifacts map to CI entries. No untracked files are deployed."
+      }
+    },
+    {
+      "id": "CMP-002",
+      "parent_id": "SEMP-004",
+      "title": "Branching Strategy \u2014 GitFlow",
+      "description": "Define branching rules: main (production-only, protected), develop (integration, protected), feature/* (dev branches, require PR), release/* (release prep), and hotfix/* (prod fixes).",
+      "rationale": "IEEE 828 requires a defined change control mechanism. GitFlow provides structured branching to support Waterfall gates.",
+      "validation": {
+        "test_case": "Attempt to push a commit directly to the develop branch as a developer.",
+        "expected_result": "Push is rejected by the server with error: 'Direct pushes are forbidden. Submit a pull request.'"
+      }
+    },
+    {
+      "id": "CMP-003",
+      "parent_id": "SEMP-004",
+      "title": "Configuration Baseline Tagging",
+      "description": "Establish a configuration baseline at the completion of each V-Model gate using Git tags (e.g., gate-0-approved, gate-1-approved).",
+      "rationale": "Enables baseline stability, ensuring downstream drafting is executed against an immutable upstream state.",
+      "validation": {
+        "test_case": "Verify that Git tags exist for all approved phase gates and match the document artifacts version.",
+        "expected_result": "Tags exist for all approved gates and match the artifacts version checksums."
+      }
+    }
+  ]
+}

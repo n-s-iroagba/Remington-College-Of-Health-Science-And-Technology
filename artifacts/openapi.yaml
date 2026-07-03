@@ -1,0 +1,476 @@
+openapi: 3.1.0
+info:
+  title: Remington Admissions API
+  version: 1.0.0
+  description: Comprehensive Core API for applicant portals and administrative dashboards including strict Maker-Checker workflows, Paystack integration, and Cloudinary proxies, derived solely from upstream SRS.
+servers:
+  - url: /api/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ApplicationDTO:
+      type: object
+      properties:
+        id: { type: string }
+        applicantId: { type: string }
+        status:
+          type: string
+          enum: [DRAFT, PAID, BIO_DATA, SSC_QUAL, PROGRAMME_QUAL, SUBMITTED, EXAM_SCHEDULED, SCORED, DECISION_PENDING, ADMITTED, REJECTED, ACCEPTANCE_PAID]
+        score: { type: number, nullable: true }
+        examCentre: { type: string, nullable: true }
+    UserDTO:
+      type: object
+      properties:
+        id: { type: string }
+        email: { type: string }
+        role: 
+          type: string
+          enum: [Applicant, Admission Officer, Head of Admissions, ICT Officer, Head of ICT, System Admin, School Board Chairman]
+        status: { type: string }
+    PaymentDTO:
+      type: object
+      properties:
+        id: { type: string }
+        amount: { type: number }
+        reference: { type: string }
+        status: { type: string, enum: [PENDING, SUCCESS, FAILED] }
+        type: { type: string, enum: [APPLICATION_FEE, ACCEPTANCE_FEE] }
+paths:
+  /api/v1/auth/register:
+    post:
+      operationId: AUTH_REGISTER
+      summary: Applicant Registration
+      description: "Registers a new applicant account."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+                firstName: { type: string }
+                lastName: { type: string }
+      responses:
+        '201':
+          description: Created
+  /api/v1/auth/login:
+    post:
+      operationId: AUTH_LOGIN
+      summary: User Authentication
+      description: "[RTM: SRS-004] Validates credentials and returns JWT tokens for authentication."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Login successful
+  /api/v1/auth/refresh-token:
+    post:
+      operationId: AUTH_REFRESH
+      summary: Refresh JWT Token
+      description: "[RTM: SRS-004] Generates a new access token via HttpOnly refresh cookie."
+      responses:
+        '200':
+          description: Success
+  /api/v1/auth/forgot-password:
+    post:
+      operationId: AUTH_FORGOT_PASSWORD
+      summary: Request Password Reset
+      description: "[RTM: SRS-004] Triggers password reset email."
+      responses:
+        '200':
+          description: Success
+  /api/v1/auth/reset-password:
+    post:
+      operationId: AUTH_RESET_PASSWORD
+      summary: Execute Password Reset
+      description: "[RTM: SRS-004] Resets password using provided reset token."
+      responses:
+        '200':
+          description: Success
+  /api/v1/auth/me:
+    get:
+      operationId: AUTH_ME
+      summary: Get current profile
+      description: "[RTM: SRS-001, SRS-004] Utilizes API Token Extraction Middleware to return the authenticated user's profile."
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+  /api/v1/admin/users:
+    get:
+      operationId: ADMIN_GET_USERS
+      summary: List all users (System Admin)
+      description: "[RTM: SRS-005, STRS-002] Returns a list of users mapped to their RBAC roles."
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: ADMIN_CREATE_USER
+      summary: Create new admin user
+      description: "[RTM: SRS-005] Allows System Admins to manage users and assign roles based on strict RBAC policies."
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+  /api/v1/admin/users/{id}/status:
+    patch:
+      operationId: ADMIN_UPDATE_USER_STATUS
+      summary: Disable/Enable User
+      description: "[RTM: SRS-005] System Admin capability to revoke access."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Status updated
+  /api/v1/academic/faculties:
+    get:
+      operationId: ACADEMIC_GET_FACULTIES
+      summary: Get Faculties
+      description: "[RTM: SRS-006] Retrieves hierarchy."
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: ACADEMIC_CREATE_FACULTY
+      summary: Create Faculty
+      description: "[RTM: SRS-006] Manages the core academic hierarchy."
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+  /api/v1/academic/departments:
+    get:
+      operationId: ACADEMIC_GET_DEPARTMENTS
+      summary: Get Departments
+      description: "[RTM: SRS-006] Retrieves hierarchy."
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: ACADEMIC_CREATE_DEPARTMENT
+      summary: Create Department
+      description: "[RTM: SRS-006] Manages the core academic hierarchy."
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+  /api/v1/academic/programs:
+    get:
+      operationId: ACADEMIC_GET_PROGRAMS
+      summary: Get Programs
+      description: "[RTM: SRS-006] Retrieves hierarchy."
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: ACADEMIC_CREATE_PROGRAM
+      summary: Create Program
+      description: "[RTM: SRS-006] Manages the core academic hierarchy."
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+  /api/v1/academic/windows:
+    get:
+      operationId: ACADEMIC_GET_WINDOWS
+      summary: Get Application Windows
+      description: "[RTM: SRS-007] View active/inactive application windows."
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: ACADEMIC_CREATE_WINDOW
+      summary: Configure Application Window (Head of Admissions)
+      description: "[RTM: SRS-007] Manages Application Windows (cohorts/intakes) against which applicants are validated."
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Configured
+  /api/v1/applications:
+    get:
+      operationId: APP_LIST_ALL
+      summary: List all applications (Admin)
+      description: "[RTM: SRS-007, STRS-002] List all submitted applications for processing."
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: APP_INITIALIZE
+      summary: Initialize New Application Draft
+      description: "[RTM: CONOPS-001] Initiates the admissions workflow validation process."
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+  /api/v1/applications/my:
+    get:
+      operationId: APP_LIST_MY
+      summary: Get My Applications
+      description: "[RTM: STRS-002] Retrieves the authenticated applicant's application status."
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+  /api/v1/applications/{id}:
+    get:
+      operationId: APP_GET_DETAILS
+      summary: Get Application Details
+      description: "[RTM: SRS-007] Retrieves full data for an application (Bio-data, etc)."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+  /api/v1/applications/{id}/bio-data:
+    put:
+      operationId: APP_SUBMIT_BIODATA
+      summary: Submit Bio-Data Form
+      description: "[RTM: CONOPS-001] Saves bio-data ensuring it complies with the Admissions Management requirements."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Saved
+  /api/v1/applications/{id}/ssc-qualifications:
+    put:
+      operationId: APP_SUBMIT_SSC
+      summary: Submit SSC Qualifications
+      description: "[RTM: CONOPS-001] Verifies SSC qualification entry."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Saved
+  /api/v1/applications/{id}/program-qualifications:
+    put:
+      operationId: APP_SUBMIT_PROGRAM_QUAL
+      summary: Submit Programme-Specific Qualifications
+      description: "[RTM: CONOPS-001] Verifies Program requirements (SSCE subjects and minimum grades)."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Saved
+  /api/v1/applications/{id}/submit:
+    post:
+      operationId: APP_FINALIZE_SUBMISSION
+      summary: Finalize Application Submission
+      description: "[RTM: CONOPS-001] Finalizes application validation against active windows."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Submitted
+  /api/v1/applications/{id}/exam-centre:
+    post:
+      operationId: APP_ASSIGN_EXAM_CENTRE
+      summary: Assign Exam Centre and Venue
+      description: "[RTM: SRS-007] Updates the application with examination centre assignment."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Assigned
+  /api/v1/applications/{id}/score:
+    post:
+      operationId: APP_MAKER_ENTER_SCORE
+      summary: Maker - Enter Exam Score
+      description: "[RTM: SRS-007, STRS-002] Maker action to submit exam score, logged in the audit trail."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Score recorded
+  /api/v1/applications/scores/publish:
+    post:
+      operationId: APP_CHECKER_PUBLISH_SCORES
+      summary: Checker - Publish Exam Scores in Batch
+      description: "[RTM: SRS-007] Checker action to publish previously entered scores."
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Published
+  /api/v1/applications/{id}/recommend:
+    post:
+      operationId: APP_MAKER_RECOMMEND
+      summary: Maker - Recommend Admission
+      description: "[RTM: SRS-007] Maker action to propose admission."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Recommended
+  /api/v1/applications/{id}/approve:
+    post:
+      operationId: APP_CHECKER_APPROVE
+      summary: Checker - Approve Admission Grant
+      description: "[RTM: SRS-007] Checker action to finalize admission grant."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Approved
+  /api/v1/applications/{id}/reject:
+    post:
+      operationId: APP_CHECKER_REJECT
+      summary: Checker - Reject Admission
+      description: "[RTM: SRS-007] Checker action to reject admission."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Rejected
+  /api/v1/payments/initialize:
+    post:
+      operationId: PAYMENT_INITIALIZE
+      summary: Initialize Paystack Payment
+      description: "[RTM: SYRS-001, STRS-001] Initiates a secure online transaction process to pay application or acceptance fees."
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: URL returned
+  /api/v1/payments/webhook:
+    post:
+      operationId: PAYMENT_WEBHOOK
+      summary: Paystack Webhook Receiver
+      description: "[RTM: SYRS-001] Validates the Paystack webhook signature and transitions application state to PAID."
+      responses:
+        '200':
+          description: Webhook received
+  /api/v1/files/upload-preset:
+    post:
+      operationId: FILES_GET_PRESET
+      summary: Request Cloudinary Signed Upload Preset
+      description: "[RTM: CONOPS-001] Securely generates an upload proxy parameter for Cloudinary document submission."
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Returned
+  /api/v1/applications/{id}/exam-slip:
+    get:
+      operationId: DOC_GET_EXAM_SLIP
+      summary: Download Exam Slip PDF
+      description: "[RTM: SRS-003, STRS-002] Generates and serves printable A4-sized exam slip documents."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: PDF stream
+  /api/v1/applications/{id}/admission-letter:
+    get:
+      operationId: DOC_GET_ADMISSION_LETTER
+      summary: Download Admission Letter PDF
+      description: "[RTM: SRS-003, STRS-002] Generates and serves printable A4-sized admission letter documents."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: PDF stream
+  /api/v1/payments/{id}/receipt:
+    get:
+      operationId: DOC_GET_RECEIPT
+      summary: Download Transaction Receipt PDF
+      description: "[RTM: SRS-003] Generates and serves printable A4-sized receipt documents."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: PDF stream

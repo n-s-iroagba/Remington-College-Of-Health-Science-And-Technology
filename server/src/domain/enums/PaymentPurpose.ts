@@ -1,0 +1,4 @@
+export enum PaymentPurpose {
+  APPLICATION_FEE = 'APPLICATION_FEE',
+  ACCEPTANCE_FEE = 'ACCEPTANCE_FEE'
+}

@@ -1,0 +1,188 @@
+{
+  "artifact_id": 14,
+  "artifact_title": "Acceptance Test Specification [V-Model Level 1]",
+  "standard": "ISO/IEC/IEEE 29119-1/2/3/4",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Remington Admissions Portal Acceptance Test Specification [V-Model Level 1], Version 1.0",
+    "1_2_document_overview": "This document specifies the acceptance test cases for the Remington College Admissions Portal, validating SRS and ConOps requirements.",
+    "1_3_system_overview": "A test specification documenting preconditions, test steps, expected results, and pass/fail criteria for verifying end-to-end functionality."
+  },
+  "2_referenced_documents": [
+    "ISO/IEC/IEEE 29119-1:2022",
+    "ISO/IEC/IEEE 29119-2:2021",
+    "ISO/IEC/IEEE 29119-3:2021",
+    "ISO/IEC/IEEE 29119-4:2021",
+    "SRS (Doc 12)",
+    "ConOps (Doc 09)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "No formal testing is performed on the current manual process. Operational validity relies on visual checks.",
+    "3_2_operational_policies_and_constraints": "UAT must be signed off by both Head of Admissions and Head of ICT.",
+    "3_3_description_of_current_system_or_situation": "Ad-hoc verification of papers during registration cycles.",
+    "3_4_modes_of_operation_for_current_system": "Manual data tracking.",
+    "3_5_operational_environment": "Physical admissions office desk.",
+    "3_6_support_environment": "Local ICT staff troubleshooting office computer issues.",
+    "3_7_deficiencies_and_limitations": "Lack of standardized, repeatable testing scripts and absence of automated check scripts."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Ensures all functional and security modules are verified before rollout.",
+    "4_2_description_of_desired_changes": "Establish BDD-based user acceptance test criteria, automatic Playwright testing, and test coverage trackers.",
+    "4_3_priorities_among_changes": "Must-Have: Happy path applicant payment and document uploading tests. Should-Have: Admin scoring dashboard validation tests.",
+    "4_4_changes_considered_but_not_included": "Automating mobile interface validation has been deferred to post-release maintenance phase.",
+    "4_5_assumptions_and_constraints": "Assumes staging environment mirrors cloud configurations exactly."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Validate the compliance of software logic with organizational admissions guidelines.",
+    "5_2_operational_policies_and_constraints": "All critical workflows must reach 100% test execution success rates prior to final sign-off.",
+    "5_3_description_of_the_proposed_system": "Standardized browser testing scripts utilizing Playwright E2E and k6 load verification tools.",
+    "5_4_operational_environment": "Staging server utilizing mock datasets for Paystack and Cloudinary interfaces.",
+    "5_5_support_environment": "Test results compiled automatically on continuous integration nodes.",
+    "5_6_modes_of_operation": "Test execution mode, regression testing mode, load/performance stress testing mode.",
+    "5_7_operational_features": "BDD scenario definitions, traceability matrix reporting, automated test suite runs."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Acceptance Test Execution \u2014 End-to-End Happy Path",
+      "6_x_1_scenarios_scenario_details": "UAT participant executes the primary end-to-end user journey as defined by the ConOps main_success_path, verifying all acceptance criteria are met.",
+      "6_x_2_interactions": "UAT participant follows structured test case steps -> Records observed results -> Compares to expected results -> Logs pass/fail -> Defects raised for failures.",
+      "6_x_3_capabilities": "System must complete all acceptance test case steps within defined time constraints. All assertions must be verifiable without specialist knowledge.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "UAT participant prepared to execute structured test cases systematically."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "SUS",
+          "target_score": 75,
+          "rationale": "UAT participants should achieve a SUS score of >=75, confirming the system is usable and meets their acceptance expectations."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "UAT participant logs into the staging environment using provided test credentials.",
+          "system_response": "System authenticates successfully. Dashboard loads within 3 seconds.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "User",
+          "action": "Executes test case TC-001: Completes primary user workflow per test case steps.",
+          "system_response": "System responds as specified in the expected results column of the test case.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "User",
+          "action": "Records observed result. Confirms match with expected result. Marks TC-001 as PASSED.",
+          "system_response": "Test result logged in UAT tracking system.",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "System behaviour does not match the expected result in the test case.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "User",
+              "action": "UAT participant marks test case as FAILED. Logs defect with screenshots, steps to reproduce, and actual vs expected results.",
+              "system_response": "Defect created in tracking system. Test case linked to defect ID.",
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "User",
+              "action": "Proceeds to next test case. Blocked test cases documented.",
+              "system_response": "UAT coordinator notified of blocked test cases for prioritization.",
+              "emotion_at_step": "neutral"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated -> neutral by structured defect logging process providing clear next steps"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Introduction of release staging phases prior to deploying software updates.",
+    "7_2_organizational_impacts": "Requires business stakeholders to perform validation runs.",
+    "7_3_impacts_during_development": "Developers must write comprehensive assertions matching the BDD definitions."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Reduces regression issues during updates via automation verification.",
+    "8_2_summary_of_disadvantages_and_limitations": "Requires overhead maintaining automated browser test scripts.",
+    "8_3_alternatives_and_trade_offs_considered": "Chose Playwright over Cypress to gain better multi-tab payment flow testing capability."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "UAT",
+        "definition": "User Acceptance Testing"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Acceptance Criteria",
+        "definition": "Conditions the application must meet to be accepted by stakeholders."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Measure acceptance test pass rate to quantify system readiness.",
+        "metric_to_track": "Percentage of acceptance test cases that pass on first execution. Target: 100% Must-Have, >=90% Should-Have."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour between 12:00 PM and 1:00 PM.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "items": [
+    {
+      "id": "AT-001",
+      "parent_id": "CONOPS-001",
+      "title": "Acceptance Test Case \u2014 End-to-End Application Happy Path",
+      "description": "Given the application window is active and applicant is registered\nWhen the user initiates payment, completes bio-data, uploads a certificate, and submits the application\nThen the system shall confirm the transaction, save the application, and notify the user with a SUS usability validation target score of 85.",
+      "rationale": "Validates the primary happy path of applicant self-service per ConOps OS-001 and checks emotional target conditions.",
+      "validation": {
+        "test_case": "Given the application window is active\nWhen the applicant submits a valid certificate and payment details\nThen the transaction is verified and status advances to SUBMITTED.",
+        "expected_result": "Application transitions to SUBMITTED state, and the applicant receives a confirmation receipt."
+      }
+    },
+    {
+      "id": "AT-002",
+      "parent_id": "CONOPS-001",
+      "title": "Acceptance Test Case \u2014 Alternative Path file format recovery",
+      "description": "Given the applicant is on the document upload step\nWhen the applicant uploads an invalid document format\nThen the system shall display a validation boundary warning error allowing formats (PDF, JPG, PNG)\nAnd when the applicant uploads a valid PNG file\nThen the upload succeeds and transition to SUBMITTED state is restored.",
+      "rationale": "Validates the file format recovery and emotional transition from frustrated to reassured per OS-001 alternative paths.",
+      "validation": {
+        "test_case": "Given upload step is active\nWhen an invalid file type is uploaded\nThen an error alert is displayed and database remains unchanged.",
+        "expected_result": "Displays error validation boundary for allowed formats, then successfully accepts PNG on retry."
+      }
+    },
+    {
+      "id": "AT-003",
+      "parent_id": "SRS-001",
+      "title": "Acceptance Test Case \u2014 Token Verification",
+      "description": "Given the applicant requests a protected endpoint\nWhen the request has an expired JWT token\nThen the API Gateway blocks the request with HTTP 401 status.",
+      "rationale": "Validates secure request verification control defined in SRS-001.",
+      "validation": {
+        "test_case": "Given an unauthorized request\nWhen the request reaches the server without valid token\nThen returns HTTP 401 status.",
+        "expected_result": "Request is rejected with HTTP 401 Unauthorized immediately."
+      }
+    }
+  ]
+}

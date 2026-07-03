@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment Checkout | Remington College Admissions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#92d6a4",
+                    "surface-container-lowest": "#060e20",
+                    "secondary": "#b9c7e0",
+                    "secondary-fixed": "#d5e3fd",
+                    "surface-container-low": "#131b2e",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#abb9d2",
+                    "secondary-container": "#3c4a5e",
+                    "on-error-container": "#ffdad6",
+                    "surface-tint": "#ffb2b8",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "primary-fixed-dim": "#ffb2b8",
+                    "background": "#0b1326",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "tertiary-container": "#04502a",
+                    "inverse-primary": "#92484f",
+                    "surface-container-highest": "#2d3449",
+                    "outline": "#a18c8c",
+                    "surface-variant": "#2d3449",
+                    "inverse-on-surface": "#283044",
+                    "accent-light": "#8B3A42",
+                    "on-primary-fixed-variant": "#753139",
+                    "tertiary": "#92d6a4",
+                    "text-primary": "#ffffff",
+                    "on-primary": "#581b24",
+                    "on-surface-variant": "#d8c1c2",
+                    "primary-fixed": "#ffdadb",
+                    "surface-bright": "#31394d",
+                    "surface": "#0b1326",
+                    "primary-container": "#722f37",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "on-tertiary-fixed": "#00210e",
+                    "on-primary-container": "#f499a0",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "surface-container": "#171f33",
+                    "on-surface": "#dae2fd",
+                    "on-secondary": "#233144",
+                    "on-tertiary-container": "#7ec191",
+                    "on-primary-fixed": "#3c0610",
+                    "accent-dark": "#5C252C",
+                    "surface-container-high": "#222a3d",
+                    "on-tertiary-fixed-variant": "#07522c",
+                    "surface-dim": "#0b1326",
+                    "primary": "#ffb2b8",
+                    "text-secondary": "#94a3b8",
+                    "outline-variant": "#534343",
+                    "tertiary-fixed": "#adf2be",
+                    "on-tertiary": "#00391c",
+                    "on-background": "#dae2fd",
+                    "surface-elevated": "#1e293b",
+                    "inverse-surface": "#dae2fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "gutter": "24px",
+                    "stack-md": "16px",
+                    "sidebar-width": "280px",
+                    "container-max": "1440px",
+                    "stack-lg": "32px",
+                    "margin-mobile": "16px",
+                    "sidebar-collapsed": "80px",
+                    "margin-desktop": "48px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-md": ["Outfit"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Outfit"],
+                    "display-lg": ["Outfit"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Outfit"],
+                    "headline-lg-mobile": ["Outfit"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        /* Tonal Layering & Glassmorphism */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .chiseled-btn {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .chiseled-btn:active {
+            transform: scale(0.98);
+        }
+        .paystack-sidebar-active {
+            border-left: 4px solid #722F37;
+            background: rgba(114, 47, 55, 0.1);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface border-b border-surface-container-highest sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-16">
+<div class="text-headline-sm font-headline-sm font-bold text-primary">
+                Remington College
+            </div>
+<div class="hidden md:flex items-center space-x-gutter">
+<a class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200 px-3 py-1 rounded" href="#">Admissions</a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200 px-3 py-1 rounded" href="#">About</a>
+<button class="bg-primary-container text-white px-6 py-2 rounded-lg font-bold chiseled-btn hover:brightness-110 active:scale-95 transition-all">Apply Now</button>
+<button class="text-primary font-medium hover:bg-surface-container-high transition-colors px-4 py-2 rounded">Login</button>
+</div>
+</div>
+</nav>
+<main class="min-h-[calc(100vh-128px)] max-w-container-max mx-auto px-margin-desktop py-stack-lg">
+<!-- Application Progress Indicator -->
+<div class="w-full max-w-4xl mx-auto mb-stack-lg">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-md uppercase tracking-widest text-primary">Step 3: Secure Payment</span>
+<span class="text-label-md text-on-surface-variant">75% Complete</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 75%"></div>
+</div>
+</div>
+<!-- Main Checkout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Payment Summary -->
+<div class="lg:col-span-5 space-y-stack-lg">
+<section class="glass-card rounded-xl p-8 shadow-2xl">
+<h1 class="font-headline-md text-headline-md text-white mb-6">Payment Summary</h1>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center pb-4 border-b border-surface-container-highest">
+<div>
+<p class="text-white font-medium">Remington College Application Fee</p>
+<p class="text-body-sm text-text-secondary">2024/2025 Academic Session</p>
+</div>
+<span class="text-white font-semibold">₦ 6,000.00</span>
+</div>
+<div class="flex justify-between items-center pb-4 border-b border-surface-container-highest">
+<div>
+<p class="text-white font-medium">Service Charge</p>
+<p class="text-body-sm text-text-secondary">Portal Maintenance Fee</p>
+</div>
+<span class="text-white font-semibold">₦ 150.00</span>
+</div>
+<div class="flex justify-between items-center pt-4">
+<span class="text-body-lg font-bold text-white">Total Amount</span>
+<span class="text-headline-sm font-bold text-primary">₦ 6,150.00</span>
+</div>
+</div>
+<!-- Security Badge Card -->
+<div class="bg-surface-container-low border border-surface-container-highest rounded-lg p-6 flex items-start space-x-4">
+<span class="material-symbols-outlined text-primary-container text-4xl" data-icon="shield">shield</span>
+<div>
+<h3 class="text-white font-semibold mb-1">Guaranteed Security</h3>
+<p class="text-body-sm text-text-secondary leading-relaxed">Payments secured via Paystack. No card details are stored on our servers. All transactions are encrypted using industry-standard protocols.</p>
+</div>
+</div>
+</section>
+<!-- Help Desk Card -->
+<div class="p-6 border border-surface-container-highest rounded-xl bg-surface-container-lowest">
+<div class="flex items-center space-x-3 mb-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="help_outline">help_outline</span>
+<span class="font-medium text-white">Need Assistance?</span>
+</div>
+<p class="text-body-sm text-text-secondary">Contact our admissions support at support@remington.edu.ng or call +234 (0) 800-REMINGTON.</p>
+</div>
+</div>
+<!-- Right Column: Paystack Modal Simulation -->
+<div class="lg:col-span-7 flex justify-center">
+<div class="w-full max-w-[500px] bg-white rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col md:flex-row min-h-[500px]">
+<!-- Paystack Sidebar -->
+<div class="w-full md:w-32 bg-slate-50 border-r border-slate-200 flex md:flex-col items-center md:py-8 overflow-x-auto md:overflow-visible">
+<div class="p-4 md:mb-8">
+<img class="w-10 h-10 object-contain" data-alt="A clean, minimalist logotype for Paystack, a modern fintech company, featuring a blue circular emblem with two horizontal white stripes. The overall vibe is professional, secure, and technologically advanced, set against a bright, professional white background with high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBByd9Mn9FoptUzoKsp37u3RuZ0We1tr2g8NqvxluPPryhq62I4e2HB_6nYzPtGHlxRwDP0PMP3ZkZHK_5YIHp0kG7q0UPnaDChIQo6Tro7Lp8qIz1_NyERACu_0i31OoNQn9KIjYZDa81dKKXzRk4tzPZ083gutUeKuC7MzvJsKbI3xX4idczzenAV8mfqaMMCNoZaFIYpugcVC6XLrGjhIy_TUMY8gQbiMO3aV5Bs4f4uemyOrhsdPMN_ZvGv0olyGWqP_FNIsMo"/>
+</div>
+<div class="flex md:flex-col w-full">
+<button class="paystack-sidebar-active flex-1 md:w-full py-4 px-2 flex flex-col items-center text-slate-800 transition-colors" onclick="setActiveTab(this)">
+<span class="material-symbols-outlined text-xl mb-1" data-icon="credit_card">credit_card</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Card</span>
+</button>
+<button class="flex-1 md:w-full py-4 px-2 flex flex-col items-center text-slate-400 hover:text-slate-600 transition-colors" onclick="setActiveTab(this)">
+<span class="material-symbols-outlined text-xl mb-1" data-icon="account_balance">account_balance</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Bank</span>
+</button>
+<button class="flex-1 md:w-full py-4 px-2 flex flex-col items-center text-slate-400 hover:text-slate-600 transition-colors" onclick="setActiveTab(this)">
+<span class="material-symbols-outlined text-xl mb-1" data-icon="dialpad">dialpad</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">USSD</span>
+</button>
+</div>
+</div>
+<!-- Paystack Content Area -->
+<div class="flex-1 p-8 bg-white flex flex-col">
+<div class="mb-8">
+<h2 class="text-slate-900 font-bold text-lg">Use your card to pay</h2>
+<p class="text-slate-500 text-sm">Enter your card details to complete payment</p>
+</div>
+<form class="space-y-6 flex-1" onsubmit="return false">
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Card Number</label>
+<div class="relative">
+<input class="w-full border-slate-200 rounded px-4 py-3 text-slate-800 placeholder:text-slate-300 focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Expiry Date</label>
+<input class="w-full border-slate-200 rounded px-4 py-3 text-slate-800 placeholder:text-slate-300 focus:ring-2 focus:ring-primary-container focus:border-transparent" placeholder="MM / YY" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">CVV</label>
+<input class="w-full border-slate-200 rounded px-4 py-3 text-slate-800 placeholder:text-slate-300 focus:ring-2 focus:ring-primary-container focus:border-transparent" placeholder="123" type="text"/>
+</div>
+</div>
+<div class="pt-4 mt-auto">
+<button class="w-full bg-[#722F37] text-white py-4 rounded-lg font-bold shadow-lg hover:brightness-90 active:scale-95 transition-all flex items-center justify-center space-x-2">
+<span>Pay NGN 6,150.00</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<div class="flex items-center justify-center space-x-2 mt-6">
+<span class="material-symbols-outlined text-xs text-slate-400" data-icon="verified_user">verified_user</span>
+<span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Secured by Paystack</span>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-surface-container-highest mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center">
+<div class="text-label-md font-label-md uppercase tracking-wider text-on-surface mb-4 md:mb-0">
+                Remington College
+            </div>
+<div class="flex flex-wrap justify-center gap-stack-md mb-4 md:mb-0">
+<a class="text-body-sm text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-body-sm text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-body-sm text-secondary hover:text-primary transition-colors" href="#">Contact Support</a>
+<a class="text-body-sm text-secondary hover:text-primary transition-colors" href="#">Accreditation</a>
+</div>
+<p class="text-body-sm text-secondary text-center md:text-right">
+                © 2024 Remington College Medical Health Science Institution. All rights reserved.
+            </p>
+</div>
+</footer>
+<script>
+        function setActiveTab(element) {
+            // Remove active styles from all buttons
+            const buttons = element.parentElement.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.classList.remove('paystack-sidebar-active', 'text-slate-800');
+                btn.classList.add('text-slate-400');
+            });
+            
+            // Add active style to clicked button
+            element.classList.add('paystack-sidebar-active', 'text-slate-800');
+            element.classList.remove('text-slate-400');
+        }
+
+        // Lightweight atmospheric effect: Glow interaction
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+    <script src="../demo_coordinator.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const isAcceptance = urlParams.get('type') === 'acceptance';
+            
+            // DOM Elements
+            const feeTitle = document.querySelector('p.text-white.font-medium');
+            const feeAmount = document.querySelector('.border-b.border-surface-container-highest span.text-white.font-semibold');
+            const serviceChargeAmount = document.querySelectorAll('.border-b.border-surface-container-highest span.text-white.font-semibold')[1];
+            const totalAmount = document.querySelector('.pt-4 span.text-headline-sm');
+            const payButtonText = document.querySelector('form button span:first-child');
+            const progressTitle = document.querySelector('.text-label-md.uppercase');
+            
+            if (isAcceptance) {
+                // Update to Acceptance Fee Mode
+                if (progressTitle) progressTitle.textContent = "Step 5: Acceptance Fee";
+                if (feeTitle) feeTitle.textContent = "Remington College Acceptance Fee";
+                if (feeAmount) feeAmount.textContent = "₦ 50,000.00";
+                if (serviceChargeAmount) serviceChargeAmount.textContent = "₦ 500.00"; // Slight increase for larger transaction
+                if (totalAmount) totalAmount.textContent = "₦ 50,500.00";
+                if (payButtonText) payButtonText.textContent = "Pay NGN 50,500.00";
+            }
+            
+            // Mock payment logic
+            const payBtn = document.querySelector('form button');
+            if(payBtn) {
+                payBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const db = JSON.parse(localStorage.getItem('remingtonState')) || {};
+                    if (!db.applicant) db.applicant = {};
+                    
+                    payBtn.innerHTML = '<span class="material-symbols-outlined animate-spin mr-2">refresh</span> Processing...';
+                    
+                    setTimeout(() => {
+                        if (isAcceptance) {
+                            db.applicant.acceptancePaid = true;
+                            localStorage.setItem('remingtonState', JSON.stringify(db));
+                            alert('Payment Successful! Acceptance fee received.');
+                            window.location.href = PAGES.applicant_dashboard;
+                        } else {
+                            db.applicant.paymentCompleted = true;
+                            localStorage.setItem('remingtonState', JSON.stringify(db));
+                            alert('Payment Successful! Application fee received.');
+                            window.location.href = PAGES.applicant_dashboard;
+                        }
+                    }, 1500);
+                });
+            }
+        });
+    </script>
+</body></html>

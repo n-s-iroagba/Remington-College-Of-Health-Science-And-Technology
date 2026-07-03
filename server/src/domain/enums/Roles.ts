@@ -1,0 +1,5 @@
+export enum Roles {
+  SUPER_ADMIN = 'SUPER_ADMIN',
+  SYSTEM_ADMIN = 'SYSTEM_ADMIN',
+  APPLICANT = 'APPLICANT'
+}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remington College | Portal Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#222a3d",
+                    "on-surface-variant": "#d8c1c2",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "surface-variant": "#2d3449",
+                    "accent-dark": "#5C252C",
+                    "surface-elevated": "#1e293b",
+                    "surface-container-low": "#131b2e",
+                    "outline": "#a18c8c",
+                    "on-surface": "#dae2fd",
+                    "error": "#ffb4ab",
+                    "secondary-container": "#3c4a5e",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-container": "#04502a",
+                    "secondary": "#b9c7e0",
+                    "on-tertiary-container": "#7ec191",
+                    "primary": "#ffb2b8",
+                    "error-container": "#93000a",
+                    "surface-container-lowest": "#060e20",
+                    "background": "#0b1326",
+                    "inverse-primary": "#92484f",
+                    "tertiary": "#92d6a4",
+                    "surface-container-highest": "#2d3449",
+                    "text-primary": "#ffffff",
+                    "secondary-fixed": "#d5e3fd",
+                    "on-primary-container": "#f499a0",
+                    "on-background": "#dae2fd",
+                    "on-tertiary": "#00391c",
+                    "text-secondary": "#94a3b8",
+                    "surface-container": "#171f33",
+                    "surface": "#0b1326",
+                    "inverse-on-surface": "#283044",
+                    "tertiary-fixed-dim": "#92d6a4",
+                    "outline-variant": "#534343",
+                    "on-primary-fixed-variant": "#753139",
+                    "on-tertiary-fixed-variant": "#07522c",
+                    "on-primary": "#581b24",
+                    "tertiary-fixed": "#adf2be",
+                    "surface-dim": "#0b1326",
+                    "on-tertiary-fixed": "#00210e",
+                    "accent-light": "#8B3A42",
+                    "surface-tint": "#ffb2b8",
+                    "on-secondary": "#233144",
+                    "primary-fixed-dim": "#ffb2b8",
+                    "on-secondary-container": "#abb9d2",
+                    "primary-fixed": "#ffdadb",
+                    "surface-bright": "#31394d",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "primary-container": "#722f37",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "on-primary-fixed": "#3c0610",
+                    "inverse-surface": "#dae2fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "container-max": "1440px",
+                    "stack-lg": "32px",
+                    "sidebar-collapsed": "80px",
+                    "gutter": "24px",
+                    "sidebar-width": "280px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Outfit"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Outfit"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Outfit"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Outfit"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Outfit"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-glow:focus {
+            border-color: #722f37;
+            box-shadow: 0 0 0 2px rgba(114, 47, 55, 0.2);
+        }
+
+        .role-tab-active {
+            color: #ffffff;
+            border-bottom: 2px solid #722f37;
+            background: rgba(114, 47, 55, 0.1);
+        }
+
+        .floating-bg-blobs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.4;
+        }
+
+        .blob-1 {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: #722f37;
+            border-radius: 50%;
+            animation: drift 20s infinite alternate;
+        }
+
+        .blob-2 {
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: #1e293b;
+            border-radius: 50%;
+            animation: drift 25s infinite alternate-reverse;
+        }
+
+        @keyframes drift {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(10%, 10%) scale(1.1); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<!-- Decorative Animated Background -->
+<div class="floating-bg-blobs">
+<div class="blob-1"></div>
+<div class="blob-2"></div>
+</div>
+<!-- Login Container -->
+<main class="w-full max-w-[480px] px-margin-mobile md:px-0 z-10">
+<!-- Brand Header (Based on Shared Components TopNavBar instructions) -->
+<div class="text-center mb-stack-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight mb-2">Remington College</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Medical Excellence Through Academic Precision</p>
+</div>
+<!-- Glassmorphic Login Card -->
+<div class="glass-card p-stack-lg rounded-xl">
+<!-- Multi-role Selector (Tabs) -->
+<div class="mb-stack-lg">
+<label class="font-label-md text-label-md text-text-secondary mb-stack-sm block">SELECT YOUR ACCESS LEVEL</label>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<button class="role-btn role-tab-active flex items-center justify-center gap-2 py-3 rounded-lg border border-surface-variant transition-all duration-200" onclick="switchRole(this, 'applicant')">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span class="font-label-md text-label-md">Applicant</span>
+</button>
+<button class="role-btn text-on-surface-variant flex items-center justify-center gap-2 py-3 rounded-lg border border-transparent hover:border-surface-variant transition-all duration-200" onclick="switchRole(this, 'staff')">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+<span class="font-label-md text-label-md">Staff</span>
+</button>
+</div>
+<!-- Expanded Staff/Admin Options (Hidden by default, triggered by Staff tab) -->
+<div class="hidden mt-4 pt-4 border-t border-surface-variant" id="extended-roles">
+<select class="w-full bg-surface-container-lowest border border-surface-variant rounded-lg px-4 py-3 text-on-surface font-body-sm focus:outline-none focus:border-primary-container transition-all" id="role-select">
+<option value="admission-officer">Admission Officer</option>
+<option value="ict-officer">ICT Officer</option>
+<option value="head-admissions">Head of Admissions</option>
+<option value="head-ict">Head of ICT</option>
+<option value="administrator">Administrator</option>
+<option value="chairman">School Board Chairman</option>
+</select>
+</div>
+</div>
+<!-- Login Form -->
+<form class="space-y-stack-md" id="login-form" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div>
+<label class="font-label-md text-label-md text-text-secondary block mb-2" for="email">EMAIL ADDRESS</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">mail</span>
+<input class="w-full bg-background border border-surface-variant rounded-xl pl-12 pr-4 py-3.5 text-on-surface font-body-md placeholder:text-surface-variant input-glow outline-none transition-all duration-300" id="email" placeholder="name@remington.edu" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-md text-label-md text-text-secondary block" for="password">PASSWORD</label>
+<a class="font-label-md text-label-md text-primary hover:underline transition-all" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">lock</span>
+<input class="w-full bg-background border border-surface-variant rounded-xl pl-12 pr-4 py-3.5 text-on-surface font-body-md placeholder:text-surface-variant input-glow outline-none transition-all duration-300" id="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- CTA Button -->
+<button class="w-full bg-primary-container text-white font-headline-sm text-headline-sm py-4 rounded-xl shadow-lg border-t border-white/10 hover:brightness-110 active:scale-[0.98] transition-all duration-200 mt-stack-md flex items-center justify-center gap-3" type="submit">
+                    Access Portal
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+</form>
+<div class="mt-8 flex items-center gap-4">
+<div class="h-px flex-1 bg-surface-variant"></div>
+<span class="font-label-md text-label-md text-surface-variant">SECURE ACCESS</span>
+<div class="h-px flex-1 bg-surface-variant"></div>
+</div>
+<!-- Footer Branding -->
+<div class="mt-8 flex justify-center items-center gap-6">
+<div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span class="font-label-md text-[10px]">256-BIT ENCRYPTION</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+<span class="font-label-md text-[10px]">TRUSTED PORTAL</span>
+</div>
+</div>
+</div>
+<!-- Global Footer (Based on Shared Components JSON) -->
+<footer class="mt-stack-lg text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-50 mb-2">
+                © 2024 Remington College. All rights reserved. Built for Medical Excellence.
+            </p>
+<div class="flex justify-center gap-4">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</footer>
+</main>
+<script>
+        function switchRole(element, role) {
+            // Remove active classes from all buttons
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.classList.remove('role-tab-active', 'text-on-surface');
+                btn.classList.add('text-on-surface-variant', 'border-transparent');
+            });
+
+            // Add active classes to selected
+            element.classList.add('role-tab-active', 'text-on-surface');
+            element.classList.remove('text-on-surface-variant', 'border-transparent');
+
+            // Show/Hide extended roles
+            const extendedRoles = document.getElementById('extended-roles');
+            if (role === 'staff') {
+                extendedRoles.classList.remove('hidden');
+                extendedRoles.classList.add('animate-in', 'fade-in', 'slide-in-from-top-2', 'duration-300');
+            } else {
+                extendedRoles.classList.add('hidden');
+            }
+        }
+
+        // Simple login micro-interaction
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            const btn = e.target.querySelector('button');
+            const originalContent = btn.innerHTML;
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Authenticating...';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined text-tertiary">check_circle</span> Access Granted';
+                btn.classList.remove('bg-primary-container');
+                btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+                
+                // Simulate redirect
+                setTimeout(() => {
+                    alert('Redirecting to secure dashboard...');
+                    btn.disabled = false;
+                    btn.innerHTML = originalContent;
+                    btn.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+                    btn.classList.add('bg-primary-container');
+                }, 1000);
+            }, 1500);
+        });
+    </script>
+    <script src="../demo_coordinator.js"></script>
+</body></html>

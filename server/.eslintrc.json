@@ -1,0 +1,17 @@
+{
+  "parser": "@typescript-eslint/parser",
+  "plugins": ["@typescript-eslint"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "rules": {
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "ThrowStatement > NewExpression > Literal",
+        "message": "String literals are forbidden in Errors. Use ErrorMessages Enum."
+      }
+    ]
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "artifact_id": "17-29",
+  "artifact_title": "ADR \u2014 Architecture Decision Record",
+  "standard": "ISO 15288 \u00a76.2.4 | MADM (Multi-Attribute Decision Making)",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "ADR-19, Category: Architecture Style, Version 1.0",
+    "1_2_document_overview": "This ADR defines the high-level services architecture for the Remington Admissions Portal, selecting Monolith vs Microservices for Backend, and Direct API vs BFF vs Edge/Serverless for the Presentation layer.",
+    "1_3_system_overview": "The portal serves 7 distinct roles with high throughput requirements (20,000 peak concurrent users, 1,000 RPS). Upstream SRS mandates a physically separate presentation layer to decouple client rendering from secure backend business logic."
+  },
+  "2_referenced_documents": [
+    "ISO 15288 \u00a76.2.4 \u2014 Architecture Definition Process",
+    "Upstream Decision Management Strategy (Doc 03)",
+    "Upstream SRS (Doc 12)",
+    "Upstream Security Design (Doc 13)",
+    "Upstream SyRS (Doc 11)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The system needs to support high peak load of 20,000 concurrent users and 1,000 RPS while maintaining strict security boundaries between the presentation layer and the database access layer.",
+    "3_2_operational_policies_and_constraints": "Must enforce NDPR guidelines. High-performance requirements mandate that peak requests process within 3 seconds. Scalability and modularity are highly prioritized.",
+    "3_3_description_of_current_system_or_situation": "No existing system exists; admissions are handled via manually updated offline spreadsheets without any scalability or security controls.",
+    "3_4_modes_of_operation_for_current_system": "Manual data entry.",
+    "3_5_operational_environment": "Local desktop workstations.",
+    "3_6_support_environment": "Local ICT team.",
+    "3_7_deficiencies_and_limitations": "Zero concurrency support, security vulnerabilities, manual paper-based/spreadsheet tracking, and zero audit controls."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Mandated by SRS throughput requirements (20,000 peak concurrent users, 1,000 RPS) and the presentation layer decision requiring a decoupled rendering tier.",
+    "4_2_description_of_desired_changes": "Implement a monolithic Node.js backend to simplify database ACID transactions alongside a Next.js presentation layer utilizing Backend-for-Frontend (BFF) to securely aggregate APIs and manage multi-role payloads.",
+    "4_3_priorities_among_changes": "MADM priority ranking: 1. Requirements (G-REQ), 2. Security (G-SEC), 3. Scalability (G-SCA), 4. Reliability (G-REL).",
+    "4_4_changes_considered_but_not_included": "Microservices backend was evaluated but rejected due to high deployment/network latency and risk to transaction reconciliation ledger integrity.",
+    "4_5_assumptions_and_constraints": "Assumes Next.js deployment hosting can run a BFF server layer. Requires PostgreSQL to handle transactional load."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Provide a secure, low-latency, and highly scalable user experience for 7 distinct roles during high-concurrency admission windows.",
+    "5_2_operational_policies_and_constraints": "BFF must act as the sole entrance for the client app. Direct database connection from frontend is blocked.",
+    "5_3_description_of_the_proposed_system": "The proposed architecture features a Next.js BFF server layer acting as a reverse proxy, translating client sessions to backend JWTs, and a monolithic Node.js/Express backend handling database transactions.",
+    "5_4_operational_environment": "Docker containerized environments on cloud infrastructure.",
+    "5_5_support_environment": "Pino JSON logs and Prometheus metrics dashboards for monitoring throughput.",
+    "5_6_modes_of_operation": "Normal, Degraded (rate limits active), and Maintenance.",
+    "5_7_operational_features": "Token aggregation, response caching at the BFF, and payload minification for mobile networks."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "API Access via BFF",
+      "6_x_1_scenarios_scenario_details": "Applicant submits application status request. Request goes through Next.js BFF, gets mapped to backend JWT, and backend returns response verified by BFF.",
+      "6_x_2_interactions": "Applicant -> Next.js BFF -> Express Backend -> Database -> Express Backend -> Next.js BFF -> Applicant.",
+      "6_x_3_capabilities": "BFF handles CORS, TLS termination, session token management, and payload filtering within 100ms.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "Operator observing system response time."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "High target usability to guarantee fast transition states."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Submits application status check.",
+          "system_response": "Next.js BFF maps request to JWT session.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Next.js BFF sends request to Backend Monolith and returns formatted data.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Page updates successfully within 200ms.",
+          "system_response": null,
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Backend Monolith is unresponsive.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "BFF returns HTTP 504 Gateway Timeout and logs error.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Frontend UI displays user-friendly connection timeout screen.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated \u2192 reassured by user-friendly error screen"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Decoupled BFF and Backend services requires dual-deployment management.",
+    "7_2_organizational_impacts": "Team must maintain separate repositories for Next.js frontend and Express backend.",
+    "7_3_impacts_during_development": "Local development requires running both BFF and API monolith services."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Ensures complete security boundaries, tailored payloads for different clients, and easy scalability for Peak Concurrent Users (20,000).",
+    "8_2_summary_of_disadvantages_and_limitations": "Adds an extra network hop (Client -> BFF -> Backend) for all API requests.",
+    "8_3_alternatives_and_trade_offs_considered": "BFF achieves the highest G-SEC and G-MOD scores, fulfilling the SRS mandate for a physically decoupled presentation layer."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "ADR",
+        "definition": "Architecture Decision Record"
+      },
+      {
+        "acronym": "BFF",
+        "definition": "Backend-for-Frontend"
+      },
+      {
+        "acronym": "RPS",
+        "definition": "Requests Per Second"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Backend-for-Frontend",
+        "definition": "A presentation layer architecture pattern that tailors backend API payloads for specific frontend clients."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Verify presentation service scaling capabilities.",
+        "metric_to_track": "BFF request latency under 1000 RPS. Target: <150ms."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Derived from ConOps (Doc 09) scale parameters.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "madm_evaluation": {
+    "decision_statement": "Which backend and presentation service architectures should be selected for the Remington Admissions Portal given peak concurrency of 20,000 users and 1,000 RPS?",
+    "criteria_weights": {
+      "G-REQ": 0.3,
+      "G-SEC": 0.25,
+      "G-REL": 0.2,
+      "G-MOD": 0.1,
+      "G-SCA": 0.1,
+      "G-UIX": 0.05
+    },
+    "alternatives": [
+      {
+        "option_id": "OPT-A",
+        "option_name": "Monolith Backend + BFF Presentation Layer",
+        "option_description": "A single modular Express.js monolithic API server serving a decoupled Next.js BFF server presentation layer.",
+        "scores": {
+          "G-REQ": {
+            "score": 5.0,
+            "rationale": "Perfect alignment with transactional requirements and the SRS-12 presentation layer decision mandate."
+          },
+          "G-SEC": {
+            "score": 5.0,
+            "rationale": "BFF acts as a secure proxy hiding core API endpoints; Monolith keeps database access unified."
+          },
+          "G-REL": {
+            "score": 4.5,
+            "rationale": "High reliability with fewer moving parts than a distributed microservices architecture."
+          },
+          "G-MOD": {
+            "score": 4.0,
+            "rationale": "Modular presentation service is separated, though backend is unified."
+          },
+          "G-SCA": {
+            "score": 4.5,
+            "rationale": "Easily handles 20,000 peak concurrent users and 1,000 RPS via horizontal pod autoscaling."
+          },
+          "G-UIX": {
+            "score": 4.5,
+            "rationale": "Extremely high developer familiarity and unified testing strategies."
+          }
+        },
+        "weighted_total": 4.675
+      },
+      {
+        "option_id": "OPT-B",
+        "option_name": "Microservices Backend + BFF Presentation Layer",
+        "option_description": "Multiple independent business domain microservices serving a decoupled Next.js BFF presentation layer.",
+        "scores": {
+          "G-REQ": {
+            "score": 4.0,
+            "rationale": "Fulfills requirements but introduces high coordination complexity for transactional payment logs."
+          },
+          "G-SEC": {
+            "score": 4.5,
+            "rationale": "Strong security boundaries, but larger attack surface across service-to-service networks."
+          },
+          "G-REL": {
+            "score": 3.5,
+            "rationale": "Higher rate of partial system failures due to network and service dependencies."
+          },
+          "G-MOD": {
+            "score": 5.0,
+            "rationale": "Maximum modularity; services can be modified, scaled, and deployed completely independently."
+          },
+          "G-SCA": {
+            "score": 5.0,
+            "rationale": "Limitless scalability by scaling targeted high-throughput services separately."
+          },
+          "G-UIX": {
+            "score": 3.0,
+            "rationale": "Poor developer experience due to distributed tracing, debugging, and complex local setup."
+          }
+        },
+        "weighted_total": 4.175
+      },
+      {
+        "option_id": "OPT-C",
+        "option_name": "Monolith Backend + Direct Client API",
+        "option_description": "A monolithic backend API server directly accessed by a static single page application.",
+        "scores": {
+          "G-REQ": {
+            "score": 2.0,
+            "rationale": "Violates the SRS presentation_layer_decision requires_separate_presentation_layer=true mandate."
+          },
+          "G-SEC": {
+            "score": 3.0,
+            "rationale": "Exposes core API endpoints to the public internet, increasing security vulnerability surface."
+          },
+          "G-REL": {
+            "score": 4.0,
+            "rationale": "Good reliability since there are fewer server-side network hops."
+          },
+          "G-MOD": {
+            "score": 3.0,
+            "rationale": "Low modularity; client application contains tight API routing logic."
+          },
+          "G-SCA": {
+            "score": 3.5,
+            "rationale": "Direct API calls struggle to scale under peak concurrent loads of 1,000 RPS without proxy buffering."
+          },
+          "G-UIX": {
+            "score": 4.0,
+            "rationale": "Simple, straightforward client-server setup."
+          }
+        },
+        "weighted_total": 3.05
+      }
+    ],
+    "recommendation": {
+      "selected_option": "OPT-A",
+      "rationale": "OPT-A (Monolith Backend + BFF Presentation Layer) achieves the highest MADM score (4.675). It satisfies the SRS mandate for a separate presentation layer (requires_separate_presentation_layer=true), provides excellent security boundaries, and handles peak load of 20,000 concurrent users and 1,000 RPS securely and reliably.",
+      "status": "APPROVED",
+      "decision_date": "2026-06-30",
+      "approved_by": "Head of ICT",
+      "supersedes": null,
+      "superseded_by": null
+    }
+  },
+  "items": [
+    {
+      "id": "ADR-19-001",
+      "parent_id": "SRS-001",
+      "title": "Backend Architecture Style \u2014 Monolithic Backend",
+      "description": "The system SHALL implement a monolithic Node.js/Express backend API service.",
+      "rationale": "Ensures transactional consistency, ACID compliance for payment ledger entries, and low latency while scaling horizontally to support 1,000 RPS peak load.",
+      "validation": {
+        "test_case": "Verify that database transaction queries execute within a single transaction block on the monolith backend.",
+        "expected_result": "Transactions are fully ACID-compliant; any error rolls back all DB operations."
+      },
+      "chosen_option": "monolithic"
+    },
+    {
+      "id": "ADR-19-002",
+      "parent_id": "SRS-001",
+      "title": "Presentation Services Topology \u2014 Backend-for-Frontend (BFF)",
+      "description": "The system SHALL implement a Next.js presentation server acting as a Backend-for-Frontend (BFF) layer.",
+      "rationale": "Fulfills the SRS requires_separate_presentation_layer=true mandate, isolates public-facing client pages from private API endpoints, and handles multi-role payload aggregation.",
+      "validation": {
+        "test_case": "Request API endpoints directly from client; verify they are blocked or routed strictly through the BFF.",
+        "expected_result": "Direct backend API access is rejected by CORS / network rules; BFF successfully proxies requests."
+      },
+      "chosen_option": "BFF"
+    }
+  ],
+  "system_component_diagram": null,
+  "component_architecture_decision": {
+    "applicable_to_adr": "ADR-19",
+    "domain": "web",
+    "frontend_pattern": {
+      "selected": "Component-Driven (Atomic Design)",
+      "rationale": "Ensures modular, reusable UI components supporting 7 distinct user role pages.",
+      "madm_scores": {
+        "G-MOD": {
+          "score": 5.0,
+          "rationale": "Highly modular Atomic components."
+        },
+        "G-REQ": {
+          "score": 4.5,
+          "rationale": "Fulfills all UI/UX specification needs."
+        },
+        "G-REL": {
+          "score": 4.5,
+          "rationale": "Reusable components reduce bug rates."
+        },
+        "G-SCA": {
+          "score": 4.0,
+          "rationale": "Frontend static assets cacheable on CDNs."
+        },
+        "G-SEC": {
+          "score": 4.5,
+          "rationale": "Encapsulated inputs prevent XSS."
+        },
+        "G-UIX": {
+          "score": 4.5,
+          "rationale": "Highly consistent design language."
+        }
+      }
+    },
+    "backend_pattern": {
+      "selected": "Layered (Clean/Hexagonal)",
+      "layers": [
+        "API Controller Layer",
+        "Service/Business Logic Layer",
+        "Data Access Repository Layer",
+        "Domain Models Layer"
+      ],
+      "rationale": "Separates framework details from business rules, facilitating ease of unit testing and module swap-out."
+    }
+  },
+  "spa_rendering_decision": null
+}

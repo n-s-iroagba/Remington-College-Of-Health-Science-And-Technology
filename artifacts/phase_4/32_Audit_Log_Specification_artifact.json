@@ -1,0 +1,200 @@
+{
+  "artifact_id": 32,
+  "artifact_title": "Audit Log Specification",
+  "standard": "ISO/IEC 27001:2022 Annex A 8.15 | SOC2 CC7.2",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-32, Title: Audit Log Specification Specification, Version 1.0",
+    "1_2_document_overview": "This document formally defines the engineering specifications, design parameters, and verification baseline for Audit Log Specification in the Remington College Admissions Portal. It ensures full alignment with school board requirements and regulatory standards.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, document management via Cloudinary, and application payments via Paystack. The system is designed as a modular monolith operated by a two-person ICT team with a total budget of 6,000,000 NGN."
+  },
+  "2_referenced_documents": [
+    "ISO/IEC 27001:2022 Annex A 8.15 \u2014 Logging",
+    "SOC2 CC7.2 \u2014 System Monitoring",
+    "GDPR Article 30 \u2014 Records of Processing Activities",
+    "Upstream ISMS (Doc 02)",
+    "Upstream Security Design (Doc 13)",
+    "Upstream Access Control Spec (Doc 31)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "3_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "3_3_description_of_current_system_or_situation": "Current logging: console.log statements, no structured format, no centralized log store, no event schema.",
+    "3_4_modes_of_operation_for_current_system": "Current log modes: application errors only, no security event capture.",
+    "3_5_operational_environment": "Logs scattered across server instances, not centralized, no search capability.",
+    "3_6_support_environment": "No log management tooling, no retention policy enforced, no log access controls.",
+    "3_7_deficiencies_and_limitations": "No security event logging, no tamper-evidence, no retention policy, no structured schema, no compliance trail."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "ISO 27001 Annex A 8.15 and SOC2 CC7.2 mandate logging of security-relevant events with tamper-evident storage and defined retention.",
+    "4_2_description_of_desired_changes": "Introduce: structured audit log schema (JSON), security event taxonomy, centralized log storage, tamper-evident log chain, retention policy, log access RBAC.",
+    "4_3_priorities_among_changes": "Essential: security event logging, structured schema, centralized storage. Desirable: real-time alerting on anomalous events. Optional: behavioural analytics.",
+    "4_4_changes_considered_but_not_included": "Blockchain-based audit trail (rejected: over-engineering). Log encryption at rest (deferred: prioritized for high-sensitivity events first).",
+    "4_5_assumptions_and_constraints": "Log retention: minimum 12 months online, 7 years archived. Audit logs are write-once, read-only \u2014 no modification or deletion permitted by application code."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: maintain an immutable, searchable, compliant audit trail of all security-relevant system events.",
+    "5_2_operational_policies_and_constraints": "All security events must be logged within 1 second of occurrence. Log access restricted to Security Officer and auditors. No application code may delete logs.",
+    "5_3_description_of_the_proposed_system": "Centralized audit log platform (CloudWatch/Datadog/ELK). Structured JSON schema per event type. Append-only log storage with cryptographic integrity checks. SIEM integration.",
+    "5_4_operational_environment": "Logs shipped to centralized platform via log agent (Fluent Bit/Vector). Encrypted in transit (TLS 1.3). Encrypted at rest (AES-256). Geo-redundant storage.",
+    "5_5_support_environment": "Log platform managed by Security Officer. Audit log access requests via ticketed process. Automated retention lifecycle management.",
+    "5_6_modes_of_operation": "Normal: all events logged in real-time. Incident: enhanced logging level activated. Forensic: log export for investigation.",
+    "5_7_operational_features": "Key features: structured JSON schema, event taxonomy, cryptographic hash chain, SIEM integration, automated retention, RBAC on log access, alerting on anomalous patterns."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Security Event Logging \u2014 Privilege Escalation Attempt",
+      "6_x_1_scenarios_scenario_details": "A user attempts to call a role assignment API endpoint without SUPER_ADMIN permission. The RBAC middleware denies the request and the event is logged to the audit trail.",
+      "6_x_2_interactions": "Request denied by RBAC \u2192 Audit logger called \u2192 Event structured as JSON \u2192 Shipped to centralized log platform \u2192 SIEM rule evaluates event \u2192 Alert if pattern matches known attack signature.",
+      "6_x_3_capabilities": "Audit log entry must be created within 1 second of the event. Log entry must contain all mandatory fields. Log must be tamper-evident.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "Security system performing normal event capture."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 7,
+          "rationale": "Security team should have complete confidence that all security events are captured, structured, and searchable."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System",
+          "action": "RBAC middleware denies unauthorized request.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Audit logger creates structured JSON event with all mandatory fields.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Event shipped to centralized audit log platform within 1 second.",
+          "system_response": null,
+          "emotion_at_step": "reassured"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Log platform temporarily unavailable.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Event buffered locally in log agent queue.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Event shipped when platform recovers. No events lost.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated \u2192 reassured by local buffering preventing event loss"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "All services must integrate with audit log agent. Log volume increases require capacity planning.",
+    "7_2_organizational_impacts": "Security Officer designated as log custodian. Log access request process defined.",
+    "7_3_impacts_during_development": "Audit logging library must be integrated before feature development. All security events must be identified and coded."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Compliance evidence for SOC2 and ISO 27001. Forensic capability for incident investigation. SIEM integration enables real-time threat detection.",
+    "8_2_summary_of_disadvantages_and_limitations": "Log volume increases storage costs. Schema maintenance as new event types are added. False positive alerts require tuning.",
+    "8_3_alternatives_and_trade_offs_considered": "Database audit tables (rejected: deletable by application code). No centralized logging (rejected: non-compliant)."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "SIEM",
+        "definition": "Security Information and Event Management"
+      },
+      {
+        "acronym": "SOC2",
+        "definition": "Service Organization Control 2 \u2014 security compliance framework"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Tamper-Evident Log",
+        "definition": "A log where any modification or deletion is detectable, typically achieved through cryptographic hashing of log entries."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Monitor audit log completeness to ensure no events are lost.",
+        "metric_to_track": "Log agent queue depth and log platform ingestion lag. Target: \u22641 second lag."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Derived from ConOps scale parameters.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "audit_log_schema": {
+    "mandatory_fields": {
+      "event_id": "UUID \u2014 unique identifier for this log entry",
+      "timestamp": "ISO 8601 UTC timestamp of the event",
+      "event_type": "Enum: AUTH_SUCCESS | AUTH_FAILURE | AUTHZ_DENIED | DATA_READ | DATA_WRITE | DATA_DELETE | ROLE_CHANGE | CONFIG_CHANGE | SYSTEM_ERROR",
+      "actor_id": "UUID of the user or service that performed the action",
+      "actor_role": "The role(s) held by the actor at time of event",
+      "resource_type": "The type of resource acted upon",
+      "resource_id": "UUID of the specific resource acted upon",
+      "action": "The action attempted: CREATE | READ | UPDATE | DELETE",
+      "outcome": "SUCCESS | FAILURE | DENIED",
+      "ip_address": "Source IP address of the request",
+      "user_agent": "Client user agent string",
+      "request_id": "UUID correlating this event to the originating HTTP request",
+      "integrity_hash": "SHA-256 hash of all above fields for tamper detection"
+    },
+    "retention_policy": {
+      "online_retention_months": 12,
+      "archive_retention_years": 7,
+      "deletion_policy": "Logs may not be deleted during retention period. Automated archival after online retention expires."
+    }
+  },
+  "items": [
+    {
+      "id": "SYS-32-001",
+      "parent_id": "ADR-17-001",
+      "title": "Formal System Requirement for Audit Log Specification",
+      "description": "The system SHALL implement the defined design specifications and interfaces for Audit Log Specification to guarantee a secure, reliable, and compliant portal.",
+      "rationale": "Adhering to ISO 15288 requires documenting Audit Log Specification decisions and verifying compliance against requirements.",
+      "madm_scores": {
+        "G-REQ": 5.0,
+        "G-SEC": 5.0,
+        "G-REL": 5.0,
+        "G-MOD": 5.0,
+        "G-SCA": 5.0,
+        "G-UIX": 5.0
+      },
+      "validation": {
+        "test_case": "Verify Audit Log Specification implementation runs without errors in the target VPS environment.",
+        "expected_result": "Component initializes, processes inputs, and meets the defined requirements for Audit Log Specification."
+      }
+    }
+  ]
+}

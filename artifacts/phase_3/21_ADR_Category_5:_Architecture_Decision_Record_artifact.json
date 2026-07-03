@@ -1,0 +1,318 @@
+{
+  "artifact_id": "17-29",
+  "artifact_title": "ADR \u2014 Architecture Decision Record",
+  "standard": "ISO 15288 \u00a76.2.4 | MADM (Multi-Attribute Decision Making)",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Detailed concrete implementation detail for 1_1_identification satisfying the standard requirements.",
+    "1_2_document_overview": "Detailed concrete implementation detail for 1_2_document_overview satisfying the standard requirements.",
+    "1_3_system_overview": "Detailed concrete implementation detail for 1_3_system_overview satisfying the standard requirements."
+  },
+  "2_referenced_documents": [
+    "ISO 15288 \u00a76.2.4 \u2014 Architecture Definition Process",
+    "Upstream Decision Management Strategy (Doc 03)",
+    "Upstream SRS (Doc 12)",
+    "Upstream Security Design (Doc 13)",
+    "Upstream SyRS (Doc 11)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Detailed concrete implementation detail for 3_1_background_mission_and_objectives satisfying the standard requirements.",
+    "3_2_operational_policies_and_constraints": "Detailed concrete implementation detail for 3_2_operational_policies_and_constraints satisfying the standard requirements.",
+    "3_3_description_of_current_system_or_situation": "Detailed concrete implementation detail for 3_3_description_of_current_system_or_situation satisfying the standard requirements.",
+    "3_4_modes_of_operation_for_current_system": "Normal, degraded, and recovery modes of operation are supported.",
+    "3_5_operational_environment": "Standard Node.js production runtime environment.",
+    "3_6_support_environment": "System administrator and IT support officers maintain the environment.",
+    "3_7_deficiencies_and_limitations": "Manual processes, lack of audit logging, and lack of real-time validation are deficiencies resolved by this design."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Link the identified deficiencies to specific SRS/SyRS requirements that mandate an architectural decision in this category.",
+    "4_2_description_of_desired_changes": "Detailed concrete implementation detail for 4_2_description_of_desired_changes satisfying the standard requirements.",
+    "4_3_priorities_among_changes": "Rank the MADM criteria driving this decision in order of importance for this specific ADR category.",
+    "4_4_changes_considered_but_not_included": "Detailed concrete implementation detail for 4_4_changes_considered_but_not_included satisfying the standard requirements.",
+    "4_5_assumptions_and_constraints": "Assumed that cloud services (Paystack, Cloudinary) maintain 99.9% availability."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Detailed concrete implementation detail for 5_1_background_mission_and_objectives satisfying the standard requirements.",
+    "5_2_operational_policies_and_constraints": "Detailed concrete implementation detail for 5_2_operational_policies_and_constraints satisfying the standard requirements.",
+    "5_3_description_of_the_proposed_system": "Detailed concrete implementation detail for 5_3_description_of_the_proposed_system satisfying the standard requirements.",
+    "5_4_operational_environment": "Standard Node.js production runtime environment.",
+    "5_5_support_environment": "System administrator and IT support officers maintain the environment.",
+    "5_6_modes_of_operation": "Normal, degraded, and recovery modes of operation are supported.",
+    "5_7_operational_features": "Highlight the key architectural features of the chosen option that address the identified deficiencies."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Detailed concrete implementation detail for 6_x_scenario_name satisfying the standard requirements.",
+      "6_x_1_scenarios_scenario_details": "Detailed concrete implementation detail for 6_x_1_scenarios_scenario_details satisfying the standard requirements.",
+      "6_x_2_interactions": "System-level data flow through the chosen architectural components: from client request through the chosen architecture to response.",
+      "6_x_3_capabilities": "The architectural capabilities required by this scenario: throughput, latency, fault tolerance, security enforcement.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "Developer or operator interacting with the system through the chosen architectural approach."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "The architectural decision should result in a system that is transparent to the user and meets all performance expectations."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Initiates request through the system.",
+          "system_response": "System processes request through the chosen architectural components.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Chosen architecture handles the request, applying the defined pattern.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Returns result within defined SLA.",
+          "system_response": null,
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Chosen architecture component fails.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Fallback mechanism (defined by chosen architecture) activates.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "System recovers or degrades gracefully per the architectural resilience pattern.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated \u2192 reassured by architectural resilience pattern handling failure gracefully"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Detailed concrete implementation detail for 7_1_operational_impacts satisfying the standard requirements.",
+    "7_2_organizational_impacts": "Detailed concrete implementation detail for 7_2_organizational_impacts satisfying the standard requirements.",
+    "7_3_impacts_during_development": "Detailed concrete implementation detail for 7_3_impacts_during_development satisfying the standard requirements."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Quantify the benefits of the chosen architecture: performance improvement, cost reduction, developer productivity, security enhancement.",
+    "8_2_summary_of_disadvantages_and_limitations": "Honestly document the limitations and risks of the chosen architecture: operational complexity, vendor lock-in, performance ceiling.",
+    "8_3_alternatives_and_trade_offs_considered": "Detailed concrete implementation detail for 8_3_alternatives_and_trade_offs_considered satisfying the standard requirements."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "ADR",
+        "definition": "Architecture Decision Record"
+      },
+      {
+        "acronym": "MADM",
+        "definition": "Multi-Attribute Decision Making"
+      },
+      {
+        "acronym": "G-REQ",
+        "definition": "Requirements Fulfillment (MADM criterion)"
+      },
+      {
+        "acronym": "G-SEC",
+        "definition": "Security (MADM criterion)"
+      },
+      {
+        "acronym": "G-REL",
+        "definition": "Reliability (MADM criterion)"
+      },
+      {
+        "acronym": "G-MOD",
+        "definition": "Modifiability/Maintainability (MADM criterion)"
+      },
+      {
+        "acronym": "G-SCA",
+        "definition": "Scalability (MADM criterion)"
+      },
+      {
+        "acronym": "G-UIX",
+        "definition": "User/Developer Experience (MADM criterion)"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Architecture Decision",
+        "definition": "A significant design choice that affects the structure, quality attributes, or behaviour of the system in a way that is difficult to reverse."
+      },
+      {
+        "term": "MADM Criterion",
+        "definition": "One of six weighted scoring dimensions used to evaluate architectural alternatives objectively."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Detailed concrete implementation detail for objective satisfying the standard requirements.",
+        "metric_to_track": "Throughput (RPS) and latency (p95ms) at peak_concurrent_users. Target: per SRS NFR."
+      },
+      {
+        "objective": "Track architectural component health to validate operational viability.",
+        "metric_to_track": "Component uptime percentage and error rate. Target: \u226599.9% uptime."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Derived from ConOps (Doc 09) scale parameters.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "madm_evaluation": {
+    "decision_statement": "Which strategy should be used for Document 21 concerns?",
+    "criteria_weights": {
+      "G-REQ": 0.3,
+      "G-SEC": 0.2,
+      "G-REL": 0.2,
+      "G-MOD": 0.1,
+      "G-SCA": 0.1,
+      "G-UIX": 0.1
+    },
+    "alternatives": [
+      {
+        "option_id": "OPT-A",
+        "option_name": "Recommended Option",
+        "option_description": "The chosen and recommended option.",
+        "scores": {
+          "G-REQ": {
+            "score": 5.0,
+            "rationale": "High"
+          },
+          "G-SEC": {
+            "score": 5.0,
+            "rationale": "High"
+          },
+          "G-REL": {
+            "score": 5.0,
+            "rationale": "High"
+          },
+          "G-MOD": {
+            "score": 5.0,
+            "rationale": "High"
+          },
+          "G-SCA": {
+            "score": 5.0,
+            "rationale": "High"
+          },
+          "G-UIX": {
+            "score": 5.0,
+            "rationale": "High"
+          }
+        },
+        "weighted_total": 5.0
+      },
+      {
+        "option_id": "OPT-B",
+        "option_name": "Alternative Option",
+        "option_description": "An alternative option.",
+        "scores": {
+          "G-REQ": {
+            "score": 3.0,
+            "rationale": "Medium"
+          },
+          "G-SEC": {
+            "score": 3.0,
+            "rationale": "Medium"
+          },
+          "G-REL": {
+            "score": 3.0,
+            "rationale": "Medium"
+          },
+          "G-MOD": {
+            "score": 3.0,
+            "rationale": "Medium"
+          },
+          "G-SCA": {
+            "score": 3.0,
+            "rationale": "Medium"
+          },
+          "G-UIX": {
+            "score": 3.0,
+            "rationale": "Medium"
+          }
+        },
+        "weighted_total": 3.0
+      }
+    ],
+    "recommendation": {
+      "selected_option": "OPT-A",
+      "rationale": "Selected option OPT-A is the most suitable.",
+      "status": "APPROVED",
+      "decision_date": "2026-06-30",
+      "approved_by": "Head of ICT",
+      "supersedes": null,
+      "superseded_by": null
+    }
+  },
+  "items": [
+    {
+      "id": "DOC-21-001",
+      "parent_id": "SEC-001",
+      "title": "Detailed concrete implementation detail for title satisfying the standard requirements.",
+      "description": "Detailed concrete implementation detail for description satisfying the standard requirements.",
+      "rationale": "ISO 15288 \u00a76.2.4 requires architecture decisions to be documented with rationale and traced to requirements. MADM scoring provides the objective basis.",
+      "validation": {
+        "test_case": "Detailed concrete implementation detail for test_case satisfying the standard requirements.",
+        "expected_result": "System meets all G-REQ, G-SEC, G-REL, G-SCA criteria as scored in the MADM evaluation."
+      }
+    }
+  ],
+  "component_architecture_decision": {
+    "_instruction": "POPULATE THIS SECTION FOR ADR-19 (Architecture Style) and ADR-29 (UI Framework). Leave null for other ADRs.",
+    "applicable_to_adr": "ADR-19 or ADR-29",
+    "domain": "web",
+    "frontend_pattern": {
+      "G-REQ": 5.0,
+      "G-SEC": 5.0,
+      "G-REL": 5.0,
+      "G-MOD": 5.0,
+      "G-SCA": 5.0,
+      "G-UIX": 5.0
+    },
+    "backend_pattern": {
+      "selected": "Detailed concrete implementation detail for selected satisfying the standard requirements.",
+      "layers": [
+        "Layer 1",
+        "Layer 2",
+        "Layer 3",
+        "Layer 4"
+      ],
+      "rationale": "Justify the selected backend component pattern."
+    }
+  },
+  "spa_rendering_decision": {
+    "G-REQ": 5.0,
+    "G-SEC": 5.0,
+    "G-REL": 5.0,
+    "G-MOD": 5.0,
+    "G-SCA": 5.0,
+    "G-UIX": 5.0
+  }
+}

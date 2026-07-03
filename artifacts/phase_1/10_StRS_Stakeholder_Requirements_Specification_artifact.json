@@ -1,0 +1,160 @@
+{
+  "artifact_id": 10,
+  "artifact_title": "StRS (Stakeholder Requirements Specification)",
+  "standard": "ISO/IEC/IEEE 29148:2018 \u00a76.2",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Remington Admissions Portal Stakeholder Requirements Specification (StRS), Version 1.0",
+    "1_2_document_overview": "This document specifies the stakeholder requirements for the Remington College Admissions Portal, capturing user needs and operational goals.",
+    "1_3_system_overview": "A web platform digitizing and securing admissions, payment integration via Paystack, and document storage via Cloudinary."
+  },
+  "2_referenced_documents": [
+    "ISO/IEC/IEEE 29148:2018 \u00a76.2",
+    "ConOps (Doc 09)",
+    "SEMP (Doc 01)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, admissions are handled manually with paper and physical payments.",
+    "3_2_operational_policies_and_constraints": "Legacy policies requiring physical verification of certificates.",
+    "3_3_description_of_current_system_or_situation": "Paper-based tracking prone to loss, data corruption, and internal manipulation.",
+    "3_4_modes_of_operation_for_current_system": "Manual data entry during admissions cycle.",
+    "3_5_operational_environment": "Admissions office staff using standalone spreadsheets.",
+    "3_6_support_environment": "In-person visits and telephone lines.",
+    "3_7_deficiencies_and_limitations": "Lack of real-time application tracking, high risk of score and payment manipulation."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Automated online verification eliminates physical queues and prevents fraud.",
+    "4_2_description_of_desired_changes": "A secure web portal for applicants with online payment processing, document verification, and a maker-checker verification workflow.",
+    "4_3_priorities_among_changes": "Must-Have: Paystack payment verification and Cloudinary uploads. Should-Have: Admin reporting dashboards.",
+    "4_4_changes_considered_but_not_included": "Direct SMS integration rejected due to ongoing carrier costs.",
+    "4_5_assumptions_and_constraints": "Assumes standard browser access and constant web gateway availability."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "To offer a secure, transparent, and auditable admissions experience.",
+    "5_2_operational_policies_and_constraints": "Access restricted by role with strict maker-checker approval for exam scores.",
+    "5_3_description_of_the_proposed_system": "Applicant-facing portal and admin-facing verification dashboard.",
+    "5_4_operational_environment": "Web browsers across mobile and desktop environments.",
+    "5_5_support_environment": "In-app support ticket logging and structured query system.",
+    "5_6_modes_of_operation": "Open Application Window, Screening Phase, and Decision Phase.",
+    "5_7_operational_features": "Secure fee collection, validated certificate uploads, and automated scoring inputs."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Stakeholder Application Lifecycle",
+      "6_x_1_scenarios_scenario_details": "An Applicant accesses the web platform to complete the payment and submit their academic credentials.",
+      "6_x_2_interactions": "Applicant fills registration form -> Pays application fee via Paystack -> Uploads documents via Cloudinary -> Submits application.",
+      "6_x_3_capabilities": "Ability to process transactions in real-time and provide direct document preview.",
+      "current_emotion": {
+        "emotional_state": "frustrated",
+        "description": "Applicant is tired of manually visiting the college admissions desk."
+      },
+      "target_emotion": {
+        "emotional_state": "satisfied",
+        "validation_metric": {
+          "metric_type": "SUS",
+          "target_score": 80,
+          "rationale": "High usability target to ensure minimal dropout during the submission wizard."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Navigates to the portal and selects registration.",
+          "system_response": "Presents a simple registration page and initiates a Paystack transaction checkout.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "User",
+          "action": "Completes checkout payment.",
+          "system_response": "Authenticates transaction status and opens access to credential upload form.",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "user_error",
+          "trigger_description": "Applicant attempts to bypass payment checkout.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Displays payment-pending warning and blocks progress to credentials forms.",
+              "system_response": "Locks wizard progress",
+              "emotion_at_step": "frustrated"
+            }
+          ],
+          "convergence": "Rejoins at Step 2",
+          "emotion_impact": "Bypassing is blocked and user returns to checkout."
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Workflows transition entirely to digital-only dashboards, removing paper handling.",
+    "7_2_organizational_impacts": "Requires staff training on role-based access management and audit trails.",
+    "7_3_impacts_during_development": "Close collaboration with admissions staff during UAT feedback cycles."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Guaranteed payment capture, immutable audit trails, fraud reduction.",
+    "8_2_summary_of_disadvantages_and_limitations": "Reliant on network connectivity and vendor reliability.",
+    "8_3_alternatives_and_trade_offs_considered": "Considered on-premise document storage but opted for Cloudinary to offload scaling and conversion loads."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "StRS",
+        "definition": "Stakeholder Requirements Specification"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Stakeholder",
+        "definition": "Any individual, group, or organization with interest in the portal."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track stakeholder requirement coverage in the SRS to ensure all StRS items are addressed.",
+        "metric_to_track": "Percentage of StRS items traced to at least one SRS requirement."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour between 12:00 PM and 1:00 PM.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "items": [
+    {
+      "id": "STRS-001",
+      "parent_id": "CONOPS-001",
+      "title": "Online Admissions Fee Payment",
+      "description": "Stakeholders require a secure and seamless online transaction process to pay application and acceptance fees directly on the portal.",
+      "rationale": "Saves processing time and prevents financial discrepancies by automating transaction logging.",
+      "validation": {
+        "test_case": "An applicant completes application fee payment using Paystack sandbox integration.",
+        "expected_result": "System transitions applicant account status to PAID and unlocks the credential stepper."
+      }
+    },
+    {
+      "id": "STRS-002",
+      "parent_id": "CONOPS-001",
+      "title": "Admissions Portal User Interfaces",
+      "description": "Stakeholders require dedicated user interfaces for 7 distinct roles (Applicants, Admissions Officers, ICT Officers, Head of Admissions, Head of ICT, School Board Chairman, and System Admins) to manage their respective steps in the admissions lifecycle.",
+      "rationale": "Ensures that all participants have optimized, role-specific layouts to perform actions, minimizing intake cycle delays.",
+      "validation": {
+        "test_case": "Access the portal and login as each of the 7 roles.",
+        "expected_result": "Each role is directed to their specific dashboard with active links corresponding to their allowed actions."
+      }
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "artifact_id": 12,
+  "artifact_title": "SRS (Software Requirements Specification)",
+  "standard": "ISO/IEC/IEEE 29148:2018 \u00a79 | IEEE 830 | ISO/IEC 25010",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Remington Admissions Portal Software Requirements Specification (SRS), Version 1.0",
+    "1_2_document_overview": "This document formally specifies all software-level requirements for the Remington College Admissions Portal.",
+    "1_3_system_overview": "A detailed software specification documenting functional actions, interface routing, JWT validation boundaries, and peak concurrent loads."
+  },
+  "2_referenced_documents": [
+    "ISO/IEC/IEEE 29148:2018 \u00a79",
+    "IEEE 830-1998",
+    "SyRS (Doc 11)",
+    "StRS (Doc 10)",
+    "ConOps (Doc 09)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, admissions are handled manually with zero software-driven validation of payment status or academic credentials.",
+    "3_2_operational_policies_and_constraints": "Web browser accessibility compliance (WCAG 2.1 AA) and modern secure cookie requirements.",
+    "3_3_description_of_current_system_or_situation": "As-is operations rely on standalone spreadsheets with manual data transmission over insecure emails.",
+    "3_4_modes_of_operation_for_current_system": "Manual file updates during admission window.",
+    "3_5_operational_environment": "Supported local office desktop workstations running standard web browsers.",
+    "3_6_support_environment": "Local ICT team addressing errors manually on site.",
+    "3_7_deficiencies_and_limitations": "Lack of real-time server-side validation, susceptibility to database record manipulation, lack of automated audit logging."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Directly resolves STRS-001 and SYRS-001 by implementing web payment checkpoints.",
+    "4_2_description_of_desired_changes": "A modular architecture containing a containerized Next.js frontend, Node.js API gateway, and Postgres database.",
+    "4_3_priorities_among_changes": "Must-Have: JWT authentication, server-side transaction checking. Should-Have: PDF transaction receipt download.",
+    "4_4_changes_considered_but_not_included": "Traditional session storage rejected in favor of stateless JWT tokens to facilitate horizontal scaling.",
+    "4_5_assumptions_and_constraints": "Relies on secure environment variables configuration on hosting nodes."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "To achieve secure, high-throughput applicant status management.",
+    "5_2_operational_policies_and_constraints": "Enforce stateless cookie transport and secure CORS origins.",
+    "5_3_description_of_the_proposed_system": "Three-tier architecture with separate presentation layer (Next.js), business logic API service, and PostgreSQL database.",
+    "5_4_operational_environment": "Docker containerized services on cloud infrastructure.",
+    "5_5_support_environment": "Structured JSON logging with Sentry integration for exception capturing.",
+    "5_6_modes_of_operation": "Normal, Degraded (circuit breakers active), Maintenance.",
+    "5_7_operational_features": "Secure payment routing, signed upload presets, transaction ledger verification."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Software Token Verification",
+      "6_x_1_scenarios_scenario_details": "The application server intercepts an incoming API request, verifies the JWT, and loads role permissions.",
+      "6_x_2_interactions": "UI issues request with JWT -> API Gateway parses Authorization header -> Verifies signature -> Resolves user class role -> Returns resource.",
+      "6_x_3_capabilities": "Complete JWT verification in less than 50ms.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "User clicks a dashboard page link."
+      },
+      "target_emotion": {
+        "emotional_state": "satisfied",
+        "validation_metric": {
+          "metric_type": "SUS",
+          "target_score": 80,
+          "rationale": "High target usability to guarantee fast transition states."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Requests personal application status dashboard.",
+          "system_response": "Authenticates JWT signature and issues query to database.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Verifies valid scope and returns record payload in JSON.",
+          "system_response": "Renders UI status dashboard details",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 1",
+          "path_id": "Step 1a",
+          "trigger_type": "user_error",
+          "trigger_description": "User provides an expired JWT token.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "API Gateway returns HTTP 401 Unauthorized status with token expired error.",
+              "system_response": "Redirects UI to login screen",
+              "emotion_at_step": "frustrated"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "Alerts user of expired session and prompts clean login."
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Introduction of database schema migration processes at each software release.",
+    "7_2_organizational_impacts": "Requires the engineering team to manage Docker deployment descriptors.",
+    "7_3_impacts_during_development": "Development requires container orchestrator staging environments for testing."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Reduces data retrieval latency to less than 100ms via index tuning.",
+    "8_2_summary_of_disadvantages_and_limitations": "Requires strict key rotation policies for token signing keys.",
+    "8_3_alternatives_and_trade_offs_considered": "Considered MongoDB but chose PostgreSQL to maintain structural ACID compliance across the transaction ledgers."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "SRS",
+        "definition": "Software Requirements Specification"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Presentation Layer Decision",
+        "definition": "Architecture decision separating user interface files from core web services."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Verify SRS-to-SyRS traceability completeness.",
+        "metric_to_track": "Percentage of SRS items traced to a parent SyRS item. Target: 100%."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour between 12:00 PM and 1:00 PM.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "technical_throughput_derivation": {
+    "inputs": {
+      "target_active_users_year_1": 1000000,
+      "daily_active_user_percentage": 0.3,
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    },
+    "formula": "Peak RPS = (DAU \u00d7 peak_traffic_pct) / (60 / session_duration_min) \u00d7 req_per_min / 60",
+    "calculations": {
+      "daily_active_users": 300000,
+      "peak_hour_users": 120000,
+      "peak_concurrent_users": 20000,
+      "peak_requests_per_second": 1000
+    }
+  },
+  "presentation_layer_decision": {
+    "requires_separate_presentation_layer": true,
+    "thresholds": [
+      {
+        "name": "Multi-Client Threshold",
+        "status": "MET",
+        "evidence": "StRS identifies 7 distinct client types (Applicant, Admissions Officer, Head of Admissions, ICT Officer, Head of ICT, System Admin, School Board Chairman) requiring different UI rendering.",
+        "rationale": "Multiple client surfaces (web, mobile, admin) cannot share a single rendering engine without a dedicated presentation layer."
+      },
+      {
+        "name": "Security Boundary Threshold",
+        "status": "MET",
+        "evidence": "ISMS (Doc 02) requires separation of public-facing UI from internal API business logic.",
+        "rationale": "Security architecture mandates that the presentation layer be independently deployable and isolatable from backend services."
+      },
+      {
+        "name": "Lifecycle Decoupling Threshold",
+        "status": "MET",
+        "evidence": "SRS NFR items require the UI to be updated independently of backend services.",
+        "rationale": "Frontend release cadence differs from backend. Coupling prevents independent deployment and creates unnecessary risk."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "SRS-001",
+      "parent_id": "SYRS-001",
+      "title": "API Token Extraction Middleware",
+      "description": "The software SHALL intercept all incoming API requests and verify the JWT signature in the Authorization header before routing to handler functions.",
+      "rationale": "Prevents unauthorized database queries and enforces correct tenant role permissions.",
+      "validation": {
+        "test_case": "Submit a request to `/api/v1/admissions` with an invalid token signature.",
+        "expected_result": "API service returns HTTP 401 Unauthorized immediately."
+      }
+    },
+    {
+      "id": "SRS-002",
+      "parent_id": "SYRS-002",
+      "title": "Routing and Interactive Sidebar Navigation",
+      "description": "The software SHALL implement dynamic role-based sidebar, header, and button routing to ensure clicking any active navigation element routes the user to the correct page or tab/section corresponding to their role, returning to the correct dashboard on logo click and terminating session on logout.",
+      "rationale": "Guarantees a fully functional, production-grade navigation flow across all 14 screens without broken links or unhandled actions.",
+      "validation": {
+        "test_case": "Log in and navigate through each sidebar menu option on all dashboards, checking all clicks.",
+        "expected_result": "Clicking any active navigation link directs the browser to the correct page or switches to the active tab/section."
+      }
+    },
+    {
+      "id": "SRS-003",
+      "parent_id": "SYRS-002",
+      "title": "Post-Admission Document Generation",
+      "description": "The software SHALL generate and serve printable A4-sized web documents (Admission Letter, Exam Slip) and an interactive Admission Status Portal where admitted applicants can view offers and proceed to pay their acceptance fee.",
+      "rationale": "Satisfies the stakeholder need to complete the admissions lifecycle by providing formal documents and secure acceptance fee transaction screens.",
+      "validation": {
+        "test_case": "Simulate an 'Admitted' applicant clicking 'Admission Letter' and 'Exam Slip'.",
+        "expected_result": "The system routes the applicant to the correct printable formal documents."
+      }
+    },
+    {
+      "id": "SRS-NFR-001",
+      "parent_id": "SYRS-NFR-001",
+      "title": "Uptime and Deployment Parity",
+      "description": "The software SHALL support containerized deployment parity and zero-downtime container replacement to achieve a 99.5% uptime SLA during application cycles.",
+      "rationale": "Directly supports system uptime performance goals and ensures deployment safety.",
+      "validation": {
+        "test_case": "Verify container-based deployment rolling swap on production environment.",
+        "expected_result": "Deployment swap completes with zero dropped HTTP requests on the public HTTPS endpoint."
+      }
+    },
+    {
+      "id": "SRS-004",
+      "parent_id": "SYRS-001",
+      "title": "Advanced Auth Management",
+      "description": "The system SHALL support secure password reset flows, token refreshing, and a /me endpoint for session restoration.",
+      "rationale": "Required for a complete applicant lifecycle and security recovery.",
+      "validation": {
+        "test_case": "Execute the forgot password, reset, and me endpoints.",
+        "expected_result": "System successfully resets password and returns user profile."
+      }
+    },
+    {
+      "id": "SRS-005",
+      "parent_id": "SYRS-001",
+      "title": "User Management & RBAC",
+      "description": "The system SHALL allow System Administrators to manage users (create, disable, assign roles) adhering to strict RBAC policies.",
+      "rationale": "Critical for operational security and fraud prevention by allowing revocation of access.",
+      "validation": {
+        "test_case": "System Admin creates and disables an Admissions Officer.",
+        "expected_result": "Officer cannot log in after being disabled."
+      }
+    },
+    {
+      "id": "SRS-006",
+      "parent_id": "SYRS-002",
+      "title": "Academic Structure Management",
+      "description": "The system SHALL manage the core academic hierarchy including Faculties, Departments, and Programs, ensuring proper referential integrity for application assignment.",
+      "rationale": "Applications must map strictly to valid Programs rather than arbitrary string identifiers to maintain data integrity.",
+      "validation": {
+        "test_case": "System Admin creates a Faculty, a Department, and a Program.",
+        "expected_result": "Program is correctly associated with the Department and Faculty."
+      }
+    },
+    {
+      "id": "SRS-007",
+      "parent_id": "SYRS-002",
+      "title": "Admissions Management",
+      "description": "The system SHALL manage Application Windows (cohorts/intakes) and Program Requirements (SSCE subjects and minimum grades), validating applications against active windows.",
+      "rationale": "Prevents applications outside of defined intake periods and allows automatic or manual verification of applicant qualifications.",
+      "validation": {
+        "test_case": "Applicant attempts to submit an application when the assigned Application Window is inactive.",
+        "expected_result": "System returns a validation error and rejects the application."
+      }
+    }
+  ]
+}

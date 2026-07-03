@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Transaction Receipt | Remington College Admissions</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#722f37", // Wine Red
+                        "background": "#0b1326", // Slate-900
+                        "surface-container": "#171f33",
+                        "surface-container-high": "#222a3d",
+                        "surface-container-highest": "#2d3449",
+                        "text-primary": "#ffffff",
+                        "text-secondary": "#94a3b8",
+                        "primary": "#ffb2b8",
+                        "tertiary": "#92d6a4", // Success light green
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        .glass-card {
+            background: rgba(23, 31, 51, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .paid-stamp {
+            border: 3px dashed #92d6a4;
+            color: #92d6a4;
+            transform: rotate(-12deg);
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .glass-card {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                padding: 0 !important;
+            }
+            .paid-stamp {
+                border-color: #10b981 !important;
+                color: #10b981 !important;
+            }
+            .text-white, .text-text-primary {
+                color: #0f172a !important;
+            }
+            .text-text-secondary {
+                color: #475569 !important;
+            }
+            .border-white\/10 {
+                border-color: #e2e8f0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-body-md min-h-screen flex flex-col justify-between py-12 px-4 md:px-8">
+    <div class="max-w-2xl w-full mx-auto space-y-6">
+        <!-- Back Navigation & Actions -->
+        <div class="no-print flex justify-between items-center px-2">
+            <button onclick="window.history.back()" class="flex items-center gap-2 text-text-secondary hover:text-white transition-colors duration-200">
+                <span class="material-symbols-outlined">arrow_back</span>
+                <span>Back to Dashboard</span>
+            </button>
+            <button onclick="window.print()" class="bg-primary-container hover:brightness-110 text-white font-bold px-5 py-2.5 rounded-lg flex items-center gap-2 transition-all duration-200 active:scale-95 shadow-lg shadow-black/30">
+                <span class="material-symbols-outlined">print</span>
+                <span>Print Receipt</span>
+            </button>
+        </div>
+
+        <!-- Receipt Card -->
+        <div class="glass-card rounded-2xl p-8 md:p-12 shadow-2xl relative overflow-hidden border border-white/10">
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/10">
+                <div class="space-y-1">
+                    <h1 class="text-3xl font-extrabold tracking-tight text-white font-headline-lg" style="font-family: 'Outfit', sans-serif;">
+                        REMINGTON COLLEGE
+                    </h1>
+                    <p class="text-text-secondary text-sm">School of Health Sciences and Technology</p>
+                    <p class="text-xs text-text-secondary/80">info@remington.edu.ng • +234 (0) 800-REMINGTON</p>
+                </div>
+                <!-- Paid stamp -->
+                <div class="paid-stamp px-6 py-2 rounded font-mono font-extrabold text-xl tracking-widest uppercase">
+                    SUCCESSFUL
+                </div>
+            </div>
+
+            <!-- Receipt Info Info Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 py-8 border-b border-white/10">
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-xs text-text-secondary uppercase tracking-wider block">Candidate Name</span>
+                        <span id="candidate-name" class="text-white font-semibold text-lg">Loading...</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-text-secondary uppercase tracking-wider block">Candidate ID</span>
+                        <span id="candidate-id" class="text-white font-mono font-semibold">Loading...</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-text-secondary uppercase tracking-wider block">Email Address</span>
+                        <span id="candidate-email" class="text-white">Loading...</span>
+                    </div>
+                </div>
+                <div class="space-y-4 md:text-right">
+                    <div>
+                        <span class="text-xs text-text-secondary uppercase tracking-wider block">Receipt Number</span>
+                        <span id="receipt-number" class="text-white font-mono font-semibold">Loading...</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-text-secondary uppercase tracking-wider block">Payment Date</span>
+                        <span id="payment-date" class="text-white">Loading...</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-text-secondary uppercase tracking-wider block">Payment Method</span>
+                        <span id="payment-method" class="text-white">Paystack Card/Bank</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Table -->
+            <div class="py-8">
+                <h3 class="text-lg font-bold text-white mb-4" id="payment-category">Payment Details</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-xs text-text-secondary uppercase tracking-wider">
+                                <th class="pb-3 font-semibold">Item Description</th>
+                                <th class="pb-3 text-right font-semibold">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <tr class="text-sm">
+                                <td class="py-4">
+                                    <div class="text-white font-medium" id="item-title">Loading...</div>
+                                    <div class="text-xs text-text-secondary" id="item-desc">Loading...</div>
+                                </td>
+                                <td class="py-4 text-right font-semibold text-white" id="item-amount">₦0.00</td>
+                            </tr>
+                            <tr class="text-sm">
+                                <td class="py-4">
+                                    <div class="text-white font-medium">Gateway Service Fee</div>
+                                    <div class="text-xs text-text-secondary">Paystack payment processing surcharge</div>
+                                </td>
+                                <td class="py-4 text-right font-semibold text-white" id="item-charge">₦150.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Total Section -->
+            <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                <div class="text-text-secondary font-bold text-base">Total Amount Paid</div>
+                <div class="text-2xl font-black text-primary" id="total-amount">₦0.00</div>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="mt-8 pt-6 border-t border-white/5 text-center text-xs text-text-secondary leading-relaxed">
+                <p>This is a digitally generated payment confirmation receipt from Remington College Admissions Portal.</p>
+                <p class="mt-1">For any reconciliation issues, please contact support@remington.edu.ng referencing the transaction ID above.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

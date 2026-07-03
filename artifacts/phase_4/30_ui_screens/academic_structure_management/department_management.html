@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Departments | Remington Admissions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#333e51",
+                    "on-primary-container": "#ff828a",
+                    "on-secondary-container": "#abb9d2",
+                    "on-error": "#690005",
+                    "inverse-primary": "#af2b3e",
+                    "primary": "#ffb3b5",
+                    "surface-container": "#171f33",
+                    "primary-fixed-dim": "#ffb3b5",
+                    "error-container": "#93000a",
+                    "primary-container": "#800020",
+                    "on-tertiary-fixed-variant": "#3c475a",
+                    "on-secondary": "#233144",
+                    "on-primary-fixed": "#40000b",
+                    "outline": "#a78a8a",
+                    "secondary-container": "#3c4a5e",
+                    "surface-bright": "#31394d",
+                    "text-primary": "#f8fafc",
+                    "inverse-on-surface": "#283044",
+                    "accent-warning": "#f59e0b",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "surface-card": "#1e293b",
+                    "on-tertiary-fixed": "#111c2d",
+                    "accent-success": "#10b981",
+                    "secondary": "#b9c7e0",
+                    "surface-container-highest": "#2d3449",
+                    "background": "#0b1326",
+                    "outline-variant": "#584141",
+                    "border-subtle": "#334155",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "surface-dim": "#0b1326",
+                    "surface-variant": "#2d3449",
+                    "on-primary": "#680018",
+                    "on-tertiary-container": "#9ea9c0",
+                    "surface-container-low": "#131b2e",
+                    "inverse-surface": "#dae2fd",
+                    "tertiary": "#bcc7de",
+                    "on-background": "#dae2fd",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "tertiary-fixed": "#d8e3fb",
+                    "secondary-fixed": "#d5e3fd",
+                    "on-primary-fixed-variant": "#8e0f28",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#263143",
+                    "surface-overlay": "rgba(15, 23, 42, 0.8)",
+                    "surface": "#0b1326",
+                    "on-surface-variant": "#e0bfbf",
+                    "tertiary-fixed-dim": "#bcc7de",
+                    "surface-container-lowest": "#060e20",
+                    "primary-fixed": "#ffdada",
+                    "surface-tint": "#ffb3b5",
+                    "text-secondary": "#94a3b8",
+                    "on-surface": "#dae2fd",
+                    "surface-container-high": "#222a3d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "24px",
+                    "margin-desktop": "32px",
+                    "sidebar-width": "280px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+        }
+        .wine-glow:focus {
+            box-shadow: 0 0 0 2px rgba(128, 0, 32, 0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #800020;
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width bg-surface-container shadow-lg flex flex-col py-stack-lg z-50">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary leading-tight">Admissions Portal</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Academic Management</p>
+</div>
+</div>
+<nav class="flex-1 px-2">
+<a class="group flex items-center px-4 py-3 mb-2 rounded-r-full text-on-surface-variant hover:bg-tertiary-container hover:text-on-tertiary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_balance">account_balance</span>
+<span class="font-label-md text-label-md">Faculties</span>
+</a>
+<a class="group flex items-center px-4 py-3 mb-2 rounded-r-full bg-primary-container text-on-primary-container border-l-4 border-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="domain">domain</span>
+<span class="font-label-md text-label-md">Departments</span>
+</a>
+<a class="group flex items-center px-4 py-3 mb-2 rounded-r-full text-on-surface-variant hover:bg-tertiary-container hover:text-on-tertiary-container transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Programs</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full bg-primary-container hover:bg-on-primary-fixed-variant text-on-primary-fixed py-3 rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-2 mb-8">
+<span class="material-symbols-outlined text-sm">add</span>
+                Create New Entity
+            </button>
+<div class="border-t border-outline-variant pt-6 space-y-2">
+<a class="flex items-center px-4 py-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-surface-variant hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-sidebar-width min-h-screen flex flex-col bg-background">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 bg-surface shadow-sm border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 text-body-md font-body-md focus:border-primary-container wine-glow outline-none transition-all" placeholder="Search departments, codes or faculties..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="settings">settings</button>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface leading-none">Dean Winchester</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Administrator</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional headshot of a middle-aged academic administrator with graying hair and glasses, wearing a charcoal suit. The background is a soft-focus library with leather-bound books. The lighting is sophisticated and warm, matching a premium dark-themed UI palette of slate and wine red." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcKRXDcIsFJKIWzGEqRu5c15xqk1UMfyyiEVinS60uPnScGrcKRsgCM9YkJgME_HaeNu6cSQYXNEVNUJ0lbKHrrm-Ba1nt4AzG8efr-J38lwPKin_oVPampeQagXzVqM4x0U0oyd6Mi4LobABKIv55TWyM2RNYI6fIXqWdrThvF5Unaia-DEa9vXLX_H1FRTup1LRwkvzxiqemH0PcDG9R_nX4tqHpq8KUAgH7FTnHmTrx54a4prChImfL4x3wpFer0xckfMa7uAY"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<section class="p-stack-lg max-w-[1440px] mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<nav class="flex items-center gap-2 mb-2 text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Academic Management</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Departments</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Departments</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:brightness-110 transition-all shadow-md shadow-primary-container/20">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                        Create New Department
+                    </button>
+</div>
+</div>
+<!-- Stats Overview (Asymmetric Layout Hint) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-md mb-8">
+<div class="glass-panel p-6 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">domain</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Total Departments</p>
+<p class="text-headline-md font-headline-md text-on-surface">42</p>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-accent-success/10 flex items-center justify-center text-accent-success">
+<span class="material-symbols-outlined">how_to_reg</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Active Enrollments</p>
+<p class="text-headline-md font-headline-md text-on-surface">1,248</p>
+</div>
+</div>
+<div class="md:col-span-2 glass-panel p-6 rounded-xl relative overflow-hidden">
+<div class="relative z-10 flex flex-col justify-between h-full">
+<p class="text-on-surface-variant font-label-md text-label-md">Quick Summary</p>
+<p class="text-on-surface font-body-md text-body-md mt-1 italic">"Academic year 2024 departments are fully balanced across 5 primary faculties."</p>
+</div>
+
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="glass-panel rounded-xl overflow-hidden shadow-2xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-border-subtle">
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">ID</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Department Name</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Code</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Faculty</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-variant/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">DEPT-001</td>
+<td class="px-6 py-4 font-headline-sm text-body-lg text-on-surface">Department of History</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container rounded font-label-md text-label-md">HIST</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">Faculty of Arts</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined text-[20px]">edit</button>
+<button class="p-2 text-on-surface-variant hover:text-accent-warning transition-colors material-symbols-outlined text-[20px]">visibility</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors material-symbols-outlined text-[20px]">delete</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-variant/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">DEPT-002</td>
+<td class="px-6 py-4 font-headline-sm text-body-lg text-on-surface">Department of Computer Science</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container rounded font-label-md text-label-md">COSC</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">Faculty of Engineering &amp; Tech</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined text-[20px]">edit</button>
+<button class="p-2 text-on-surface-variant hover:text-accent-warning transition-colors material-symbols-outlined text-[20px]">visibility</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors material-symbols-outlined text-[20px]">delete</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-variant/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">DEPT-003</td>
+<td class="px-6 py-4 font-headline-sm text-body-lg text-on-surface">Department of Economics</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container rounded font-label-md text-label-md">ECON</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">Faculty of Social Sciences</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined text-[20px]">edit</button>
+<button class="p-2 text-on-surface-variant hover:text-accent-warning transition-colors material-symbols-outlined text-[20px]">visibility</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors material-symbols-outlined text-[20px]">delete</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-surface-variant/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">DEPT-004</td>
+<td class="px-6 py-4 font-headline-sm text-body-lg text-on-surface">Department of Jurisprudence</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container rounded font-label-md text-label-md">LAWS</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">Faculty of Law</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined text-[20px]">edit</button>
+<button class="p-2 text-on-surface-variant hover:text-accent-warning transition-colors material-symbols-outlined text-[20px]">visibility</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors material-symbols-outlined text-[20px]">delete</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="group hover:bg-surface-variant/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">DEPT-005</td>
+<td class="px-6 py-4 font-headline-sm text-body-lg text-on-surface">Department of Clinical Medicine</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container rounded font-label-md text-label-md">MEDC</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">Faculty of Health Sciences</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined text-[20px]">edit</button>
+<button class="p-2 text-on-surface-variant hover:text-accent-warning transition-colors material-symbols-outlined text-[20px]">visibility</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors material-symbols-outlined text-[20px]">delete</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="group hover:bg-surface-variant/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">DEPT-006</td>
+<td class="px-6 py-4 font-headline-sm text-body-lg text-on-surface">Department of Physics</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container rounded font-label-md text-label-md">PHYS</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">Faculty of Natural Sciences</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined text-[20px]">edit</button>
+<button class="p-2 text-on-surface-variant hover:text-accent-warning transition-colors material-symbols-outlined text-[20px]">visibility</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors material-symbols-outlined text-[20px]">delete</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 bg-surface-container-low border-t border-border-subtle flex items-center justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">Showing 1 to 6 of 42 departments</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary-container text-on-primary font-label-md text-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- High-end Design Accent: Info Grid -->
+<div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-stack-lg">
+<div class="lg:col-span-2 glass-panel p-8 rounded-xl border-l-4 border-primary relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+                            Departmental Optimization Insights
+                        </h4>
+<p class="text-on-surface font-body-md text-body-md leading-relaxed mb-6 opacity-90">
+                            The Admission Portal has identified a 15% increase in applications for the <strong class="text-on-primary-container">Department of Computer Science</strong>. It is recommended to review faculty-to-student ratios for the upcoming Fall semester to maintain academic prestige standards.
+                        </p>
+<div class="flex gap-4">
+<div class="bg-surface-container-highest px-4 py-3 rounded-lg flex-1">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-1">Growth Forecast</p>
+<p class="text-accent-success font-headline-sm text-headline-sm">+8.2% YoY</p>
+</div>
+<div class="bg-surface-container-highest px-4 py-3 rounded-lg flex-1">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-1">Resource Allocation</p>
+<p class="text-on-surface font-headline-sm text-headline-sm">Optimal</p>
+</div>
+</div>
+</div>
+<div class="absolute right-0 top-0 w-32 h-32 bg-primary-container/10 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-primary-container/20 transition-all duration-700"></div>
+</div>
+<div class="glass-panel p-8 rounded-xl bg-surface-card flex flex-col justify-center items-center text-center">
+<div class="w-20 h-20 rounded-2xl bg-on-primary-fixed-variant/20 flex items-center justify-center text-on-primary-container mb-6">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 200;">architecture</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Structural Integrity</h4>
+<p class="text-on-surface-variant font-body-md text-body-md mb-6">
+                        All departments currently align with Remington College’s 2024-2028 Strategic Academic Framework.
+                    </p>
+<button class="text-primary font-label-md text-label-md flex items-center gap-2 hover:underline">
+                        View Strategic Framework
+                        <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="mt-auto px-gutter py-6 text-on-surface-variant font-label-sm text-label-sm border-t border-outline-variant/30 flex justify-between">
+<p>© 2024 Remington College. All Rights Reserved. Confidential Registrar Access.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Security Standards</a>
+</div>
+</footer>
+</main>
+<!-- Floating Action Button (Suppressed as per rules for Details/Settings, but often used in high-level management) -->
+<!-- We skip the FAB here as this is a focused Management View, prioritizing the Sidebar CTA -->
+<script>
+        // Micro-interaction: Row highlighting and ripple-like effect could be added here
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Future expansion: open detail view
+                console.log('Row selected:', row.cells[0].innerText);
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

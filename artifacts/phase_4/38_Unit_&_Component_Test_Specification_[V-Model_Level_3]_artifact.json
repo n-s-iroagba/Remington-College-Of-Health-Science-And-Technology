@@ -1,0 +1,205 @@
+{
+  "artifact_id": 38,
+  "artifact_title": "Unit Test Specification [V-Model Level 3]",
+  "standard": "ISO/IEC/IEEE 29119-1/2/3/4 | IEEE 829",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-38, Title: Unit & Component Test Specification Specification, Version 1.0",
+    "1_2_document_overview": "This document formally defines the engineering specifications, design parameters, and verification baseline for Unit & Component Test Specification in the Remington College Admissions Portal. It ensures full alignment with school board requirements and regulatory standards.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, document management via Cloudinary, and application payments via Paystack. The system is designed as a modular monolith operated by a two-person ICT team with a total budget of 6,000,000 NGN."
+  },
+  "2_referenced_documents": [
+    "ISO/IEC/IEEE 29119-3:2021 \u2014 Test Documentation",
+    "IEEE 829 \u2014 Test Documentation Standard",
+    "Upstream SDD/LLD (Doc 37)",
+    "Upstream QAP (Doc 05)",
+    "Upstream DDD (Doc 36)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "3_2_operational_policies_and_constraints": "Coverage threshold from QAP (Doc 05): minimum 80% line coverage. Testing framework per ADR.",
+    "3_3_description_of_current_system_or_situation": "Current unit tests: no mock strategy, tests depend on real databases, inconsistent test naming.",
+    "3_4_modes_of_operation_for_current_system": "Current test modes: run manually by developers before committing.",
+    "3_5_operational_environment": "Current test environment: developer machine, inconsistent across team.",
+    "3_6_support_environment": "No test report generation, no coverage dashboard, no CI enforcement.",
+    "3_7_deficiencies_and_limitations": "No coverage enforcement, slow tests due to real DB calls, no test documentation, tests not traceable to requirements."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "ISO 29119 requires test cases to be formally documented with preconditions, steps, and expected results. Coverage enforcement prevents regression.",
+    "4_2_description_of_desired_changes": "Introduce: formal unit test strategy, Test-Driven Development encouragement, dependency injection enabling pure unit tests, coverage threshold CI enforcement, named test suites traceable to LLD components.",
+    "4_3_priorities_among_changes": "Essential: coverage threshold in CI, pure unit tests (no DB/HTTP), formal test naming. Desirable: mutation testing. Optional: property-based testing.",
+    "4_4_changes_considered_but_not_included": "100% coverage threshold (rejected per QAP rationale). Mutation testing (deferred: tooling overhead).",
+    "4_5_assumptions_and_constraints": "All unit tests must run in-memory (no external dependencies). Test suite must complete in \u22645 minutes in CI. Coverage threshold: 80% minimum, 90% target for domain layer."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "5_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "5_3_description_of_the_proposed_system": "Unit test suite per component (aligned to LLD classes). Mock strategy: constructor injection mocking. Coverage tool integrated into CI. Test report generated per run. Coverage gates enforce QAP thresholds.",
+    "5_4_operational_environment": "CI container: in-memory test execution. No external services. Test database: in-memory SQLite or mocked repository.",
+    "5_5_support_environment": "Coverage report published to CI artifacts. Failed tests linked to component and LLD method. TDD workflow recommended.",
+    "5_6_modes_of_operation": "TDD: red-green-refactor cycle. CI: automatic execution on PR. Regression: re-run on defect fix.",
+    "5_7_operational_features": "Key features: AAA test pattern, constructor injection mocking, named test suites per LLD component, coverage threshold CI enforcement, test report with component traceability."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Unit Test Execution \u2014 Domain Aggregate Invariant Enforcement",
+      "6_x_1_scenarios_scenario_details": "Unit test verifies that the domain Aggregate correctly enforces its business invariant when an invalid command is applied, throwing the expected DomainException.",
+      "6_x_2_interactions": "Arrange: instantiate Aggregate with test data. Act: apply invalid command. Assert: DomainException thrown with correct message and error code.",
+      "6_x_3_capabilities": "Test must run in-memory with zero external dependencies. Test must complete in \u2264100ms.",
+      "current_emotion": {
+        "emotional_state": "focused",
+        "description": "Developer writing unit test in TDD cycle \u2014 test written before implementation."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 7,
+          "rationale": "Passing unit tests should give the developer complete confidence that the domain logic is correct."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Developer writes failing test: aggregate.applyInvalidCommand() should throw DomainException.",
+          "system_response": "Test runner reports: 1 test failing (RED phase).",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "User",
+          "action": "Developer implements the domain logic to pass the test.",
+          "system_response": "Test runner reports: 1 test passing (GREEN phase).",
+          "emotion_at_step": "relieved"
+        },
+        {
+          "step_number": 3,
+          "actor": "User",
+          "action": "Developer refactors implementation without breaking the test.",
+          "system_response": "Test runner reports: 1 test passing. Coverage: 92%.",
+          "emotion_at_step": "confident"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "user_error",
+          "trigger_description": "Developer's implementation does not correctly enforce the invariant.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Test runner reports test failure. Stack trace shows assertion error: expected DomainException, received undefined.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "User",
+              "action": "Developer reviews test failure, corrects the domain logic.",
+              "system_response": "Test passes. Domain invariant correctly enforced.",
+              "emotion_at_step": "relieved"
+            }
+          ],
+          "convergence": "Rejoins at Step 2",
+          "emotion_impact": "frustrated \u2192 relieved by specific test failure message pointing to the exact invariant not being enforced"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Unit test suite must be maintained alongside code. Coverage threshold blocks PR merges below threshold.",
+    "7_2_organizational_impacts": "TDD adopted as development practice. Coverage reports reviewed in sprint retrospectives.",
+    "7_3_impacts_during_development": "Tests written alongside implementation. Domain layer: 90% coverage target. Application layer: 80% minimum. Infrastructure layer: integration tests preferred."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Fast feedback loop (in-memory, \u22645 min CI). Coverage threshold prevents regression. Domain layer fully verified without infrastructure.",
+    "8_2_summary_of_disadvantages_and_limitations": "Mock maintenance overhead. Mocks can diverge from real implementations. Coverage metric alone doesn't guarantee test quality.",
+    "8_3_alternatives_and_trade_offs_considered": "Integration tests only (rejected: slow and not isolated). No unit tests (rejected: non-compliant with QAP). 100% coverage target (rejected per QAP decision)."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "AAA",
+        "definition": "Arrange, Act, Assert \u2014 standard unit test structure"
+      },
+      {
+        "acronym": "TDD",
+        "definition": "Test-Driven Development \u2014 write test first, then implementation"
+      },
+      {
+        "acronym": "SUT",
+        "definition": "System Under Test"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Pure Unit Test",
+        "definition": "A unit test that exercises one class or function in complete isolation from all external dependencies (database, HTTP, file system) through mocking."
+      },
+      {
+        "term": "Mutation Testing",
+        "definition": "A technique that introduces small changes (mutations) to source code and verifies the test suite detects them, measuring test effectiveness beyond coverage."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track unit test coverage trend per sprint to monitor quality trajectory.",
+        "metric_to_track": "Code coverage percentage per CI run. Target: \u226580% (QAP threshold). Domain layer: \u226590%."
+      },
+      {
+        "objective": "Monitor unit test suite execution time to manage CI pipeline efficiency.",
+        "metric_to_track": "Total unit test suite execution time. Target: \u22645 minutes."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 0,
+      "peak_traffic_hours_description": "N/A \u2014 unit test specification.",
+      "peak_traffic_percentage_of_daily": 0,
+      "average_session_duration_minutes": 0,
+      "average_requests_per_user_per_minute": 0
+    }
+  },
+  "test_strategy": {
+    "framework": "Jest (TypeScript/JavaScript) | Pytest (Python) | JUnit 5 (Java)",
+    "coverage_tool": "Istanbul/nyc (JS) | coverage.py (Python) | JaCoCo (Java)",
+    "naming_convention": "Detailed design specifications and operational constraints for Unit & Component Test Specification to guarantee a secure, reliable, and compliant admissions portal.",
+    "test_pattern": "AAA (Arrange \u2192 Act \u2192 Assert)",
+    "mock_strategy": "Constructor injection mocking via framework mock utilities (jest.fn(), unittest.mock, Mockito)",
+    "coverage_thresholds": {
+      "lines": 80,
+      "branches": 75,
+      "functions": 80,
+      "statements": 80,
+      "domain_layer_target": 90
+    }
+  },
+  "items": [
+    {
+      "id": "UT-38-001",
+      "parent_id": "SYS-37-001",
+      "title": "Authentication controller login validation",
+      "description": "Verify user is issued a valid JWT token on providing correct credentials.",
+      "arrange": "Create user record in test database with encrypted password.",
+      "act": "Invoke AuthController.login with correct credentials.",
+      "assert": "Expect returned status to be 200 and body to contain non-empty jwt token.",
+      "madm_scores": {
+        "G-REQ": 5.0,
+        "G-SEC": 5.0,
+        "G-REL": 5.0,
+        "G-MOD": 5.0,
+        "G-SCA": 5.0,
+        "G-UIX": 5.0
+      },
+      "validation": {
+        "test_case": "Run unit test suite with Jest.",
+        "expected_result": "Authentication controller login test passes successfully."
+      }
+    }
+  ]
+}

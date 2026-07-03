@@ -1,0 +1,313 @@
+{
+  "artifact_id": "17-29",
+  "artifact_title": "ADR \u2014 Architecture Decision Record",
+  "standard": "ISO 15288 \u00a76.2.4 | MADM (Multi-Attribute Decision Making)",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "ADR-17, Category: Identity & Access, Version 1.0",
+    "1_2_document_overview": "This Architecture Decision Record specifies the selection of the Identity & Access management library for the Remington Admissions Portal platform.",
+    "1_3_system_overview": "The identity and access subsystem enforces role-based access control (RBAC) across 7 distinct user roles, integrating custom JWT-based authentication with local database storage."
+  },
+  "2_referenced_documents": [
+    "ISO 15288 \u00a76.2.4 \u2014 Architecture Definition Process",
+    "Upstream Decision Management Strategy (Doc 03)",
+    "Upstream SRS (Doc 12)",
+    "Upstream Security Design (Doc 13)",
+    "Upstream SyRS (Doc 11)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The system requires a robust session and identity management system to support multiple user classes with strict validation of permissions.",
+    "3_2_operational_policies_and_constraints": "Must run within our containerized Docker environment, store credentials locally in PostgreSQL, and maintain low-latency authorization checks (p95 < 300ms).",
+    "3_3_description_of_current_system_or_situation": "No existing identity and access library is deployed; the current placeholder uses plain HTTP headers without validation.",
+    "3_4_modes_of_operation_for_current_system": "Stateless API operations.",
+    "3_5_operational_environment": "Distributed multi-container Docker deployment.",
+    "3_6_support_environment": "Standard Node.js/TypeScript toolchain.",
+    "3_7_deficiencies_and_limitations": "Lack of secure session state, signature verification, and support for the 7 system roles."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Mandated by security requirements SEC-001 (JWT Authorization Verification) and SRS-001 (API Token Extraction Middleware).",
+    "4_2_description_of_desired_changes": "Integrate a standardized library to manage middleware token parsing, extraction, and verification.",
+    "4_3_priorities_among_changes": "Ranked MADM criteria: 1. Requirement Alignment (G-REQ), 2. Security (G-SEC), 3. Reliability (G-REL), 4. Modularity (G-MOD).",
+    "4_4_changes_considered_but_not_included": "Cloud-based SaaS providers like Auth0 were considered but rejected due to local data residency requirements and external dependency limits.",
+    "4_5_assumptions_and_constraints": "Assumes Node.js runtime and TypeScript typing support for all packages."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Establish a secure authentication middleware pattern supporting token rotation.",
+    "5_2_operational_policies_and_constraints": "Enforce signature validation using HS256/RS256 algorithms.",
+    "5_3_description_of_the_proposed_system": "Deploy Passport.js as the primary middleware for extracting, decoding, and validating custom JWT payloads in the API layer.",
+    "5_4_operational_environment": "Dockerized Express/Fastify service layer.",
+    "5_5_support_environment": "Automated build tools with strict TypeScript compiler checks.",
+    "5_6_modes_of_operation": "Active authentication for web API calls, failing gracefully with HTTP 401/403 errors.",
+    "5_7_operational_features": "Pluggable strategies, stateless verification, clean integration with database models."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Identity and Access \u2014 User Authentication and Token Validation",
+      "6_x_1_scenarios_scenario_details": "This scenario validates that passport.js correctly intercepts requests, extracts the JWT, verifies its signature, and populates the request context with user information.",
+      "6_x_2_interactions": "Applicant requests secure dashboard -> Middleware extracts bearer token -> Passport.js validates token -> Populates req.user -> Route handler returns dashboard.",
+      "6_x_3_capabilities": "Token verification latency must be under 10ms. Correct validation of JWT signature is mandatory.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "Operator checking log outputs for validation latency."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 7,
+          "rationale": "Automated authentication verification should run smoothly and fast."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System",
+          "action": "Applicant initiates request with a valid JWT in authorization header.",
+          "system_response": "Nginx passes request to API.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Passport-jwt middleware extracts token, validates signature, and populates user model.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Route handler processes request and returns HTTP 200 with applicant data.",
+          "system_response": null,
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Token is expired or has invalid signature.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Passport middleware rejects request and immediately terminates chain.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "API returns HTTP 401 Unauthorized status with error code.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated -> reassured by correct rejection"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Introduces key rotation workflows for the JWT signing secret.",
+    "7_2_organizational_impacts": "Requires developer familiarity with Passport strategy configuration.",
+    "7_3_impacts_during_development": "Developers must seed test environment with valid JWT mock generators."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Flexible Strategy integration, complete control over token lifecycle, and low execution overhead.",
+    "8_2_summary_of_disadvantages_and_limitations": "Requires custom implementation of token blacklist/revocation store.",
+    "8_3_alternatives_and_trade_offs_considered": "Compared Passport.js, NextAuth, and Keycloak-js. NextAuth was rejected due to presentation layer tight coupling. Keycloak was rejected due to heavy container infrastructure overhead."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "ADR",
+        "definition": "Architecture Decision Record"
+      },
+      {
+        "acronym": "MADM",
+        "definition": "Multi-Attribute Decision Making"
+      },
+      {
+        "acronym": "G-REQ",
+        "definition": "Requirements Fulfillment"
+      },
+      {
+        "acronym": "G-SEC",
+        "definition": "Security"
+      },
+      {
+        "acronym": "G-REL",
+        "definition": "Reliability"
+      },
+      {
+        "acronym": "G-MOD",
+        "definition": "Modifiability"
+      },
+      {
+        "acronym": "G-SCA",
+        "definition": "Scalability"
+      },
+      {
+        "acronym": "G-UIX",
+        "definition": "User Experience"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Strategy",
+        "definition": "An authentication plugin pattern used by passport.js."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Verify identity verification latency stays within targets.",
+        "metric_to_track": "Auth middleware processing time. Target: <10ms."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour between 12:00 PM and 1:00 PM.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "madm_evaluation": {
+    "decision_statement": "Which Identity & Access management library should be used for the Remington Admissions Portal platform given our Node.js/TypeScript runtime and custom JWT requirements?",
+    "criteria_weights": {
+      "G-REQ": 0.3,
+      "G-SEC": 0.25,
+      "G-REL": 0.2,
+      "G-MOD": 0.1,
+      "G-SCA": 0.1,
+      "G-UIX": 0.05
+    },
+    "alternatives": [
+      {
+        "option_id": "OPT-A",
+        "option_name": "passport.js",
+        "option_description": "Flexible and modular authentication middleware for Node.js. Supports custom strategy plugins.",
+        "scores": {
+          "G-REQ": {
+            "score": 5.0,
+            "rationale": "Perfect alignment with custom JWT verification and backend API architecture."
+          },
+          "G-SEC": {
+            "score": 5.0,
+            "rationale": "Provides full control over token signature verification, claim checks, and cookie settings."
+          },
+          "G-REL": {
+            "score": 4.0,
+            "rationale": "High stability, but requires custom token blocklisting database setup."
+          },
+          "G-MOD": {
+            "score": 4.5,
+            "rationale": "Decoupled architecture makes it easy to swap strategies or extend middleware."
+          },
+          "G-SCA": {
+            "score": 4.0,
+            "rationale": "Stateless token validation ensures zero bottlenecks when scaling backend containers."
+          },
+          "G-UIX": {
+            "score": 4.0,
+            "rationale": "Extensive ecosystem with well-documented plugins, though typing requires minor overrides."
+          }
+        },
+        "weighted_total": 4.6
+      },
+      {
+        "option_id": "OPT-B",
+        "option_name": "nextauth",
+        "option_description": "Integrated authentication library designed primarily for Next.js applications.",
+        "scores": {
+          "G-REQ": {
+            "score": 3.5,
+            "rationale": "Tightly coupled to Next.js; difficult to share directly with standalone Express API servers."
+          },
+          "G-SEC": {
+            "score": 4.0,
+            "rationale": "Strong defaults, but harder to customize claim structures for complex RBAC across 7 roles."
+          },
+          "G-REL": {
+            "score": 4.0,
+            "rationale": "Extremely reliable within Next.js framework boundaries."
+          },
+          "G-MOD": {
+            "score": 4.0,
+            "rationale": "Highly integrated and opinionated, offering less modular reuse."
+          },
+          "G-SCA": {
+            "score": 4.0,
+            "rationale": "Excellent scaling characteristics matching Next.js deployment models."
+          },
+          "G-UIX": {
+            "score": 4.5,
+            "rationale": "Incredible developer experience for pure Next.js codebases."
+          }
+        },
+        "weighted_total": 3.875
+      },
+      {
+        "option_id": "OPT-C",
+        "option_name": "keycloak-js",
+        "option_description": "Client SDK for Keycloak, an open-source identity and access management server.",
+        "scores": {
+          "G-REQ": {
+            "score": 3.0,
+            "rationale": "Violates preference for a simple, lightweight runtime; introduces third-party server dependency."
+          },
+          "G-SEC": {
+            "score": 5.0,
+            "rationale": "Outstanding security controls, out-of-the-box OAuth2/OIDC, and built-in audit trails."
+          },
+          "G-REL": {
+            "score": 4.0,
+            "rationale": "Requires separate cluster setup, adding operational points of failure."
+          },
+          "G-MOD": {
+            "score": 4.0,
+            "rationale": "Fully decoupled service, but adds configuration complexity."
+          },
+          "G-SCA": {
+            "score": 5.0,
+            "rationale": "Independently scaleable auth services."
+          },
+          "G-UIX": {
+            "score": 4.0,
+            "rationale": "Provides extensive UI dashboards, though custom styling is complex."
+          }
+        },
+        "weighted_total": 4.05
+      }
+    ],
+    "recommendation": {
+      "selected_option": "OPT-A",
+      "rationale": "Passport.js matches our requirement for custom JWT authorization (G-REQ) and provides complete server-side security control (G-SEC) without third-party vendor dependencies.",
+      "status": "APPROVED",
+      "decision_date": "2026-06-30",
+      "approved_by": "Head of ICT",
+      "supersedes": null,
+      "superseded_by": null
+    }
+  },
+  "items": [
+    {
+      "id": "ADR-17-001",
+      "parent_id": "SEC-001",
+      "title": "Identity Library Selection \u2014 passport.js",
+      "description": "The system SHALL implement passport.js as the standard library for token extraction, JWT signature verification, and contextual user RBAC loading.",
+      "rationale": "Satisfies SEC-001 by providing customizable server-side token validation strategy while running within light-weight containers.",
+      "validation": {
+        "test_case": "Initiate HTTP request containing expired signature, and verify Passport strategy returns 401 status.",
+        "expected_result": "Request fails with HTTP 401, blocking downstream access."
+      }
+    }
+  ],
+  "component_architecture_decision": null,
+  "spa_rendering_decision": null
+}

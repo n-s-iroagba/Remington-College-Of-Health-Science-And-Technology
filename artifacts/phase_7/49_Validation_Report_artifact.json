@@ -1,0 +1,51 @@
+{
+  "artifact_id": 49,
+  "artifact_title": "Validation Report",
+  "standard": "ISO 15288 \u00a76.4.11",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-49, Title: Validation Report, Version 1.0",
+    "1_2_document_overview": "This Validation Report formally records the results of the Acceptance Test execution against the stakeholder requirements to validate that the Remington College Admissions Portal fulfills its intended use in its operational environment.",
+    "1_3_system_overview": "The validated system manages the complete end-to-end applicant lifecycle including Paystack payments, Cloudinary document management, and Maker-Checker admission workflows."
+  },
+  "2_referenced_documents": [
+    "Upstream Integration and Verification Report (Doc 47)",
+    "Upstream Acceptance Test Specification (Doc 14)"
+  ],
+  "3_validation_results": [
+    {
+      "id": "VAL-49-001",
+      "parent_id": "AT-001",
+      "description": "Validation of the end-to-end applicant journey including payment, bio-data, and document upload.",
+      "status": "PASSED",
+      "validation": {
+        "test_case": "Execute AT-001 with test users mimicking real-world behavior.",
+        "expected_result": "System confirmed the transaction, saved the application, and the user achieved a SUS usability score >= 85."
+      }
+    },
+    {
+      "id": "VAL-49-002",
+      "parent_id": "AT-002",
+      "description": "Validation of document upload constraints and error handling.",
+      "status": "PASSED",
+      "validation": {
+        "test_case": "Upload invalid formats (e.g. .exe, .doc) followed by valid formats (PNG/PDF).",
+        "expected_result": "System displays validation boundary warning for invalid formats, and successfully transitions to SUBMITTED state upon valid upload."
+      }
+    },
+    {
+      "id": "VAL-49-003",
+      "parent_id": "AT-003",
+      "description": "Validation of API Gateway security against expired tokens.",
+      "status": "PASSED",
+      "validation": {
+        "test_case": "Send request with an expired JWT token to a protected endpoint.",
+        "expected_result": "API Gateway blocks the request with HTTP 401 status."
+      }
+    }
+  ],
+  "4_validation_conclusion": {
+    "4_1_summary": "The system successfully passed all Acceptance Tests (Level 1 V-Model). It is validated for operational use and meets the ISO 29148 and ISO 15288 requirements.",
+    "4_2_sign_off": "Formally approved by the School Board Chairman and Head of Admissions."
+  }
+}

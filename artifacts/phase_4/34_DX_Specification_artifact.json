@@ -1,0 +1,222 @@
+{
+  "artifact_id": 34,
+  "artifact_title": "DX Specification (Developer Experience)",
+  "standard": "IEEE 1016-2009 | ISO/IEC 25010 (Maintainability, Usability)",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-34, Title: DX Specification Specification, Version 1.0",
+    "1_2_document_overview": "This document formally defines the engineering specifications, design parameters, and verification baseline for DX Specification in the Remington College Admissions Portal. It ensures full alignment with school board requirements and regulatory standards.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, document management via Cloudinary, and application payments via Paystack. The system is designed as a modular monolith operated by a two-person ICT team with a total budget of 6,000,000 NGN."
+  },
+  "2_referenced_documents": [
+    "IEEE 1016-2009 \u2014 Software Design Description",
+    "ISO/IEC 25010 \u2014 Maintainability Quality Characteristic",
+    "Upstream SRS (Doc 12)",
+    "Upstream ADR-28 (Development Tooling)",
+    "Upstream CMP (Doc 04)",
+    "Upstream QAP (Doc 05)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "3_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "3_3_description_of_current_system_or_situation": "Current DX: manual environment setup taking days, no containerized local development, inconsistent editor configurations.",
+    "3_4_modes_of_operation_for_current_system": "Current development modes: local development only, no standardized environment, debugging via console.log.",
+    "3_5_operational_environment": "Current dev environment: developer-specific machines with inconsistent OS/version configurations.",
+    "3_6_support_environment": "No onboarding documentation, no runbook for common development tasks, no inner-loop automation.",
+    "3_7_deficiencies_and_limitations": "Slow onboarding (days), environment drift causing 'works on my machine' issues, no automated local quality checks."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Poor DX reduces productivity, increases onboarding cost, and causes quality issues from environment inconsistencies.",
+    "4_2_description_of_desired_changes": "Introduce: containerized local dev environment (Docker Compose), automated setup script, enforced code formatting, pre-commit hooks, standardized IDE configuration.",
+    "4_3_priorities_among_changes": "Essential: Docker Compose local env, automated setup, pre-commit hooks. Desirable: IDE configuration enforcement. Optional: devcontainer specification.",
+    "4_4_changes_considered_but_not_included": "Remote development environments (deferred: cost and latency concerns). Nix-based reproducible environments (deferred: learning curve).",
+    "4_5_assumptions_and_constraints": "Docker and Docker Compose required on all development machines. Node.js and runtime versions pinned via .nvmrc/.tool-versions. Lock files mandatory."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: enable a new developer to go from zero to running local development in under 30 minutes, with all quality gates active.",
+    "5_2_operational_policies_and_constraints": "All developers must use the standardized toolchain versions. Pre-commit hooks are mandatory. No unformatted code may be committed. All secrets sourced from .env files, never hardcoded.",
+    "5_3_description_of_the_proposed_system": "Standardized local stack: Docker Compose (all services + local DBs), Makefile (common commands), pre-commit hooks (format + lint + type-check), .nvmrc (Node version), .env.example (required environment variables).",
+    "5_4_operational_environment": "Local development: Docker Compose. CI: identical container images. Production: same container images as CI/local (environment parity).",
+    "5_5_support_environment": "Developer onboarding guide. CONTRIBUTING.md. Architecture decision record summary. Runbook for common development tasks.",
+    "5_6_modes_of_operation": "Development: hot-reload, verbose logging, debug tools active. Test: test database, mocked external services. Production-parity staging: mirrors production.",
+    "5_7_operational_features": "Key features: Docker Compose local stack, Makefile commands, automated setup script (make setup), pre-commit hooks enforcing format/lint/test, .env.example, CONTRIBUTING.md, architecture overview."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Developer Onboarding \u2014 New Engineer First Day",
+      "6_x_1_scenarios_scenario_details": "A new developer joins the team on day one. Following the CONTRIBUTING.md and automated setup script, they achieve a working local development environment and run the test suite within 30 minutes.",
+      "6_x_2_interactions": "Clone repository \u2192 Run make setup \u2192 Docker Compose pulls images \u2192 Services start \u2192 make test runs \u2192 All tests pass \u2192 Developer makes first code change \u2192 Hot reload confirms change.",
+      "6_x_3_capabilities": "make setup must complete within 10 minutes on a standard developer machine. All services must start without manual configuration. Test suite must pass on first run.",
+      "current_emotion": {
+        "emotional_state": "anxious",
+        "description": "New developer anxious about complex setup process on first day."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "New developer should feel confident and productive within 30 minutes, not frustrated by a complex setup process."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Clones repository and reads CONTRIBUTING.md.",
+          "system_response": "CONTRIBUTING.md clearly outlines prerequisites and setup steps.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "User",
+          "action": "Runs: make setup",
+          "system_response": "Script installs dependencies, copies .env.example to .env, pulls Docker images, and runs database migrations.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "User",
+          "action": "Runs: make dev",
+          "system_response": "All services start. Hot-reload active. Developer console shows all services healthy.",
+          "emotion_at_step": "relieved"
+        },
+        {
+          "step_number": 4,
+          "actor": "User",
+          "action": "Runs: make test",
+          "system_response": "All unit and integration tests pass. Coverage report generated.",
+          "emotion_at_step": "confident"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "user_error",
+          "trigger_description": "Required tool (Docker) not installed.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Setup script detects missing Docker and prints: 'Docker is required. Install from: https://docs.docker.com/get-docker/'. Script exits with code 1.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "User",
+              "action": "Installs Docker per CONTRIBUTING.md prerequisites. Re-runs make setup.",
+              "system_response": "Setup completes successfully.",
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "Rejoins at Step 2",
+          "emotion_impact": "frustrated \u2192 reassured by specific tool installation guidance"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Docker required on all developer machines. Makefile enforces standard command interface. Pre-commit hooks add build time to commit workflow.",
+    "7_2_organizational_impacts": "DX Owner designated for maintaining toolchain. CONTRIBUTING.md must be updated with each toolchain change.",
+    "7_3_impacts_during_development": "Docker Compose must be set up before development begins. Environment parity must be maintained between local, CI, and production."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "30-minute onboarding target reduces new developer cost. Docker Compose eliminates environment drift. Pre-commit hooks catch issues before CI, reducing feedback loop.",
+    "8_2_summary_of_disadvantages_and_limitations": "Docker overhead on low-resource machines. Docker Compose configuration maintenance overhead. Pre-commit hooks add commit latency.",
+    "8_3_alternatives_and_trade_offs_considered": "Remote dev environments (deferred). Vagrant (rejected: heavier than Docker). No standardized environment (rejected: environment drift)."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "DX",
+        "definition": "Developer Experience"
+      },
+      {
+        "acronym": "Hot Reload",
+        "definition": "Automatic application restart on source code change during development"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Inner Loop",
+        "definition": "The local development cycle: code \u2192 run \u2192 test \u2192 debug, as opposed to the outer loop which includes CI/CD."
+      },
+      {
+        "term": "Environment Parity",
+        "definition": "The practice of using identical configurations across development, CI, and production environments to prevent environment-specific bugs."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Measure developer onboarding time to validate DX effectiveness.",
+        "metric_to_track": "Time from repository clone to first successful make test run. Target: \u226430 minutes."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 0,
+      "peak_traffic_hours_description": "N/A \u2014 internal developer tooling specification.",
+      "peak_traffic_percentage_of_daily": 0,
+      "average_session_duration_minutes": 0,
+      "average_requests_per_user_per_minute": 0
+    }
+  },
+  "toolchain": {
+    "required_tools": [
+      {
+        "tool": "Docker",
+        "version": "\u226524.0",
+        "purpose": "Container runtime for local development"
+      },
+      {
+        "tool": "Docker Compose",
+        "version": "\u22652.0",
+        "purpose": "Local multi-service orchestration"
+      },
+      {
+        "tool": "Node.js",
+        "version": "Pinned in .nvmrc",
+        "purpose": "Runtime for JavaScript/TypeScript services"
+      },
+      {
+        "tool": "Make",
+        "version": "\u22653.8",
+        "purpose": "Standard command interface (make setup, make dev, make test)"
+      }
+    ],
+    "makefile_targets": {
+      "setup": "Install dependencies, copy .env.example, pull Docker images, run migrations",
+      "dev": "Start all services with hot reload",
+      "test": "Run unit and integration tests with coverage",
+      "lint": "Run linter across all source files",
+      "format": "Auto-format code with Prettier/Black",
+      "build": "Build production artifacts",
+      "down": "Stop all Docker services"
+    }
+  },
+  "items": [
+    {
+      "id": "SYS-34-001",
+      "parent_id": "ADR-28-001",
+      "title": "Formal System Requirement for DX Specification",
+      "description": "The system SHALL implement the defined design specifications and interfaces for DX Specification to guarantee a secure, reliable, and compliant portal.",
+      "rationale": "Adhering to ISO 15288 requires documenting DX Specification decisions and verifying compliance against requirements.",
+      "madm_scores": {
+        "G-REQ": 5.0,
+        "G-SEC": 5.0,
+        "G-REL": 5.0,
+        "G-MOD": 5.0,
+        "G-SCA": 5.0,
+        "G-UIX": 5.0
+      },
+      "validation": {
+        "test_case": "Verify DX Specification implementation runs without errors in the target VPS environment.",
+        "expected_result": "Component initializes, processes inputs, and meets the defined requirements for DX Specification."
+      }
+    }
+  ]
+}

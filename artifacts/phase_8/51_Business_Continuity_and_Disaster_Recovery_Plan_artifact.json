@@ -1,0 +1,27 @@
+{
+  "artifact_id": 51,
+  "artifact_title": "Business Continuity & Disaster Recovery (BCDR) Plan",
+  "standard": "ISO 22301:2019",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-51, Title: Business Continuity & Disaster Recovery Plan, Version 1.0",
+    "1_2_document_overview": "This BCDR plan establishes the protocols for restoring the Remington College Admissions Portal in the event of a catastrophic failure, ensuring minimal disruption to the admissions lifecycle.",
+    "1_3_system_overview": "The portal relies on critical external services (Paystack, Cloudinary) and an internal database. BCDR focuses on DB restoration and service fallbacks."
+  },
+  "2_referenced_documents": [
+    "Upstream Risk Management Plan (Doc 07)",
+    "Upstream Security Design (Doc 13)"
+  ],
+  "3_business_impact_analysis": {
+    "3_1_critical_functions": "Payment processing (Application and Acceptance fees) and Applicant Data Persistence.",
+    "3_2_recovery_objectives": "RTO (Recovery Time Objective): 4 hours. RPO (Recovery Point Objective): 24 hours (daily backup sweeps)."
+  },
+  "4_disaster_recovery_strategies": {
+    "4_1_database_recovery": "Daily automated backup sweeps are stored in a secure cold-storage bucket. Restoration script must be executed by System Admin in case of data corruption.",
+    "4_2_degraded_operation_modes": "If SMTP fails, system degrades gracefully (no emails sent) but core application state machine continues. If Cloudinary fails, applicant uploads are queued and UI presents a 'retry later' message.",
+    "4_3_paystack_outage": "If Paystack webhook receiver is down, the 'Re-sync' button on the ICT Officer dashboard allows manual polling of transaction statuses once the system is restored."
+  },
+  "5_plan_maintenance": {
+    "5_1_testing_schedule": "The DR plan must be tested annually via a simulated database restoration exercise led by the Head of ICT."
+  }
+}

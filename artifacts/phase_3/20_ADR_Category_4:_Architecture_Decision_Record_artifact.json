@@ -1,0 +1,245 @@
+{
+  "artifact_id": "17-29",
+  "artifact_title": "ADR — Architecture Decision Record",
+  "standard": "ISO 15288 §6.2.4 | MADM (Multi-Attribute Decision Making)",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "ADR-20, Category: Infrastructure & Deployment Strategy, Version 1.0",
+    "1_2_document_overview": "This ADR selects the infrastructure provisioning and deployment strategy for the Remington Admissions Portal. The decision covers containerisation tooling, orchestration model, hosting topology, reverse proxy, TLS termination, and environment parity. This is a foundational operational decision that affects CI/CD pipeline design, rollback capability, cost envelope, and platform reliability.",
+    "1_3_system_overview": "The portal is a modular-monolith composed of a Next.js client service and an Express API server service. Both services require predictable resource allocation, environment parity between development/staging/production, TLS-terminated ingress, and a sub-4-hour patch SLA for critical security issues. The 6,000,000 NGN budget envelope and a two-person ICT team constrain orchestration complexity."
+  },
+  "2_referenced_documents": [
+    "ISO 15288 §6.2.4 — Architecture Definition Process",
+    "Upstream Decision Management Strategy (Doc 03)",
+    "Upstream SRS (Doc 12) — NFR performance and availability targets",
+    "Upstream Security Design (Doc 13)",
+    "Upstream SyRS (Doc 11)",
+    "ADR-19 (Doc 19) — Architecture Style: Modular Monolith + BFF"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "No existing digital infrastructure. Admissions data currently resides in shared spreadsheets on office workstations with no containerisation, no automated deployment, and no environment parity. Every change is manual and undocumented.",
+    "3_2_operational_policies_and_constraints": "Budget envelope: 6,000,000 NGN (Naira). Team: 2 engineers (Head of ICT + System Admin). Deployment authority: System Admin with Head of ICT approval. Patch SLA: 4 hours for critical security issues. Data residency: Nigeria / closest West Africa cloud region. TLS mandatory on all public endpoints. Uptime SLA: 99.5% during application windows.",
+    "3_3_description_of_current_system_or_situation": "No container runtime. No reverse proxy. No CI/CD pipeline. All services would require manual server configuration without a defined infrastructure strategy.",
+    "3_4_modes_of_operation_for_current_system": "No operational modes — no existing system.",
+    "3_5_operational_environment": "Single VPS or cloud VM target for production. Docker available on both development workstations and target server. No managed Kubernetes cluster budget.",
+    "3_6_support_environment": "Two-person ICT team with TypeScript/Node.js expertise. Limited operations experience with Kubernetes. Docker Compose proficiency assumed. GitHub Actions available for CI/CD automation.",
+    "3_7_deficiencies_and_limitations": "Without a defined deployment strategy: (1) No environment parity between development and production — 'works on my machine' failures. (2) No automated rollback capability — critical given the 4-hour patch SLA. (3) No TLS termination layer — exposes JWT-authenticated endpoints to interception. (4) No health check or restart policy — single process failure takes down the entire platform during application windows."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "SRS NFRs mandate 99.5% uptime, 300ms p95 API response, and a 4-hour critical patch SLA. These targets are unachievable without containerised deployment, automated health checks, and a reverse proxy for TLS termination and load distribution. Security Design (Doc 13) mandates TLS on all public endpoints and rate limiting on auth endpoints — both require a reverse proxy layer.",
+    "4_2_description_of_desired_changes": "Adopt Docker + Docker Compose as the primary infrastructure layer for all environments. Use Nginx as the reverse proxy for TLS termination and upstream routing. Deploy to a single Linux VPS or cloud VM (e.g., DigitalOcean Droplet, AWS EC2, or African-region cloud provider). Automate deployments via GitHub Actions CI/CD pipeline with zero-downtime blue/green container swap.",
+    "4_3_priorities_among_changes": "1. G-REQ (Requirements Fulfilment) — uptime SLA, patch SLA. 2. G-REL (Reliability) — health checks, restart policies, rollback. 3. G-SEC (Security) — TLS, Nginx rate limiting. 4. G-MOD (Modifiability) — environment parity, IaC via Compose files. 5. G-SCA (Scalability) — vertical scaling on single node, horizontal if needed. 6. G-UIX (Developer Experience) — local Compose parity with production.",
+    "4_4_changes_considered_but_not_included": "Kubernetes (K8s) rejected: Exceeds team operational capability and budget. Minimum viable K8s cluster requires 3 nodes (control plane + 2 workers) — cost prohibitive within 6M NGN. AWS ECS/Fargate rejected: Vendor lock-in, higher cost, and adds managed service learning curve for a 2-person team. Bare-metal systemd service deployment rejected: No environment parity, no health check orchestration, manual rollback.",
+    "4_5_assumptions_and_constraints": "Docker Engine is available on the production VPS. The production host has sufficient RAM for both services (minimum 2 GB recommended). GitHub Actions is the CI provider. A registered domain with DNS control is available for TLS certificate issuance via Let's Encrypt (Certbot). Budget permits a single-server production topology for MVP."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Achieve fully reproducible, zero-configuration-drift deployments across development, staging, and production environments. The deployment model must enable a single System Admin to execute a critical security patch within 4 hours from detection to production.",
+    "5_2_operational_policies_and_constraints": "All services defined in docker-compose.yml with named volumes. Production uses docker-compose.prod.yml overlay for environment-specific configuration. Environment variables injected via .env.production (never committed). Nginx reverse proxy handles TLS termination with Let's Encrypt certificates auto-renewed by Certbot. Container restart policy: unless-stopped. Health checks defined for all service containers.",
+    "5_3_description_of_the_proposed_system": "Two-service Docker Compose stack: (1) 'client' — Next.js application container (port 3000 internal). (2) 'server' — Express API container (port 4000 internal). Both services fronted by Nginx reverse proxy container routing on subdomain or path prefix. PostgreSQL database container with persistent named volume. Redis container for session registry and rate limiting state. All containers on a shared Docker bridge network. GitHub Actions workflow: on push to main — build images, run tests, SSH to production VPS, pull new images, docker compose up -d with rolling restart.",
+    "5_4_operational_environment": "Single Linux VPS (Ubuntu 22.04 LTS recommended). Docker Engine + Docker Compose v2. Nginx reverse proxy with Let's Encrypt TLS. UFW firewall: only ports 80 (HTTP redirect) and 443 (HTTPS) exposed publicly. SSH access restricted to deployment key. PostgreSQL data volume mounted to /var/lib/postgresql/data on host.",
+    "5_5_support_environment": "GitHub Actions for automated CI/CD. Watchtower (optional) for automatic container image updates. Structured JSON application logs shipped to a log aggregator (Logtail, Papertrail, or self-hosted Loki). Uptime monitoring via UptimeRobot (free tier) for 99.5% SLA tracking. Automated daily database backups to off-site storage (S3-compatible bucket or local file transfer).",
+    "5_6_modes_of_operation": "Normal: All containers running. Nginx routes HTTPS traffic. Health checks pass. Degraded: Redis container unavailable — circuit breaker falls back to token-only JWT validation (per ADR-18 degraded mode). Auth operations continue; concurrent session enforcement suspended with alert raised. Maintenance: docker compose stop → backup snapshot → apply patch → docker compose up -d. Rollback: docker compose down → tag revert → docker compose up -d using previous image tag. Failure: If primary VPS fails, DNS failover to staging replica within RTO of 4 hours (manual process for MVP).",
+    "5_7_operational_features": "Environment parity: identical Compose file structure across dev/staging/production eliminates configuration drift. Immutable image deployments: each CI build tags an image with git commit SHA — rollback is a single docker compose up -d with previous tag. Health check integration: Docker healthcheck directives on all services with depends_on condition: service_healthy ensuring proper startup order. TLS termination at Nginx: eliminates TLS complexity from application code. Rate limiting at Nginx: upstream auth endpoint protection per Security Design (Doc 13) without application-level changes."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Infrastructure — Critical Security Patch Deployment",
+      "6_x_1_scenarios_scenario_details": "A critical security vulnerability is detected in a dependency (e.g., JWT library CVE). System Admin must patch, test, and deploy to production within the 4-hour SLA defined in the execution and maintenance policy.",
+      "6_x_2_interactions": "Developer pushes fix branch → GitHub Actions CI builds and tests → on merge to main, Actions SSH into VPS → pulls new image → docker compose up -d → Nginx routes traffic to new container within seconds → health check confirms liveness.",
+      "6_x_3_capabilities": "Deployment pipeline must complete build + test + deploy cycle in under 15 minutes. Zero downtime swap: old container stays alive until new container passes health check. Automated rollback triggered if health check fails within 60 seconds of startup.",
+      "current_emotion": {
+        "emotional_state": "stressed",
+        "description": "System Admin under time pressure to patch a live production system during an active application window."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "Automated CI/CD pipeline reduces manual steps to: merge PR → monitor GitHub Actions dashboard → verify uptime monitor recovers green. Operator confidence is high because rollback is a single documented command."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System Admin",
+          "action": "Merges security fix PR to main branch on GitHub.",
+          "system_response": "GitHub Actions CI pipeline triggers automatically.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "CI builds Docker image, runs Vitest unit/integration suite, tags image with commit SHA.",
+          "system_response": "Build and test suite complete in under 10 minutes.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "GitHub Actions SSHs into production VPS, executes docker compose pull && docker compose up -d.",
+          "system_response": "New container starts, passes health check. Nginx begins routing to new container. Old container stops.",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "system_fault",
+          "trigger_description": "New container fails health check within 60 seconds of start (application crash on startup).",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "GitHub Actions detects health check failure. Executes rollback: docker compose up -d with previous commit SHA image tag.",
+              "system_response": "Previous stable container resumes. Nginx routes traffic back to old container.",
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System Admin",
+              "action": "Investigates CI logs for build failure root cause. Prepares corrected fix.",
+              "system_response": "Production remains at previous stable version. UptimeRobot alert cleared.",
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_DEGRADATION",
+          "emotion_impact": "frustrated → reassured by automated rollback restoring production to last known good state"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Production deployments transition from manual SSH file copying to automated GitHub Actions pipeline. System Admin must maintain SSH deployment keys as GitHub Actions secrets. Nginx and Certbot add a recurring TLS certificate renewal operation (automated via cron). Docker container logs must be routed to the log aggregator to avoid disk exhaustion on VPS.",
+    "7_2_organizational_impacts": "Both ICT team members must be trained on Docker Compose operations and the rollback procedure. The deployment runbook (maintained in /docs/deployment.md in the repository) becomes the critical operational reference document. Head of ICT must approve all production infrastructure changes per decision authority matrix.",
+    "7_3_impacts_during_development": "Local development requires Docker Desktop or Docker Engine installed on developer workstations. docker-compose.dev.yml provides hot-reload environment. CI/CD pipeline adds approximately 10–15 minutes to the merge-to-production cycle. Database migration scripts must be run as a pre-startup Docker entrypoint command to ensure schema alignment before container accepts traffic."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Docker Compose provides full environment parity at zero licensing cost. Immutable image deployments (SHA-tagged) enable deterministic rollback in under 2 minutes. Nginx TLS termination satisfies Security Design (Doc 13) without application-layer TLS complexity. GitHub Actions CI/CD eliminates manual deployment steps — reducing critical patch deployment time from hours to under 20 minutes. Total additional infrastructure cost: single VPS (~$12–20 USD/month within budget).",
+    "8_2_summary_of_disadvantages_and_limitations": "Single-server topology creates a single point of failure — acceptable for MVP given 99.5% SLA target and manual failover procedure. Horizontal scaling requires migration to Docker Swarm or managed container service (planned post-MVP). Certbot Let's Encrypt certificates require port 80 available for ACME challenge renewal — must be coordinated with UFW rules.",
+    "8_3_alternatives_and_trade_offs_considered": "MADM evaluation (below) demonstrates Docker Compose + Nginx + VPS (OPT-A) achieves the highest weighted score of 4.60 against Kubernetes (OPT-B, 2.95) and bare-metal systemd (OPT-C, 3.10). Kubernetes was eliminated on G-UIX (team capability) and G-MOD (operational overhead) despite superior G-SCA score."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      { "acronym": "ADR", "definition": "Architecture Decision Record" },
+      { "acronym": "VPS", "definition": "Virtual Private Server" },
+      { "acronym": "TLS", "definition": "Transport Layer Security" },
+      { "acronym": "CI/CD", "definition": "Continuous Integration / Continuous Deployment" },
+      { "acronym": "SLA", "definition": "Service Level Agreement" },
+      { "acronym": "RTO", "definition": "Recovery Time Objective" },
+      { "acronym": "IaC", "definition": "Infrastructure as Code" },
+      { "acronym": "MADM", "definition": "Multi-Attribute Decision Making" },
+      { "acronym": "G-REQ", "definition": "Requirements Fulfillment (MADM criterion)" },
+      { "acronym": "G-SEC", "definition": "Security (MADM criterion)" },
+      { "acronym": "G-REL", "definition": "Reliability (MADM criterion)" },
+      { "acronym": "G-MOD", "definition": "Modifiability/Maintainability (MADM criterion)" },
+      { "acronym": "G-SCA", "definition": "Scalability (MADM criterion)" },
+      { "acronym": "G-UIX", "definition": "User/Developer Experience (MADM criterion)" }
+    ],
+    "9_2_glossary": [
+      { "term": "Immutable Image Deployment", "definition": "A deployment strategy where each release uses a uniquely tagged container image (e.g., git commit SHA) that is never mutated in place, enabling deterministic rollback to any prior state." },
+      { "term": "Blue/Green Swap", "definition": "A zero-downtime deployment technique where the new container version is started alongside the current version, traffic is switched after health check passes, and the old version is stopped." },
+      { "term": "Docker Bridge Network", "definition": "An isolated virtual network created by Docker Compose connecting all containers in the stack, enabling inter-service communication by service name without exposing ports publicly." }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Verify deployment pipeline meets the critical patch SLA.",
+        "metric_to_track": "Time from PR merge to production container healthy. Target: <20 minutes."
+      },
+      {
+        "objective": "Track infrastructure uptime against the 99.5% SLA commitment.",
+        "metric_to_track": "UptimeRobot HTTPS check on production URL. Target: ≥99.5% monthly uptime during application windows."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour 12:00–13:00 WAT during application submission window.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "madm_evaluation": {
+    "decision_statement": "Which infrastructure provisioning and deployment strategy should be used for the Remington Admissions Portal given a 6,000,000 NGN budget, a two-person ICT team, a 99.5% uptime SLA, and a 4-hour critical patch SLA?",
+    "criteria_weights": {
+      "G-REQ": 0.30,
+      "G-SEC": 0.25,
+      "G-REL": 0.20,
+      "G-MOD": 0.10,
+      "G-SCA": 0.10,
+      "G-UIX": 0.05
+    },
+    "alternatives": [
+      {
+        "option_id": "OPT-A",
+        "option_name": "Docker Compose + Nginx + VPS",
+        "option_description": "Containerise all services with Docker Compose. Use Nginx as a reverse proxy for TLS termination and upstream routing. Deploy to a single Linux VPS. Automate deployments via GitHub Actions CI/CD with SHA-tagged immutable images.",
+        "scores": {
+          "G-REQ": { "score": 5.0, "rationale": "Directly satisfies SRS uptime SLA (99.5%), 300ms p95 target achievable on a properly sized VPS, and 4-hour patch SLA met via automated CI/CD pipeline deploying in <20 minutes." },
+          "G-SEC": { "score": 5.0, "rationale": "Nginx handles TLS termination and rate limiting per Security Design (Doc 13). UFW firewall exposes only 80/443. SSH deployment keys stored as GitHub Actions secrets — no plaintext credentials on server." },
+          "G-REL": { "score": 4.5, "rationale": "Docker restart policies (unless-stopped) with health checks ensure automatic recovery from application crashes. Rollback via image SHA tag swap is deterministic and tested. Single-server SPOF mitigated by documented manual failover runbook." },
+          "G-MOD": { "score": 5.0, "rationale": "Docker Compose file is the single source of truth for environment configuration. Dev/staging/production parity achieved via Compose overlay files. IaC approach enables any team member to reproduce the environment in minutes." },
+          "G-SCA": { "score": 3.5, "rationale": "Vertical scaling (upsizing VPS) handles MVP load (500 concurrent applicants). Horizontal scaling requires Docker Swarm or migration to managed container service post-MVP — not required for Year 1 volume." },
+          "G-UIX": { "score": 5.0, "rationale": "Both ICT team members have Docker experience. GitHub Actions dashboard provides clear deployment status visibility. Rollback procedure is a single documented command. Lowest operational learning curve of all evaluated options." }
+        },
+        "weighted_total": 4.60
+      },
+      {
+        "option_id": "OPT-B",
+        "option_name": "Kubernetes (Self-Managed or Managed, e.g., DigitalOcean DOKS)",
+        "option_description": "Deploy all services as Kubernetes Deployments behind a Kubernetes Ingress controller. Use Helm charts for configuration management. Managed K8s eliminates control plane operational burden.",
+        "scores": {
+          "G-REQ": { "score": 4.0, "rationale": "Kubernetes can satisfy uptime and patch SLA requirements. However, minimum viable cluster (3 nodes) costs significantly more than a single VPS — risks breaching the 6M NGN budget envelope." },
+          "G-SEC": { "score": 4.5, "rationale": "RBAC, network policies, and secret management via Kubernetes Secrets provide strong security posture. Ingress controller handles TLS. However, K8s RBAC misconfiguration is a common vulnerability source requiring expert management." },
+          "G-REL": { "score": 5.0, "rationale": "Pod self-healing, rolling deployments, and horizontal pod autoscaling provide superior reliability compared to single-container Compose deployment. Ideal for production-grade SLAs." },
+          "G-MOD": { "score": 2.5, "rationale": "Helm charts and Kubernetes manifests introduce significant configuration complexity. Environment parity requires dedicated staging cluster. Operational overhead disproportionate for a 2-person team on MVP scope." },
+          "G-SCA": { "score": 5.0, "rationale": "Horizontal pod autoscaling and cluster node expansion provide virtually unlimited scale. Far exceeds MVP requirements but positions the platform for future growth." },
+          "G-UIX": { "score": 1.0, "rationale": "Steep learning curve for a 2-person team without prior Kubernetes operations experience. kubectl, Helm, cluster administration, certificate management via cert-manager, and RBAC configuration all introduce significant friction." }
+        },
+        "weighted_total": 3.68
+      },
+      {
+        "option_id": "OPT-C",
+        "option_name": "Bare-Metal systemd Service Deployment",
+        "option_description": "Deploy Node.js processes directly on the VPS as systemd services managed by PM2 or systemd unit files. No containerisation. Nginx installed directly on the host as a system package.",
+        "scores": {
+          "G-REQ": { "score": 3.0, "rationale": "Achieves uptime SLA via PM2 cluster mode and Nginx. However, 4-hour patch SLA is at risk — no automated deployment pipeline, manual file transfer and service restart required. High risk of human error under time pressure." },
+          "G-SEC": { "score": 3.5, "rationale": "Nginx host installation handles TLS. However, absence of container isolation means a compromised Node.js process has direct access to host filesystem. No namespace isolation for privilege escalation containment." },
+          "G-REL": { "score": 3.5, "rationale": "PM2 provides process restart on crash but lacks health check dependency ordering. Database startup race conditions possible on VPS reboot. No immutable deployment — in-place file overwrites risk partial-state failures during deployment." },
+          "G-MOD": { "score": 2.0, "rationale": "No environment parity — development and production diverge over time due to differing Node.js versions, global npm packages, and host-level configuration. No IaC — environment state is undocumented and unreproducible." },
+          "G-SCA": { "score": 2.5, "rationale": "PM2 cluster mode utilises multiple CPU cores on a single host. No path to horizontal scaling without full re-architecture. Unfit for future growth beyond a single node." },
+          "G-UIX": { "score": 3.5, "rationale": "Familiar systemd/PM2 tooling for experienced Node.js operators. Simple mental model for a 2-person team. However, manual deployment steps and lack of CI/CD pipeline increase deployment toil and error risk." }
+        },
+        "weighted_total": 3.10
+      }
+    ],
+    "recommendation": {
+      "selected_option": "OPT-A",
+      "rationale": "Docker Compose + Nginx + VPS achieves the highest MADM weighted total (4.60) and satisfies all hard constraints: budget within 6M NGN envelope, 4-hour patch SLA met via automated CI/CD, 99.5% uptime SLA met via health checks and restart policies, TLS and rate limiting via Nginx per Security Design (Doc 13), and full environment parity at zero licensing cost. Kubernetes was evaluated and rejected on G-UIX (team capability gap) and G-MOD (disproportionate operational overhead for MVP scope).",
+      "status": "APPROVED",
+      "decision_date": "2026-06-30",
+      "approved_by": "Head of ICT",
+      "supersedes": null,
+      "superseded_by": null
+    }
+  },
+  "items": [
+    {
+      "id": "ADR-20-001",
+      "parent_id": "SRS-NFR-001",
+      "title": "Infrastructure Strategy — Docker Compose + Nginx + VPS",
+      "description": "The system SHALL be deployed as a Docker Compose stack on a Linux VPS. All services (client, server, PostgreSQL, Redis) SHALL be defined as named Docker Compose services with health checks and unless-stopped restart policies. Nginx SHALL act as the reverse proxy handling TLS termination and upstream routing. Deployments SHALL be executed via a GitHub Actions CI/CD pipeline using SHA-tagged immutable container images.",
+      "rationale": "Docker Compose provides full environment parity, immutable deployments, and automated rollback capability — the combination required to satisfy the 4-hour critical patch SLA and 99.5% uptime SLA within the 6M NGN budget and 2-person team constraints.",
+      "validation": {
+        "test_case": "Execute a simulated critical patch deployment: push a dependency update to main, observe GitHub Actions pipeline build and deploy to staging, verify all service health checks pass, measure total time from merge to healthy deployment. Then simulate health check failure and verify automated rollback restores previous image.",
+        "expected_result": "Deployment completes in under 20 minutes. All service containers pass Docker health checks within 60 seconds of startup. Automated rollback (on simulated failure) restores previous image within 2 minutes. Production HTTPS endpoint returns HTTP 200 throughout the swap."
+      }
+    }
+  ],
+  "component_architecture_decision": null,
+  "spa_rendering_decision": null
+}

@@ -1,0 +1,224 @@
+{
+  "artifact_id": 1,
+  "artifact_title": "SEMP (Systems Engineering Management Plan)",
+  "standard": "ISO 15288 \u00a76.3.1",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Remington Admissions Portal, SEMP Version 1.0",
+    "1_2_document_overview": "This SEMP governs the engineering lifecycle for the Remington Admissions Portal, detailing the V-Model Waterfall phases, review gates, and traceability requirements for the SE team, developers, and QA auditors.",
+    "1_3_system_overview": "A web-based admissions management platform replacing manual workflows with a secure, digital portal. It handles applicant registration, Paystack payments, Cloudinary document uploads, and a strict maker-checker workflow for admission decisions."
+  },
+  "2_referenced_documents": [
+    "ISO 15288:2023 \u2014 Systems and software engineering: System life cycle processes",
+    "NDPR (Nigeria Data Protection Regulation)",
+    "NUC and NBTE Guidelines",
+    "ISO 27001, ISO 29148, WCAG 2.1 AA"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The current environment uses paper-based application filing and manual bank transfers with no digital verification or systematic tracking.",
+    "3_2_operational_policies_and_constraints": "NDPR compliance is mandatory. The budget envelope is 6,000,000 NGN. MVP delivery must occur before the next admission cycle.",
+    "3_3_description_of_current_system_or_situation": "Admissions are currently managed through error-prone manual paper forms and spreadsheet tracking, vulnerable to internal fraud.",
+    "3_4_modes_of_operation_for_current_system": "Manual processing and batch spreadsheet updates.",
+    "3_5_operational_environment": "No formalized CI/CD or centralized codebase currently exists for admissions.",
+    "3_6_support_environment": "Support relies on ad-hoc ICT intervention with no structured helpdesk or observability.",
+    "3_7_deficiencies_and_limitations": "Lack of audit trails, vulnerable to internal fraud, no real-time visibility for applicants or leadership, high risk of data breaches."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "The manual system's lack of auditability and high fraud vulnerability requires a formalized, traceable engineering management process to deliver a secure digital solution.",
+    "4_2_description_of_desired_changes": "Implementation of a V-Model Waterfall lifecycle with mandatory review gates, automated RTM traceability, and LLM-assisted drafting agents.",
+    "4_3_priorities_among_changes": "Essential: RTM traceability, Maker-Checker workflows, Paystack HMAC verification. Desirable: Automated reporting dashboards.",
+    "4_4_changes_considered_but_not_included": "Pure Agile execution was rejected due to the strict traceability and compliance requirements of ISO 15288 and NDPR.",
+    "4_5_assumptions_and_constraints": "Assumes a 2-person engineering team (ICT Officer, System Admin) guided by the Head of ICT. Constrained by a strict 6,000,000 NGN budget and upcoming admission cycle."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Deliver a compliant, traceable, and quality-assured admissions platform on time and within budget using strict V-Model gating.",
+    "5_2_operational_policies_and_constraints": "Mandatory CCB review for phase transitions. RTM sign-off required. Maker-checker governance is a core engineering principle.",
+    "5_3_description_of_the_proposed_system": "V-Model Waterfall structure with document sequence IDs 1\u201350. Each phase requires artifact approval before downstream progression.",
+    "5_4_operational_environment": "Git (GitHub) version control, Docker CI/CD pipelines, and LLM-assisted drafting agents for SDLC artifacts.",
+    "5_5_support_environment": "Periodic phase reviews, automated metrics tracking, and CCB-managed change requests.",
+    "5_6_modes_of_operation": "Greenfield generation via forward engine with mandatory human approvals at V-Model gates.",
+    "5_7_operational_features": "Automated RTM traceability, V-Model validation gates, explicit risk tagging for payment fraud and insider threats."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "New Project Kickoff \u2014 SEMP Initialization",
+      "6_x_1_scenarios_scenario_details": "SE Lead initiates SEMP at project start. System ingests project charter and generates SEMP artifact via the forward engine.",
+      "6_x_2_interactions": "SE Lead uploads inputs.json \u2192 Forward Engine executes Doc 1 \u2192 SEMP artifact generated \u2192 Auditor validates \u2192 Human approves.",
+      "6_x_3_capabilities": "System must produce a complete ISO 15288-compliant SEMP from structured inputs within one LLM call.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "SE Lead beginning a new project, methodical and prepared."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "SEMP generation should feel effortless; SE Lead should feel the plan is solid and comprehensive."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Provides completed inputs.json with project metadata, scope, and stakeholder info.",
+          "system_response": "System validates inputs schema and confirms all required fields are present.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Executes Doc 1 SEMP drafting agent with upstream context.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Auditor validates SEMP against ISO 15288 \u00a76.3.1 compliance checklist.",
+          "system_response": null,
+          "emotion_at_step": "reassured"
+        },
+        {
+          "step_number": 4,
+          "actor": "User",
+          "action": "Reviews and approves the SEMP artifact.",
+          "system_response": "System marks Doc 1 as APPROVED and unblocks downstream documents.",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Auditor rejects SEMP due to missing governance section.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Returns validation_errors array identifying missing fields.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Re-drafts SEMP with feedback injected into prompt.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "Rejoins at Step 3",
+          "emotion_impact": "frustrated \u2192 reassured by automated retry with targeted feedback"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Introduces mandatory V-Model gate reviews before each phase transition. All artifacts must be approved before downstream work begins.",
+    "7_2_organizational_impacts": "Requires designated QA auditor and human approver per phase. Enforces maker-checker for engineering artifacts, matching the system design.",
+    "7_3_impacts_during_development": "Engineering team must follow the document sequence strictly. Deviations require Change Control Board approval."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Full ISO 15288 lifecycle traceability; automated LLM drafting reduces document creation time; mandatory RTM prevents scope creep.",
+    "8_2_summary_of_disadvantages_and_limitations": "Waterfall sequencing is rigid; LLM outputs require careful human review to ensure compliance with architectural constraints like NDPR.",
+    "8_3_alternatives_and_trade_offs_considered": "Pure Agile was rejected due to insufficient traceability for NDPR and NUC compliance audits."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "SEMP",
+        "definition": "Systems Engineering Management Plan"
+      },
+      {
+        "acronym": "RTM",
+        "definition": "Requirements Traceability Matrix"
+      },
+      {
+        "acronym": "SE",
+        "definition": "Systems Engineering"
+      },
+      {
+        "acronym": "CCB",
+        "definition": "Change Control Board"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "V-Model",
+        "definition": "A systems development lifecycle model where each development stage is associated with a corresponding testing stage."
+      },
+      {
+        "term": "Gate",
+        "definition": "A mandatory review checkpoint that must be passed before proceeding to the next phase."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track document completion rate per phase to measure engineering velocity.",
+        "metric_to_track": "Number of approved artifacts per sprint/week."
+      },
+      {
+        "objective": "Measure retry rate per artifact to identify problematic document types.",
+        "metric_to_track": "Average retry count per document ID."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 0,
+      "peak_traffic_hours_description": "N/A \u2014 internal engineering management document, not user-facing.",
+      "peak_traffic_percentage_of_daily": 0,
+      "average_session_duration_minutes": 0,
+      "average_requests_per_user_per_minute": 0
+    }
+  },
+  "items": [
+    {
+      "id": "SEMP-001",
+      "parent_id": null,
+      "title": "Project Lifecycle Definition",
+      "description": "Define the complete systems engineering lifecycle phases, from Phase 0 (Governance) through Phase 8 (Disposal), including entry and exit criteria for each.",
+      "rationale": "ISO 15288 \u00a76.3.1 mandates a defined lifecycle model with explicit phase transitions.",
+      "validation": {
+        "test_case": "Verify that all 8 phases are documented with entry criteria, exit criteria, and responsible roles.",
+        "expected_result": "All 8 phases present with complete criteria. No phase skipped."
+      }
+    },
+    {
+      "id": "SEMP-002",
+      "parent_id": "SEMP-001",
+      "title": "Technical Review Schedule",
+      "description": "Define the schedule and format for all technical reviews (SRR, PDR, CDR, TRR) aligned to the V-Model gates.",
+      "rationale": "ISO 15288 \u00a76.3.1 requires formal technical reviews at lifecycle phase boundaries.",
+      "validation": {
+        "test_case": "Verify that each V-Model level has a corresponding technical review event with defined participants and success criteria.",
+        "expected_result": "4 formal technical reviews defined, each with agenda, participants, and pass/fail criteria."
+      }
+    },
+    {
+      "id": "SEMP-003",
+      "parent_id": "SEMP-001",
+      "title": "Roles and Responsibilities Matrix",
+      "description": "Define all project roles (SE Lead, QA Auditor, Configuration Manager, Human Approver) and their responsibilities for each lifecycle phase.",
+      "rationale": "ISO 15288 \u00a76.3.1 requires defined organizational roles with clear responsibilities.",
+      "validation": {
+        "test_case": "Verify that every artifact (IDs 1\u201350) has an assigned drafter, reviewer, and approver.",
+        "expected_result": "RACI matrix complete for all 50 artifacts with no unassigned responsibilities."
+      }
+    },
+    {
+      "id": "SEMP-004",
+      "parent_id": "SEMP-001",
+      "title": "Document Dependency Chain",
+      "description": "Define the upstream_blocking dependency graph for all 50 artifacts, ensuring no document is drafted before its prerequisites are approved.",
+      "rationale": "Prevents invalid artifact generation from incomplete context. Required for deterministic pipeline execution.",
+      "validation": {
+        "test_case": "Execute the forward engine for Doc 12 (SRS) before Doc 9 (ConOps) is approved.",
+        "expected_result": "Engine halts with 'Missing dependencies: [9]' error. Doc 12 drafting does not proceed."
+      }
+    }
+  ]
+}

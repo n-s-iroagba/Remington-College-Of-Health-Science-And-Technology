@@ -1,0 +1,222 @@
+{
+  "artifact_id": 3,
+  "artifact_title": "Decision Management Strategy",
+  "standard": "ISO 15288 \u00a76.3.3",
+  "document_version": "1.0",
+  "project": "Remington Admissions Portal",
+  "organization": "Remington College of Health Science and Technology",
+  "release_date": "2026-09-01",
+  "1_scope": {
+    "1_1_identification": "Decision Management Strategy v1.0 \u2014 Remington Admissions Portal | Remington College of Health Science and Technology | Release Date: 2026-09-01. This strategy governs the evaluation and recording of all architectural and engineering design choices.",
+    "1_2_document_overview": "This document defines the process for identifying, analyzing, scoring, and documenting critical engineering decisions using the Multi-Attribute Decision Making (MADM) framework. It establishes the 6 universal criteria (G-REQ, G-SEC, G-REL, G-MOD, G-SCA, G-UIX) and weights tailored to the Remington project constraints. Audience: Head of ICT (SE Lead), System Admin, and engineering team.",
+    "1_3_system_overview": "The Remington Admissions Portal requires highly defensible architectural decisions due to strict regulatory compliance (NDPR data privacy, NUC/NBTE rules) and security constraints (fraud-resistant payment handling, secure certificate storage). All architectural choices for Phase 3 (ADRs 17\u201329) must be evaluated and recorded under this strategy's governance."
+  },
+  "2_referenced_documents": [
+    "ISO 15288 \u00a76.3.3 \u2014 Decision Management Process",
+    "Upstream SEMP (Doc 01)",
+    "Upstream ISMS (Doc 02)",
+    "ADR artifacts (Docs 17\u201329)",
+    "Master Decision Matrix (master_decision_matrix.json)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, technology choices at Remington College are made ad hoc without formal criteria, comparative evaluation, or documented justification. This lack of structure leads to architectural inconsistency and lost context.",
+    "3_2_operational_policies_and_constraints": "Hard constraints: Budget ceiling of \u20a66,000,000 NGN. Implementation team size of 2 developers. Integration limited strictly to Paystack and Cloudinary. Zero credit card storage on local servers. Target cutover: 2026-09-01.",
+    "3_3_description_of_current_system_or_situation": "Current decision-making is verbal or captured in transient emails, providing no audit trail for compliance or regulatory audits.",
+    "3_4_modes_of_operation_for_current_system": "Current modes: reactive hotfix and ad hoc configuration changes with zero formal evaluation of alternatives.",
+    "3_5_operational_environment": "No formal decision-making platform or tool is in use.",
+    "3_6_support_environment": "No formal decision support, no documented evaluation templates, and no defined criteria weights.",
+    "3_7_deficiencies_and_limitations": "Lack of objective evaluation metrics, absence of a centralized Decision Register, zero traceability from architectural decisions to requirements, and high vulnerability to key person dependency."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Undocumented decisions risk non-compliance with NDPR data privacy standards and NUC/NBTE regulations. Introducing a formal decision framework prevents key person dependency and guarantees all architectural selections satisfy the project's technical and financial constraints.",
+    "4_2_description_of_desired_changes": "Implement a formal Multi-Attribute Decision Making (MADM) framework. Define 6 universal criteria. Document all evaluations using Architecture Decision Records (ADRs) for Phase 3 (Docs 17\u201329). Require a minimum score of 4.0 for approval.",
+    "4_3_priorities_among_changes": "Essential: MADM criteria setup, ADR template, and CCB approval workflow. Desirable: Git-based ADR log integration. Optional: automated decision checks.",
+    "4_4_changes_considered_but_not_included": "Analytical Hierarchy Process (AHP) was considered but rejected due to high mathematical complexity for a small 2-person team. Pros/cons list rejected as it lacks quantitative rigor.",
+    "4_5_assumptions_and_constraints": "Universal criteria weights must sum to 1.0. All evaluations must score alternatives from 1 to 5. An option is approved only if its weighted total is >= 4.0 and the G-REQ score is >= 4.0."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: Ensure all architectural selections are traceable to the Remington Admissions Portal requirements, objectively scored, and formally signed off by the CCB.",
+    "5_2_operational_policies_and_constraints": "Every ADR must evaluate at least 3 distinct options. Weights and scoring rubrics must be applied consistently. High-impact decisions with a scoring delta < 0.5 must be escalated to the full CCB for final review.",
+    "5_3_description_of_the_proposed_system": "The decision management system comprises a Git-based ADR register. The 6 criteria weights are: Requirement Alignment (G-REQ: 0.30), Security (G-SEC: 0.20), Reliability (G-REL: 0.20), Maintainability/Modularity (G-MOD: 0.10), Scalability (G-SCA: 0.10), User/Developer Experience (G-UIX: 0.10). Scoring logic: Weighted Sum = Sum(Score * Weight).",
+    "5_4_operational_environment": "ADRs are written by developers, validated by the QA Lead (Head of ICT), and approved by the CCB. Saved in markdown/JSON under `docs/adr/`.",
+    "5_5_support_environment": "The ADR register is maintained in Git. The Head of ICT (SE Lead) oversees the decision register and coordinates quarterly reviews.",
+    "5_6_modes_of_operation": "Proposed: ADR drafted. Under Review: QA Lead reviews. Accepted: Approved by CCB and committed to main. Superseded: Replaced by a newer decision.",
+    "5_7_operational_features": "Key features: 6 standard criteria, quantitative scoring math, requirement mapping, and Git-backed immutability."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Architecture Decision \u2014 Backend Style Selection (ADR-19)",
+      "6_x_1_scenarios_scenario_details": "The SE Lead must choose the backend architectural pattern for the Remington Admissions Portal to ensure modularity, scalability, and ease of deployment for a 2-person team.",
+      "6_x_2_interactions": "SE Lead identifies requirements \u2192 Defines 3 options (Monolith, Modular Monolith, Microservices) \u2192 Scores against the 6 MADM criteria \u2192 System computes weighted totals \u2192 Highest-scoring option selected (Modular Monolith) \u2192 ADR-19 generated and approved.",
+      "6_x_3_capabilities": "System must support MADM-based evaluations with 6 criteria, compute weighted totals, and reject options scoring < 4.0 on G-REQ or < 4.0 overall.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "SE Lead preparing to make a core architecture decision with downstream implications."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "A structured MADM matrix provides objective justification, giving the SE Lead confidence during CCB presentation."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "SE Lead creates ADR-19 and defines 3 alternatives: Monolith, Modular Monolith, and Microservices.",
+          "system_response": "System initializes ADR-19 draft and loads the 6 MADM criteria templates.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "User",
+          "action": "SE Lead enters scores (1-5) for each alternative across the 6 criteria.",
+          "system_response": "System validates that all entries are integer values between 1 and 5.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Computes weighted totals. Modular Monolith scores 4.3 (G-REQ: 5.0), Monolith scores 3.6, Microservices scores 3.2.",
+          "system_response": "Identifies Modular Monolith as the winning choice and checks validation gates.",
+          "emotion_at_step": "reassured"
+        },
+        {
+          "step_number": 4,
+          "actor": "User",
+          "action": "SE Lead submits the generated ADR-19 with winning decision to CCB for sign-off.",
+          "system_response": "System marks ADR-19 as ACCEPTED and records it in the Decision Register.",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "user_choice",
+          "trigger_description": "SE Lead adjusts weights to accommodate an urgent operational security priority.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "User",
+              "action": "SE Lead adjusts criteria weights (e.g., G-SEC to 0.30, G-SCA to 0.00) and documents justification.",
+              "system_response": "System recalculates weighted totals and validates that weights still sum to 1.0.",
+              "emotion_at_step": "focused"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Recalculates winning option and highlights weight customization in the ADR metadata.",
+              "system_response": "ADR updated with customized weights annotation.",
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "Rejoins at Step 4",
+          "emotion_impact": "focused \u2192 reassured by the system's flexibility to handle customized weights with clear documentation audit"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Decisions for the 13 ADR categories (Phase 3) must use the MADM framework. Any architectural change requires CCB review and a new or updated ADR.",
+    "7_2_organizational_impacts": "Head of ICT is established as the final technical Decision Authority. The School Board Chairman retains executive veto power on financial and scope-impacting decisions.",
+    "7_3_impacts_during_development": "Schedules must allow for ADR drafting and validation before beginning code implementation. Developers must adhere strictly to accepted ADR boundaries."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Ensures objective, requirement-aligned architectural choices. Reduces project risk by enforcing security and reliability criteria. Creates a permanent audit trail for compliance.",
+    "8_2_summary_of_disadvantages_and_limitations": "Slightly increases overhead in the early planning stages. Relies on subjective scores that require careful validation by the QA Lead.",
+    "8_3_alternatives_and_trade_offs_considered": "Pros/cons approach was rejected due to lack of comparative scoring. AHP was rejected due to high setup complexity. The selected MADM framework strikes the optimal balance of rigor and simplicity."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "MADM",
+        "definition": "Multi-Attribute Decision Making"
+      },
+      {
+        "acronym": "ADR",
+        "definition": "Architecture Decision Record"
+      },
+      {
+        "acronym": "G-REQ",
+        "definition": "Requirement Alignment"
+      },
+      {
+        "acronym": "G-SEC",
+        "definition": "Security"
+      },
+      {
+        "acronym": "G-REL",
+        "definition": "Reliability"
+      },
+      {
+        "acronym": "G-MOD",
+        "definition": "Maintainability/Modularity"
+      },
+      {
+        "acronym": "G-SCA",
+        "definition": "Scalability"
+      },
+      {
+        "acronym": "G-UIX",
+        "definition": "User/Developer Experience"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Decision Authority",
+        "definition": "The designated role or group responsible for making and signing off on architectural decisions."
+      },
+      {
+        "term": "Alternative Evaluation",
+        "definition": "The process of identifying and scoring multiple possible options to solve a specific engineering problem."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track decision velocity to identify bottlenecks in the planning phase.",
+        "metric_to_track": "Average time (in days) from ADR draft creation to CCB acceptance."
+      },
+      {
+        "objective": "Monitor decision stability to assess requirements volatility.",
+        "metric_to_track": "Percentage of accepted ADRs that are subsequently superseded."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 0,
+      "peak_traffic_hours_description": "N/A \u2014 internal decision management document.",
+      "peak_traffic_percentage_of_daily": 0,
+      "average_session_duration_minutes": 0,
+      "average_requests_per_user_per_minute": 0
+    }
+  },
+  "items": [
+    {
+      "id": "DMS-001",
+      "parent_id": null,
+      "title": "MADM Criteria Definition",
+      "description": "Establish the 6 universal criteria: G-REQ (0.30), G-SEC (0.20), G-REL (0.20), G-MOD (0.10), G-SCA (0.10), G-UIX (0.10). Scoring scale: 1 (poor fit), 2 (minor drawbacks), 3 (moderate fit), 4 (strong fit), 5 (excellent fit). All weights must sum to 1.0.",
+      "rationale": "ISO 15288 \u00a76.3.3 requires objective criteria to evaluate alternative courses of action.",
+      "validation": {
+        "test_case": "Verify that the 6 criteria are defined, weights sum to 1.0, and the scoring rubric is applied consistently across all ADR templates.",
+        "expected_result": "Weights sum to exactly 1.0. All 13 ADRs use the identical criteria set."
+      }
+    },
+    {
+      "id": "DMS-002",
+      "parent_id": "SEMP-001",
+      "title": "Decision Trigger Classification",
+      "description": "Define triggers requiring a formal ADR: (1) backend/frontend framework selections, (2) database paradigm choices, (3) integration protocols, (4) security/session handling methods, and (5) third-party integrations.",
+      "rationale": "Focuses formal decision rigor on high-impact architectural areas, avoiding unnecessary overhead on minor implementation choices.",
+      "validation": {
+        "test_case": "Verify that all 13 Phase 3 ADR templates align with these defined triggers.",
+        "expected_result": "All 13 ADRs map directly to one of the 5 trigger classes."
+      }
+    }
+  ]
+}

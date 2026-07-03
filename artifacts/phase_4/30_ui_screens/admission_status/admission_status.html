@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remington College - Admission Status</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#92484f",
+                    "on-primary-fixed": "#3c0610",
+                    "on-tertiary-fixed-variant": "#07522c",
+                    "tertiary-fixed": "#adf2be",
+                    "on-tertiary-container": "#7ec191",
+                    "outline-variant": "#534343",
+                    "surface-bright": "#31394d",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "surface-container": "#171f33",
+                    "surface": "#0b1326",
+                    "on-primary": "#581b24",
+                    "on-tertiary-fixed": "#00210e",
+                    "inverse-on-surface": "#283044",
+                    "surface-elevated": "#1e293b",
+                    "secondary": "#b9c7e0",
+                    "on-background": "#dae2fd",
+                    "surface-container-low": "#131b2e",
+                    "on-primary-container": "#f499a0",
+                    "secondary-fixed": "#d5e3fd",
+                    "primary-fixed": "#ffdadb",
+                    "primary": "#ffb2b8",
+                    "primary-fixed-dim": "#ffb2b8",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#222a3d",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "text-secondary": "#94a3b8",
+                    "tertiary-fixed-dim": "#92d6a4",
+                    "tertiary": "#92d6a4",
+                    "surface-dim": "#0b1326",
+                    "on-secondary-container": "#abb9d2",
+                    "outline": "#a18c8c",
+                    "on-primary-fixed-variant": "#753139",
+                    "surface-container-highest": "#2d3449",
+                    "background": "#0b1326",
+                    "on-tertiary": "#00391c",
+                    "surface-container-lowest": "#060e20",
+                    "text-primary": "#ffffff",
+                    "surface-tint": "#ffb2b8",
+                    "accent-light": "#8B3A42",
+                    "on-error": "#690005",
+                    "on-surface": "#dae2fd",
+                    "inverse-surface": "#dae2fd",
+                    "primary-container": "#722f37",
+                    "secondary-container": "#3c4a5e",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#d8c1c2",
+                    "on-secondary": "#233144",
+                    "surface-variant": "#2d3449",
+                    "accent-dark": "#5C252C",
+                    "tertiary-container": "#04502a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "stack-md": "16px",
+                    "margin-desktop": "48px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "stack-sm": "8px",
+                    "sidebar-width": "280px",
+                    "sidebar-collapsed": "80px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Outfit"],
+                    "headline-lg-mobile": ["Outfit"],
+                    "headline-sm": ["Outfit"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Outfit"],
+                    "display-lg": ["Outfit"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .wine-glow {
+            box-shadow: 0 0 80px -20px rgba(114, 47, 55, 0.4);
+        }
+        .academic-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .chiseled-btn {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 border-b border-surface-container-highest dark:border-outline-variant z-50 fixed">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary" style="font-size: 28px;">school</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">Remington College</h1>
+</div>
+<div class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young medical student smiling warmly, dressed in clinical attire with a minimalist academic background. The lighting is soft and focused, maintaining the dark slate and wine-red aesthetic of the institutional brand. High-resolution digital photography with subtle depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdLiZXPQqBacLXM0gBw1wZIvVTyeK0uHG-__WSmdCBRbhqPBblPcCtb34eyfh4gDncr0pkdcfdDivkqEmH3Z-7qpvZJdlq5zeYzw2CYwcOOZCMJ5M92XTkY6b3PFhNeTycK-v9BUBbzaQwlFPVtupOtolcLwq-sldk8pFw2KlSkFKEaP2XrlOsMuzJAldK6cBjZ7oK7lX9D9OseVDVPFlbFDGwRj6bDBGvfeLDfI-C_xpHMGQpUinavqb7-nBuP4xq-D_kXlLzB54"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-lg mx-auto space-y-stack-lg">
+<!-- Hero Section with Background Animation Effect -->
+<section class="relative overflow-hidden rounded-xl p-8 text-center bg-surface-container-low border border-outline-variant wine-glow">
+<canvas class="confetti-canvas" id="confetti"></canvas>
+<div class="relative z-10 space-y-stack-md">
+<div class="inline-flex items-center justify-center p-3 rounded-full bg-primary-container/20 mb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1; font-size: 40px;">military_tech</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-text-primary tracking-tight">Congratulations!</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto">
+                    You have been offered Provisional Admission into <span class="text-primary font-semibold">Nursing Science</span> for the 2024/2025 Academic Session.
+                </p>
+</div>
+</section>
+<!-- Stats Card: Aggregate Score -->
+<section class="grid grid-cols-1 gap-gutter">
+<div class="bg-surface-elevated p-6 rounded-xl border border-outline-variant flex items-center justify-between">
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-text-secondary uppercase">Aggregate Score</p>
+<h3 class="font-display-lg text-display-lg text-text-primary">88.5<span class="text-primary text-headline-sm ml-1">%</span></h3>
+</div>
+<div class="h-16 w-16 rounded-full border-4 border-primary-container flex items-center justify-center relative">
+<div class="absolute inset-0 border-4 border-primary rounded-full" style="clip-path: polygon(0 0, 100% 0, 100% 88%, 0 88%);"></div>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+</div>
+</section>
+<!-- Progress Timeline (Contextual Brand Element) -->
+<section class="space-y-stack-md px-2">
+<h4 class="font-label-md text-label-md text-text-secondary uppercase">Application Progress</h4>
+<div class="relative h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute h-full bg-primary-container w-2/3"></div>
+</div>
+<div class="flex justify-between items-center text-xs text-on-surface-variant font-medium">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Applied</span>
+</div>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Admitted</span>
+</div>
+<div class="flex items-center gap-1 opacity-40">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+<span>Enrolled</span>
+</div>
+</div>
+</section>
+<!-- Next Steps Section -->
+<section class="space-y-stack-md">
+<h4 class="font-headline-sm text-headline-sm text-text-primary px-2">Next Steps</h4>
+<div class="space-y-4">
+<!-- Primary CTA -->
+<button class="w-full bg-primary-container text-white py-5 px-6 rounded-xl font-headline-sm chiseled-btn flex items-center justify-between group active:scale-[0.98] transition-transform duration-150">
+<div class="text-left">
+<span class="block text-white font-bold">Accept Offer</span>
+<span class="block text-[14px] opacity-80 font-normal">Pay Acceptance Fee (₦25,000)</span>
+</div>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<!-- Secondary Disabled CTA -->
+<div class="relative group">
+<button class="w-full bg-surface-container-high text-on-surface-variant/40 py-5 px-6 rounded-xl border border-outline-variant/30 flex items-center justify-between cursor-not-allowed" disabled="">
+<div class="text-left">
+<span class="block font-bold">Download Admission Letter</span>
+<span class="block text-[12px] font-normal italic">Unlocks after payment</span>
+</div>
+<span class="material-symbols-outlined">lock</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Institutional Trust Message -->
+<footer class="text-center pt-8 opacity-50 space-y-2">
+<p class="text-xs">Remington College Office of Admissions</p>
+<p class="text-[10px]">Academic Year 2024/2025 • Ver. 4.1.2</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container dark:bg-surface-container border-t border-surface-container-highest dark:border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Status</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Docs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Pay</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+</nav>
+<script>
+        // Simple Micro-interaction: Confetti Canvas Effect
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 6 + 2;
+                this.speed = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.5 ? '#722F37' : '#ffb2b8';
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 5;
+            }
+            update() {
+                this.y += this.speed;
+                this.rotation += this.rotationSpeed;
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = 0.6;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 40; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+    </script>
+</body></html>

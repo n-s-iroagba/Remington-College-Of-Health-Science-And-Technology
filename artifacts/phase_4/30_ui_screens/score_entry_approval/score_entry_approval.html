@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remington College | Score Entry &amp; Approval Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#92d6a4",
+                    "on-tertiary-fixed": "#00210e",
+                    "on-tertiary-container": "#7ec191",
+                    "secondary": "#b9c7e0",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "surface": "#0b1326",
+                    "on-surface-variant": "#d8c1c2",
+                    "inverse-primary": "#92484f",
+                    "tertiary-fixed": "#adf2be",
+                    "on-secondary": "#233144",
+                    "on-secondary-container": "#abb9d2",
+                    "on-primary-container": "#f499a0",
+                    "surface-container": "#171f33",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-highest": "#2d3449",
+                    "surface-elevated": "#1e293b",
+                    "surface-container-high": "#222a3d",
+                    "error": "#ffb4ab",
+                    "text-primary": "#ffffff",
+                    "surface-container-low": "#131b2e",
+                    "primary-container": "#722f37",
+                    "primary-fixed-dim": "#ffb2b8",
+                    "surface-tint": "#ffb2b8",
+                    "text-secondary": "#94a3b8",
+                    "accent-dark": "#5C252C",
+                    "secondary-fixed": "#d5e3fd",
+                    "surface-variant": "#2d3449",
+                    "inverse-on-surface": "#283044",
+                    "surface-container-lowest": "#060e20",
+                    "background": "#0b1326",
+                    "on-tertiary-fixed-variant": "#07522c",
+                    "accent-light": "#8B3A42",
+                    "on-surface": "#dae2fd",
+                    "on-primary": "#581b24",
+                    "surface-bright": "#31394d",
+                    "primary-fixed": "#ffdadb",
+                    "inverse-surface": "#dae2fd",
+                    "outline": "#a18c8c",
+                    "on-tertiary": "#00391c",
+                    "error-container": "#93000a",
+                    "primary": "#ffb2b8",
+                    "on-primary-fixed": "#3c0610",
+                    "secondary-container": "#3c4a5e",
+                    "surface-dim": "#0b1326",
+                    "on-background": "#dae2fd",
+                    "outline-variant": "#534343",
+                    "tertiary-fixed-dim": "#92d6a4",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "on-primary-fixed-variant": "#753139",
+                    "tertiary-container": "#04502a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "sidebar-collapsed": "80px",
+                    "stack-sm": "8px",
+                    "sidebar-width": "280px",
+                    "margin-mobile": "16px",
+                    "stack-lg": "32px",
+                    "stack-md": "16px",
+                    "gutter": "24px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Outfit"],
+                    "headline-lg": ["Outfit"],
+                    "display-lg": ["Outfit"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Outfit"],
+                    "headline-sm": ["Outfit"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .wine-red-btn {
+            background-color: #722F37;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .wine-red-btn:hover {
+            background-color: #8B3A42;
+        }
+        .tonal-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            transition: border-color 0.2s ease-in-out;
+        }
+        .tonal-card:hover {
+            border-color: #722F37;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #171f33;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2d3449;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden h-screen flex">
+<!-- SideNavBar (Authority: JSON & Style Guidance) -->
+<aside class="bg-surface-container dark:bg-surface-container h-screen w-sidebar-width fixed left-0 top-0 border-r border-surface-variant shadow-sm flex flex-col py-stack-lg z-50">
+<div class="px-6 mb-stack-lg">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 object-contain" data-alt="A professional medical college crest for Remington College, featuring minimalist line art of a caduceus and an open book, rendered in a sophisticated wine red and slate grey color palette. The logo is set against a dark, premium background, reflecting high-end academic prestige and clinical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXVM9bAAr-UTAthzBomRnW_qASGUmK7JqyjjdfStvMH-c0o4EDyirmbAloua9yNahG9gIVT-iaacsmO4q1SnEUmWG9ZMuZ8VNy94XkBvyMTHcgPhRcz5GApDzWRLPMC95wTl4DoghbDcOaQ_ihR8XLitasI5FR6m4234o1r3Z1boYvWqlCOgrwb-pqq-uqeDbBWeqRK13k8CQK9LpIMc-PYalk5F4-ShM-JpT2T3pH1Ukrz2t-TJ4-kOD7UzxNBDotQKYMQLsrrC0"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-text-primary leading-tight">Remington Admin</h1>
+<p class="text-xs text-text-secondary uppercase tracking-widest font-semibold">Admissions Portal</p>
+</div>
+</div>
+</div>
+<div class="px-4 mb-stack-md">
+<button class="w-full wine-red-btn text-white py-3 rounded flex items-center justify-center gap-2 font-semibold transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>New Application</span>
+</button>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto custom-scrollbar">
+<!-- Active Tab: Score Entry -->
+<a class="flex items-center gap-stack-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Applications</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 border-l-4 border-primary bg-primary-container/10 text-primary font-bold" href="#">
+<span class="material-symbols-outlined">edit_square</span>
+<span>Score Entry</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Admissions Board</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pt-6 border-t border-surface-variant/30">
+<div class="flex items-center gap-3 p-2 bg-surface-container-high rounded-lg">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a male administrator in his 40s wearing a dark suit and glasses. The lighting is dramatic and moody with a subtle dark blue and wine red rim light, emphasizing a high-security, professional clinical environment. The background is a blurred high-tech control room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6xgvVCwMwJ3xC6qrllRmqw7uPOgw94BN796u-otFqv-_bOd4-dTVbL7EK0boEXIklSKL_ei245UNw04hFgpdYf9TXelD3p_znwD-wgojQoYd6nqD2jbRhFKxykRk9n2z1q2loHUxk9x-8RGCZIQRVh2Cy6p2RFuqCLXf-DTYUamRUmELZ_dzFrU6Y0YPpnCze0-yJuyaz_oiif8-A-rTBCr4-FxC3lPWupxivg-85jVhuckLCwal5wNDeCqm63f-z_uZmyF2hgSs"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold text-text-primary truncate">Admin User</p>
+<p class="text-[10px] text-text-secondary uppercase">Registrar's Office</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-text-secondary text-sm">more_vert</span>
+</div>
+</div>
+</aside>
+<!-- TopAppBar & Main Content Area -->
+<main class="ml-sidebar-width flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar (Authority: JSON) -->
+<header class="bg-surface dark:bg-surface fixed top-0 right-0 w-[calc(100%-280px)] h-16 border-b border-surface-variant flex justify-between items-center px-margin-desktop z-40">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-text-primary leading-none">Remington Admissions</h2>
+<span class="text-xs text-text-secondary mt-1">Batch #REM-BATCH-004 Control Panel</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-sm">search</span>
+<input class="bg-surface-container-low border border-surface-variant rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:border-primary focus:ring-0 transition-all" placeholder="Search candidates..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-text-primary transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-text-primary transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="mt-16 p-margin-desktop overflow-y-auto flex-1 custom-scrollbar">
+<!-- Batch Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<div class="tonal-card p-6 rounded-xl">
+<p class="font-label-md text-label-md text-text-secondary uppercase mb-2">Total Students</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-[32px] font-bold text-text-primary">50</span>
+<span class="material-symbols-outlined text-text-secondary">groups</span>
+</div>
+</div>
+<div class="tonal-card p-6 rounded-xl border-l-4 border-l-tertiary">
+<p class="font-label-md text-label-md text-text-secondary uppercase mb-2">Entered</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-[32px] font-bold text-text-primary">48</span>
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+</div>
+</div>
+<div class="tonal-card p-6 rounded-xl">
+<p class="font-label-md text-label-md text-text-secondary uppercase mb-2">Pending Entry</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-[32px] font-bold text-text-primary">2</span>
+<span class="material-symbols-outlined text-secondary">pending_actions</span>
+</div>
+</div>
+<div class="tonal-card p-6 rounded-xl border-l-4 border-l-primary">
+<p class="font-label-md text-label-md text-text-secondary uppercase mb-2">Awaiting Approval</p>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-[32px] font-bold text-text-primary">48</span>
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+</div>
+</div>
+<!-- Approver Banner -->
+<div class="bg-surface-elevated border border-surface-variant/50 rounded-xl p-6 mb-stack-lg flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">warning</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary">Action Required</h3>
+<p class="text-text-secondary">Awaiting Approval: <span class="text-primary font-bold">48 Scores</span> in current batch.</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 bg-surface-container-highest border border-surface-variant text-text-primary font-semibold rounded hover:bg-surface-variant transition-colors">
+                        Reject Batch for Correction
+                    </button>
+<button class="px-6 py-2.5 wine-red-btn text-white font-semibold rounded shadow-lg transition-transform active:scale-95">
+                        Batch Approve &amp; Publish Scores
+                    </button>
+</div>
+</div>
+<!-- Scores Table -->
+<div class="tonal-card rounded-xl overflow-hidden mb-stack-lg">
+<div class="p-6 border-b border-surface-variant flex justify-between items-center bg-surface-container-low">
+<h4 class="font-headline-sm text-headline-sm font-bold text-text-primary">Batch #REM-BATCH-004 Candidates</h4>
+<div class="flex gap-2">
+<button class="p-2 border border-surface-variant rounded hover:bg-surface-container-high text-text-secondary">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 border border-surface-variant rounded hover:bg-surface-container-high text-text-secondary">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high text-text-secondary font-label-md text-label-md uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4 font-semibold">Candidate ID</th>
+<th class="px-6 py-4 font-semibold">Candidate Name</th>
+<th class="px-6 py-4 font-semibold">Applied Programme</th>
+<th class="px-6 py-4 font-semibold">Entrance Exam Score</th>
+<th class="px-6 py-4 font-semibold">Status</th>
+<th class="px-6 py-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant">
+<!-- Row 1: Awaiting Approval -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-mono text-sm text-text-secondary">RC-2024-001</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-xs font-bold">JD</div>
+<span class="font-semibold text-text-primary">John Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">B.Sc. Nursing</td>
+<td class="px-6 py-4">
+<input class="w-16 bg-surface-container-highest border border-surface-variant rounded px-2 py-1 text-center font-bold text-text-primary focus:border-primary focus:ring-0" type="text" value="88"/>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#3c4a5e] text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                                        Entered - Awaiting Approval
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-sm font-bold">Submit for Approval</button>
+</td>
+</tr>
+<!-- Row 2: Pending Entry -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-mono text-sm text-text-secondary">RC-2024-002</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-xs font-bold">SS</div>
+<span class="font-semibold text-text-primary">Sarah Smith</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">B.Sc. Nursing</td>
+<td class="px-6 py-4">
+<input class="w-16 bg-surface-container-lowest border border-surface-variant rounded px-2 py-1 text-center font-bold text-text-primary italic" placeholder="--" type="text"/>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-surface-container-highest text-text-secondary border border-surface-variant">
+                                        Pending Entry
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-secondary hover:text-text-primary text-sm font-bold">Add Score</button>
+</td>
+</tr>
+<!-- Row 3: Approved -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-mono text-sm text-text-secondary">RC-2024-003</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-xs font-bold">MR</div>
+<span class="font-semibold text-text-primary">Michael Ray</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Pre-Med Sciences</td>
+<td class="px-6 py-4">
+<span class="w-16 inline-block text-center font-bold text-tertiary">94</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-tertiary-container/30 text-tertiary">
+                                        Approved &amp; Published
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-tertiary">verified</span>
+</td>
+</tr>
+<!-- Row 4: Awaiting Approval -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-mono text-sm text-text-secondary">RC-2024-004</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-xs font-bold">AK</div>
+<span class="font-semibold text-text-primary">Aisha Khan</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">B.Sc. Nursing</td>
+<td class="px-6 py-4">
+<input class="w-16 bg-surface-container-highest border border-surface-variant rounded px-2 py-1 text-center font-bold text-text-primary focus:border-primary focus:ring-0" type="text" value="76"/>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#3c4a5e] text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                                        Entered - Awaiting Approval
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-sm font-bold">Submit for Approval</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container-low border-t border-surface-variant flex justify-between items-center text-sm text-text-secondary">
+<span>Showing 1-4 of 50 candidates</span>
+<div class="flex gap-2">
+<button class="p-1 px-3 border border-surface-variant rounded disabled:opacity-50" disabled="">Previous</button>
+<button class="p-1 px-3 border border-surface-variant rounded hover:bg-surface-container-high">Next</button>
+</div>
+</div>
+</div>
+<!-- Audit Log / Info Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<div class="lg:col-span-2 tonal-card rounded-xl p-6">
+<h5 class="font-headline-sm text-headline-sm font-bold text-text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                        Batch Activity Log
+                    </h5>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-primary mt-2"></div>
+<div class="w-px h-full bg-surface-variant"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-text-primary">Batch #REM-BATCH-004 Locked for Review</p>
+<p class="text-xs text-text-secondary">10 minutes ago • Registrar Admin</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-tertiary mt-2"></div>
+<div class="w-px h-full bg-surface-variant"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-text-primary">48 Scores Imported from Excel</p>
+<p class="text-xs text-text-secondary">2 hours ago • Automated Service</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-secondary mt-2"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-text-primary">Batch Created</p>
+<p class="text-xs text-text-secondary">Oct 24, 2023 • System Core</p>
+</div>
+</div>
+</div>
+</div>
+<div class="tonal-card rounded-xl p-6 bg-primary-container/5">
+<h5 class="font-headline-sm text-headline-sm font-bold text-text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shield</span>
+                        Security Protocol
+                    </h5>
+<p class="text-sm text-text-secondary leading-relaxed mb-4">
+                        This batch is currently under high-security surveillance. All manual score entries are timestamped and linked to your biometric-verified session.
+                    </p>
+<div class="p-3 bg-surface-container rounded border border-primary/20 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">lock</span>
+<div class="text-[10px] uppercase font-bold text-primary tracking-widest">Session Encrypted</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search highlight simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.opacity = text.includes(val) ? '1' : '0.3';
+                row.style.transition = 'opacity 0.2s ease';
+            });
+        });
+    </script>
+    <script src="../demo_coordinator.js"></script>
+</body></html>

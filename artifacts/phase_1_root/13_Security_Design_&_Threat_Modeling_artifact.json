@@ -1,0 +1,183 @@
+{
+  "artifact_id": 13,
+  "artifact_title": "Security Design & Threat Modeling",
+  "standard": "NIST SP 800-53 Rev 5 | STRIDE | ISO 27001 Annex A",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Remington Admissions Portal Security Design & Threat Modeling, Version 1.0",
+    "1_2_document_overview": "This document specifies the security design and threat modeling for the Remington College Admissions Portal, utilizing the STRIDE framework.",
+    "1_3_system_overview": "A security specification detailing trust boundaries, data flows, encryption standards, and threat mitigations to secure applicant personal and transaction data."
+  },
+  "2_referenced_documents": [
+    "NIST SP 800-53 Rev 5",
+    "ISO/IEC 27001:2022 Annex A",
+    "SRS (Doc 12)",
+    "SyRS (Doc 11)",
+    "ISMS (Doc 02)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The current manual system has no digital security controls. Paper receipts are vulnerable to loss and internal fraud.",
+    "3_2_operational_policies_and_constraints": "NDPR (Nigeria Data Protection Regulation) data privacy compliance.",
+    "3_3_description_of_current_system_or_situation": "Admissions are tracked via local physical files and open spreadsheets without access control mechanisms.",
+    "3_4_modes_of_operation_for_current_system": "Manual inspection of documents by local officers.",
+    "3_5_operational_environment": "In-person admissions office operations.",
+    "3_6_support_environment": "Manual administrative support.",
+    "3_7_deficiencies_and_limitations": "Zero logging, high risk of internal scoring tampering, lack of multi-factor authentication or RBAC boundaries."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Directly resolves security deficiencies in manual systems by introducing digital signatures and strict audit logging.",
+    "4_2_description_of_desired_changes": "Establish secure network zones, enforce TLS 1.3, configure JWT access with short expiry, and implement maker-checker approvals.",
+    "4_3_priorities_among_changes": "Critical: Secure Webhook verification and SQL injection protection. High: Least-privilege RBAC routing.",
+    "4_4_changes_considered_but_not_included": "Biometric hardware MFA rejected due to applicant device compatibility limits.",
+    "4_5_assumptions_and_constraints": "Assumes secure storage of system secrets in an environment vault."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Protect student records against external infiltration and internal modification.",
+    "5_2_operational_policies_and_constraints": "All API endpoints must run behind a rate limiter and validate request schemas server-side.",
+    "5_3_description_of_the_proposed_system": "A containerized Node.js API server utilizing JSON schema validators, strict CORS policies, and an ORM layer.",
+    "5_4_operational_environment": "VPC isolated cloud infrastructure behind a Managed Web Application Firewall.",
+    "5_5_support_environment": "Automated alert feeds on security anomalies like repeated failed logins.",
+    "5_6_modes_of_operation": "Normal Monitoring Mode, Degraded Operation, Incident Lockdown.",
+    "5_7_operational_features": "Webhook signature validation, signed upload presets, encrypted session tokens, parameters scrubbing."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Preventing SQL Injection on Login",
+      "6_x_1_scenarios_scenario_details": "The application server intercepts an input request containing potential SQL metacharacters on a public endpoint and blocks execution.",
+      "6_x_2_interactions": "Attacker submits bad payload -> Input validator detects characters -> Rejects request -> Logs IP and payload metadata.",
+      "6_x_3_capabilities": "Rejects invalid input format in less than 5ms.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "System monitoring incoming traffic."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 7,
+          "rationale": "High confidence target that no injection payload executes."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System",
+          "action": "Sanitizes and checks form submission fields via JOI validation schema.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Executes data query using parameterized SQL bindings.",
+          "system_response": null,
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 1",
+          "path_id": "Step 1a",
+          "trigger_type": "user_error",
+          "trigger_description": "User enters malformed SQL characters.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Returns 400 Bad Request with generic error message.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "Blocks request and records transaction event."
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Limits high-frequency API consumption to prevent Denial of Service.",
+    "7_2_organizational_impacts": "Requires regular auditing of credentials and secret keys by the System Administrator.",
+    "7_3_impacts_during_development": "Developers must validate all user inputs server-side and avoid dynamic SQL strings."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Ensures zero database corruption from external request injection.",
+    "8_2_summary_of_disadvantages_and_limitations": "Increased CPU overhead due to request validation layers.",
+    "8_3_alternatives_and_trade_offs_considered": "Compared client-side sanitization only vs server-side; chose server-side validation to prevent API bypass."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "STRIDE",
+        "definition": "Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Trust Boundary",
+        "definition": "A logical separation separating untrusted user data from the application database context."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track security incident rate to measure threat mitigation effectiveness.",
+        "metric_to_track": "Number of confirmed security incidents per quarter."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour between 12:00 PM and 1:00 PM.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "threat_model": {
+    "data_flow_diagram": {
+      "trust_boundaries": [
+        {
+          "boundary_id": "TB-001",
+          "name": "Internet Boundary",
+          "description": "Separates the public internet from the DMZ. All traffic crossing this boundary is untrusted by default."
+        }
+      ],
+      "data_flows": [
+        {
+          "flow_id": "DF-001",
+          "source": "User Browser",
+          "destination": "API Gateway",
+          "data": "HTTP Request with JWT",
+          "crosses_boundary": "TB-001"
+        }
+      ]
+    },
+    "stride_analysis": [
+      {
+        "threat_id": "THR-001",
+        "stride_category": "Spoofing",
+        "threat_description": "Attacker forges JWT to impersonate an authenticated user.",
+        "affected_component": "API Gateway \u2014 JWT Verification",
+        "risk_score": 20,
+        "nist_control": "IA-2 \u2014 Identification and Authentication",
+        "mitigation": "Verify JWT signature using RS256 asymmetric key. Validate issuer, audience, and expiry on every request.",
+        "residual_risk": "LOW"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "SEC-001",
+      "parent_id": "SYRS-001",
+      "title": "JWT Authorization Verification",
+      "description": "The system SHALL verify all incoming API tokens against public RS256 keys and reject expired or malformed headers.",
+      "rationale": "Prevents unauthorized actor routing and enforces session integrity.",
+      "validation": {
+        "test_case": "Submit a request to `/api/v1/applications` with an expired JWT header.",
+        "expected_result": "API Gateway returns HTTP 401 Unauthorized status and blocks processing."
+      }
+    }
+  ]
+}

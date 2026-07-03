@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remington College Admissions | Board Executive Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#adf2be",
+                    "on-tertiary-container": "#7ec191",
+                    "on-tertiary-fixed-variant": "#07522c",
+                    "on-primary-fixed": "#3c0610",
+                    "inverse-primary": "#92484f",
+                    "outline-variant": "#534343",
+                    "surface": "#0b1326",
+                    "on-primary": "#581b24",
+                    "on-tertiary-fixed": "#00210e",
+                    "inverse-on-surface": "#283044",
+                    "surface-container": "#171f33",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "surface-bright": "#31394d",
+                    "on-background": "#dae2fd",
+                    "surface-elevated": "#1e293b",
+                    "secondary": "#b9c7e0",
+                    "primary": "#ffb2b8",
+                    "primary-fixed": "#ffdadb",
+                    "on-primary-container": "#f499a0",
+                    "secondary-fixed": "#d5e3fd",
+                    "surface-container-low": "#131b2e",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed-dim": "#ffb2b8",
+                    "surface-container-high": "#222a3d",
+                    "error-container": "#93000a",
+                    "text-secondary": "#94a3b8",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "surface-dim": "#0b1326",
+                    "tertiary": "#92d6a4",
+                    "tertiary-fixed-dim": "#92d6a4",
+                    "on-primary-fixed-variant": "#753139",
+                    "outline": "#a18c8c",
+                    "on-secondary-container": "#abb9d2",
+                    "surface-container-lowest": "#060e20",
+                    "background": "#0b1326",
+                    "on-tertiary": "#00391c",
+                    "surface-container-highest": "#2d3449",
+                    "surface-tint": "#ffb2b8",
+                    "accent-light": "#8B3A42",
+                    "text-primary": "#ffffff",
+                    "on-error": "#690005",
+                    "on-surface": "#dae2fd",
+                    "secondary-container": "#3c4a5e",
+                    "error": "#ffb4ab",
+                    "inverse-surface": "#dae2fd",
+                    "primary-container": "#722f37",
+                    "tertiary-container": "#04502a",
+                    "accent-dark": "#5C252C",
+                    "surface-variant": "#2d3449",
+                    "on-surface-variant": "#d8c1c2",
+                    "on-secondary": "#233144"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sidebar-collapsed": "80px",
+                    "sidebar-width": "280px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "margin-desktop": "48px",
+                    "gutter": "24px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Outfit"],
+                    "headline-md": ["Outfit"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Outfit"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Outfit"],
+                    "display-lg": ["Outfit"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #0b1326;
+        color: #dae2fd;
+        font-family: 'Inter', sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-panel {
+        background: rgba(30, 41, 59, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid #334155;
+      }
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+      }
+      .card-hover:hover {
+        border-color: #722F37;
+        transition: border-color 0.3s ease;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b1326;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #722F37;
+      }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- Shared Component: SideNavBar -->
+<aside class="w-sidebar-width h-screen sticky left-0 top-0 flex flex-col py-stack-lg bg-surface-container-lowest border-r border-outline-variant z-50">
+<div class="px-6 mb-stack-lg">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Health Science Admin</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Admissions Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Dashboard (Active) -->
+<a class="flex items-center px-6 py-3 border-l-4 border-primary bg-primary-container/10 text-primary font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Applications -->
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+<!-- Admissions Board -->
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">assignment_ind</span>
+<span class="font-label-md text-label-md">Admissions Board</span>
+</a>
+<!-- Faculty Reviews -->
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+<span class="font-label-md text-label-md">Faculty Reviews</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6 pt-stack-md border-t border-outline-variant">
+<button class="w-full mb-4 py-2 px-4 bg-primary-container text-white font-semibold rounded-lg active:scale-95 transition-all">
+                New Application
+            </button>
+<a class="flex items-center py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">help_outline</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined mr-3 text-error">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface">
+<!-- Shared Component: TopNavBar -->
+<header class="w-full h-16 sticky top-0 z-40 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center px-margin-desktop h-full w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-stack-md">
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Board Executive Analytics</h2>
+<span class="hidden md:inline px-3 py-1 bg-primary-container/20 text-primary-fixed border border-primary/30 rounded-full font-label-md text-label-md">2026/2027 Cycle</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="hidden lg:flex items-center gap-6 mr-6">
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="#">Resource Hub</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="#">Directory</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary p-2">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">Dr. A. Remington</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Executive Dean</p>
+</div>
+<span class="material-symbols-outlined text-on-surface cursor-pointer text-3xl">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-8 max-w-container-max mx-auto w-full space-y-stack-lg">
+<!-- Section 1: Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Total Applications -->
+<div class="glass-panel p-6 rounded-xl card-hover relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-surface-container-high border border-outline-variant">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<span class="text-tertiary font-label-md text-label-md flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>+12%
+                        </span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Total Applications</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">12,450</p>
+<div class="absolute bottom-0 left-0 h-1 bg-primary-container w-full transition-all duration-500 group-hover:h-1.5"></div>
+</div>
+<!-- Admitted -->
+<div class="glass-panel p-6 rounded-xl card-hover relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-surface-container-high border border-outline-variant">
+<span class="material-symbols-outlined text-primary">how_to_reg</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md">Target: 4,000</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Admitted</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">3,200</p>
+<div class="mt-4 h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 80%"></div>
+</div>
+</div>
+<!-- Revenue -->
+<div class="glass-panel p-6 rounded-xl card-hover relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-surface-container-high border border-outline-variant">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<span class="text-tertiary font-label-md text-label-md">99.4% Success</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Revenue (NGN)</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">74,700,000</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Processed via Paystack Secured</p>
+</div>
+<!-- Avg Exam Score -->
+<div class="glass-panel p-6 rounded-xl card-hover relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-surface-container-high border border-outline-variant">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary-container border border-surface"></div>
+<div class="w-6 h-6 rounded-full bg-secondary-container border border-surface"></div>
+</div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Avg Exam Score</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">74.2%</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-xs text-on-surface-variant italic">Highest: Medicine (88.4%)</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Analytics Row -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Admissions by Programme (Bar Chart Visualization) -->
+<div class="lg:col-span-5 glass-panel p-8 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-8">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Admissions by Programme</h4>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_vert</span>
+</div>
+<div class="space-y-6">
+<!-- Bar Item: Nursing -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-body-md text-on-surface">Nursing Science</span>
+<span class="font-bold text-primary">1,120 <span class="text-[10px] text-on-surface-variant font-normal">/ 1,500</span></span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<!-- Bar Item: Medicine -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-body-md text-on-surface">MBBS Medicine</span>
+<span class="font-bold text-primary">450 <span class="text-[10px] text-on-surface-variant font-normal">/ 500</span></span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 90%"></div>
+</div>
+</div>
+<!-- Bar Item: Pharmacy -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-body-md text-on-surface">Pharmacy</span>
+<span class="font-bold text-primary">680 <span class="text-[10px] text-on-surface-variant font-normal">/ 800</span></span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Bar Item: Med Lab -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-body-md text-on-surface">Medical Lab Science</span>
+<span class="font-bold text-primary">950 <span class="text-[10px] text-on-surface-variant font-normal">/ 1,200</span></span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 79%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Application Trends (Stylized Line Chart) -->
+<div class="lg:col-span-7 glass-panel p-8 rounded-xl border border-outline-variant flex flex-col relative group">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Application Trends</h4>
+<p class="text-xs text-on-surface-variant">Daily volume for current cycle (Nov - Dec)</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container text-on-surface border border-outline-variant rounded text-xs">Day</button>
+<button class="px-3 py-1 bg-primary-container text-white rounded text-xs">Week</button>
+</div>
+</div>
+<div class="flex-1 flex items-end gap-2 px-2 pb-6 relative">
+<!-- Chart Lines (Simulated with background grid) -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 border-b border-outline-variant">
+<div class="border-t border-outline-variant w-full h-0"></div>
+<div class="border-t border-outline-variant w-full h-0"></div>
+<div class="border-t border-outline-variant w-full h-0"></div>
+</div>
+<!-- Stylized SVG Graph -->
+<div class="absolute bottom-10 left-0 w-full h-40">
+<svg class="w-full h-full preserve-3d" viewbox="0 0 400 100">
+<path class="drop-shadow-lg" d="M0,80 Q50,90 100,50 T200,60 T300,20 T400,30" fill="none" stroke="#722F37" stroke-linecap="round" stroke-width="3"></path>
+<path d="M0,80 Q50,90 100,50 T200,60 T300,20 T400,30 V100 H0 Z" fill="url(#grad)" opacity="0.1"></path>
+<defs>
+<lineargradient id="grad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#722F37;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#722F37;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<!-- Interactive Dots -->
+<circle cx="300" cy="20" fill="#ffb2b8" r="4"></circle>
+</svg>
+<!-- Tooltip Simulation -->
+<div class="absolute top-0 left-3/4 -translate-x-1/2 p-2 bg-surface-elevated border border-primary-container rounded shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<p class="text-[10px] text-primary">Peak Day: Nov 14</p>
+<p class="font-bold text-sm">842 Apps</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between px-2 text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">
+<span>Nov 01</span>
+<span>Nov 07</span>
+<span>Nov 14</span>
+<span>Nov 21</span>
+<span>Nov 28</span>
+<span>Dec 04</span>
+</div>
+</div>
+</div>
+<!-- Section 3: Bottom Activity Section -->
+<div class="glass-panel rounded-xl overflow-hidden border border-outline-variant">
+<div class="px-8 py-6 border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">System Activity Log</h4>
+<button class="text-primary hover:underline font-label-md text-label-md">View Complete Registry</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high">
+<tr>
+<th class="px-8 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Action</th>
+<th class="px-8 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Administrator</th>
+<th class="px-8 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Faculty</th>
+<th class="px-8 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Timestamp</th>
+<th class="px-8 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Log Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<div>
+<p class="font-body-md text-on-surface font-medium">Batch Approval - MBBS</p>
+<p class="text-xs text-on-surface-variant">42 candidates authorized</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 font-body-sm text-on-surface">Prof. Adeyemi S.</td>
+<td class="px-8 py-5 font-body-sm text-on-surface">Medicine &amp; Surgery</td>
+<td class="px-8 py-5 font-body-sm text-on-surface-variant">Today, 09:42 AM</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-tertiary-container/20 text-tertiary rounded-full text-[10px] font-bold uppercase">Success</span>
+</td>
+</tr>
+<!-- Log Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">update</span>
+<div>
+<p class="font-body-md text-on-surface font-medium">Quota Update</p>
+<p class="text-xs text-on-surface-variant">Pharmacy capacity +50</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 font-body-sm text-on-surface">Admin System</td>
+<td class="px-8 py-5 font-body-sm text-on-surface">Pharmaceutical Sc.</td>
+<td class="px-8 py-5 font-body-sm text-on-surface-variant">Yesterday, 04:15 PM</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-primary-container/20 text-primary rounded-full text-[10px] font-bold uppercase">Modified</span>
+</td>
+</tr>
+<!-- Log Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">person_search</span>
+<div>
+<p class="font-body-md text-on-surface font-medium">Audit Review</p>
+<p class="text-xs text-on-surface-variant">Credential verification sweep</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 font-body-sm text-on-surface">Registrar Office</td>
+<td class="px-8 py-5 font-body-sm text-on-surface">General Admissions</td>
+<td class="px-8 py-5 font-body-sm text-on-surface-variant">Yesterday, 11:30 AM</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full text-[10px] font-bold uppercase">Completed</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Shared Component: Footer -->
+<footer class="w-full py-stack-md mt-auto bg-surface-container-low border-t border-outline-variant">
+<div class="flex justify-between items-center px-margin-desktop w-full">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    © 2024 Health Science Institution Admissions. All Rights Reserved.
+                </p>
+<div class="flex gap-gutter">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface underline transition-all" href="#">Compliance</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface underline transition-all" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface underline transition-all" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</main>
+<script>
+        // Simple interactive effect for numbers
+        function animateNumbers() {
+            const stats = document.querySelectorAll('.font-headline-lg');
+            stats.forEach(stat => {
+                const finalValue = stat.innerText.replace(/,/g, '');
+                if(isNaN(finalValue)) return;
+                
+                let startValue = 0;
+                const duration = 1500;
+                const step = (finalValue / duration) * 10;
+                
+                const counter = setInterval(() => {
+                    startValue += step;
+                    if (startValue >= finalValue) {
+                        stat.innerText = Number(finalValue).toLocaleString();
+                        clearInterval(counter);
+                    } else {
+                        stat.innerText = Math.floor(startValue).toLocaleString();
+                    }
+                }, 10);
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', animateNumbers);
+    </script>
+    <script src="../demo_coordinator.js"></script>
+</body></html>

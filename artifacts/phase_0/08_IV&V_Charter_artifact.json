@@ -1,0 +1,210 @@
+{
+  "artifact_id": 8,
+  "artifact_title": "IV&V Charter",
+  "standard": "IEEE 1012-2016",
+  "document_version": "1.0",
+  "project": "Remington Admissions Portal",
+  "organization": "Remington College of Health Science and Technology",
+  "release_date": "2026-09-01",
+  "1_scope": {
+    "1_1_identification": "Independent Verification and Validation (IV&V) Charter v1.0 \u2014 Remington Admissions Portal | Remington College of Health Science and Technology | Release Date: 2026-09-01.",
+    "1_2_document_overview": "This Charter defines the scope, authority, independence requirements, activities, and deliverables of the IV&V team. It ensures the portal satisfies its specified requirements (Verification) and meets stakeholder goals (Validation). Audience: School Board Chairman, Head of ICT, IV&V Lead, and development team.",
+    "1_3_system_overview": "The Remington Admissions Portal is classified as Criticality Level II (High Integrity) per IEEE 1012, given its regulatory compliance needs (NDPR, NUC) and payment integration. Independent assessment is required to guarantee that security gates and financial ledgers operate correctly."
+  },
+  "2_referenced_documents": [
+    "IEEE 1012-2016 \u2014 Standard for System, Software, and Hardware Verification and Validation",
+    "ISO 15288 \u00a76.4.7 \u2014 Verification Process",
+    "ISO 15288 \u00a76.4.8 \u2014 Validation Process",
+    "Upstream SEMP (Doc 01)",
+    "Upstream QAP (Doc 05)",
+    "Upstream Acceptance Test Spec (Doc 14)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, Remington College has no independent testing process. Software validation is performed by the developers themselves, which lacks the objectivity required for high-risk admissions software.",
+    "3_2_operational_policies_and_constraints": "Constraints: Budget envelope of \u20a66,000,000 NGN. The IV&V team must be organizationally separate from the active development team. Independent reviews must fit within the V-Model timeline.",
+    "3_3_description_of_current_system_or_situation": "The current state does not separate quality assurance from independent verification, resulting in developer self-validation and high regression rates.",
+    "3_4_modes_of_operation_for_current_system": "Verification is limited to informal developer review prior to manual production releases.",
+    "3_5_operational_environment": "No isolated IV&V environment or formal test evidence repository exists.",
+    "3_6_support_environment": "No separate IV&V tooling or independent defect tracker is available.",
+    "3_7_deficiencies_and_limitations": "Lack of testing independence, missing verification of security constraints, no formal phase gate validation reports, and zero evidence auditing."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Independent V&V is necessary to prevent insider fraud and ensure payment gateways are secure. Enforcing organizational separation guarantees that verification reports are objective and comply with IEEE 1012.",
+    "4_2_description_of_desired_changes": "Establish a dedicated IV&V role reporting directly to the School Board Chairman. Setup an isolated staging environment. Create formal IV&V phase gate reports. Define finding severity classes.",
+    "4_3_priorities_among_changes": "Essential: IV&V independence declaration, staging environment setup, phase gate audits, and critical finding escalation paths. Desirable: automated test result import. Optional: external V&V audit.",
+    "4_4_changes_considered_but_not_included": "Hiring an external IV&V consulting firm was considered but rejected because it would exceed the \u20a66,000,000 NGN budget. An internal IV&V team with separate reporting lines is designated.",
+    "4_5_assumptions_and_constraints": "The IV&V Lead has direct reporting lines to the School Board Chairman (bypassing the Head of ICT). IV&V has the authority to halt phase gate progression if Critical findings are unresolved."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: Provide an objective assessment of software correctness and fitness. Objective: 100% resolution of Critical and Major IV&V findings before production launch.",
+    "5_2_operational_policies_and_constraints": "All IV&V findings must be logged. Finding classes: Critical (blocks phase gate), Major (must be resolved before next phase), Minor (cosmetic/informational).",
+    "5_3_description_of_the_proposed_system": "The IV&V system includes: (1) independent test plan execution, (2) security and payment audit verification, (3) database integrity checks. Activities are aligned with the V-Model: Doc 38 (Unit/Component V&V), Doc 16 (Integration V&V), Doc 14 (Acceptance V&V).",
+    "5_4_operational_environment": "Staging environment isolated from development and production. Read-only access to source code and database configurations. Full access to test evidence.",
+    "5_5_support_environment": "The IV&V Lead oversees all audits. Issues are logged in a dedicated tracking board. IV&V reports are submitted to the CCB at each phase gate review.",
+    "5_6_modes_of_operation": "Concurrent Review: auditing design files and requirements. Independent Testing: executing tests in the staging environment. Gate Sign-off: formal report compilation.",
+    "5_7_operational_features": "Key features: independent reporting line, isolated staging test runner, finding severity classification, gate veto authority, and audited trace reports."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Phase Gate IV&V Sign-Off \u2014 System Integration Test Completion",
+      "6_x_1_scenarios_scenario_details": "The development team completes the Integration phase and submits test evidence. The IV&V team must verify these results independently and check for security vulnerabilities.",
+      "6_x_2_interactions": "Dev team submits results \u2192 IV&V logs receipt \u2192 IV&V re-runs selected tests in staging \u2192 Critical finding raised (payment webhook lacks HMAC check) \u2192 Gate halted \u2192 Dev team patches \u2192 IV&V validates \u2192 Gate approved.",
+      "6_x_3_capabilities": "IV&V must independently re-run >= 20% of all integration test cases. Critical findings must block gate progression until resolved and re-verified.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "IV&V Lead conducting systematic evidence review, maintaining methodical objectivity."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "Independent validation provides objective assurance that the software meets security requirements before proceeding."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "IV&V Lead receives the integration test evidence package from the development team.",
+          "system_response": "Logs receipt in the tracking database and schedules the verification run.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "User",
+          "action": "IV&V team executes independent testing of the registration and payment APIs in the staging environment.",
+          "system_response": "Test logs are recorded with separate audit tags.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "User",
+          "action": "IV&V Lead compiles the verification report: 0 Critical, 1 Minor findings, and recommends approval.",
+          "system_response": "Submits report to the CCB review dashboard.",
+          "emotion_at_step": "relieved"
+        },
+        {
+          "step_number": 4,
+          "actor": "User",
+          "action": "CCB approves the phase gate transition based on the green IV&V report.",
+          "system_response": "Phase gate status set to APPROVED, unblocking downstream development.",
+          "emotion_at_step": "confident"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "system_fault",
+          "trigger_description": "A payment validation test fails during the independent execution in staging.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "User",
+              "action": "IV&V Lead raises a Critical finding and formally halts the phase gate.",
+              "system_response": "Phase status changed to HALTED. Notification sent to developer and CCB.",
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "User",
+              "action": "Developer resolves the database configuration error and notifies IV&V.",
+              "system_response": "Updated version deployed to the staging environment.",
+              "emotion_at_step": "focused"
+            },
+            {
+              "step_number": 3,
+              "actor": "User",
+              "action": "IV&V team re-runs the test, confirms success, and resolves the Critical finding.",
+              "system_response": "Finding marked RESOLVED and gate status set to PENDING.",
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "Rejoins at Step 3",
+          "emotion_impact": "frustrated \u2192 reassured by structured finding resolution and staging environment verification"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Every V-Model level requires formal IV&V review and sign-off. Test evidence must be archived for all releases. Staging deploys must be isolated.",
+    "7_2_organizational_impacts": "The IV&V Lead reports directly to the School Board Chairman. The development team is obliged to provide design, requirements, and test logs.",
+    "7_3_impacts_during_development": "Schedules must include buffer periods for independent IV&V reviews. Development builds must be stable before submission to IV&V."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Enforces strict organizational checks to prevent internal academic and financial fraud. Protects the institution from regulatory compliance failures.",
+    "8_2_summary_of_disadvantages_and_limitations": "Slightly increases phase gate duration. Internal IV&V resource constraints can cause planning bottlenecks.",
+    "8_3_alternatives_and_trade_offs_considered": "External auditing was rejected to stay within the \u20a66,000,000 NGN budget. The selected internal-but-independent reporting model provides adequate security assurance at no additional cost."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "IV&V",
+        "definition": "Independent Verification and Validation"
+      },
+      {
+        "acronym": "CCB",
+        "definition": "Change Control Board"
+      },
+      {
+        "acronym": "IEEE",
+        "definition": "Institute of Electrical and Electronics Engineers"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Verification",
+        "definition": "Confirming the software meets specified requirements at each phase ('built it right')."
+      },
+      {
+        "term": "Validation",
+        "definition": "Confirming the software meets user needs and operational goals ('built the right thing')."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Monitor IV&V review efficiency.",
+        "metric_to_track": "Average turn-around time for IV&V phase gate reviews."
+      },
+      {
+        "objective": "Track finding resolution rates.",
+        "metric_to_track": "Percentage of IV&V findings resolved within defined target times."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 0,
+      "peak_traffic_hours_description": "N/A \u2014 internal IV&V charter.",
+      "peak_traffic_percentage_of_daily": 0,
+      "average_session_duration_minutes": 0,
+      "average_requests_per_user_per_minute": 0
+    }
+  },
+  "items": [
+    {
+      "id": "IVV-001",
+      "parent_id": null,
+      "title": "IV&V Independence Declaration",
+      "description": "Establish a signed declaration confirming the organizational separation of the IV&V Lead from the development reporting chain, reporting directly to the School Board Chairman.",
+      "rationale": "IEEE 1012-2016 \u00a75.2 requires that IV&V functions maintain organizational independence to prevent conflicts of interest.",
+      "validation": {
+        "test_case": "Inspect the project org chart and verify the reporting line of the IV&V Lead.",
+        "expected_result": "IV&V Lead reports directly to the School Board Chairman, separate from the Head of ICT."
+      }
+    },
+    {
+      "id": "IVV-002",
+      "parent_id": "QAP-001",
+      "title": "V-Model Verification Schedule",
+      "description": "Align IV&V milestones with V-Model phases: Doc 38 (Unit/Component Verification), Doc 16 (Integration Verification), Doc 14 (Acceptance Validation).",
+      "rationale": "IEEE 1012 requires V&V tasks to be defined for each lifecycle phase.",
+      "validation": {
+        "test_case": "Verify that IV&V reviews are scheduled in the project plan at each of the 3 verification levels.",
+        "expected_result": "Reviews are scheduled and completed before gates are passed."
+      }
+    }
+  ]
+}

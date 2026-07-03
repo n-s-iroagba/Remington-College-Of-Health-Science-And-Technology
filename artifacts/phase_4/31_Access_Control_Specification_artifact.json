@@ -1,0 +1,314 @@
+{
+  "artifact_id": 31,
+  "artifact_title": "Access Control Specification",
+  "standard": "ISO/IEC 27001:2022 Annex A 5.15\u20135.18 | RBAC (NIST SP 800-162)",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-31, Title: Access Control Specification Specification, Version 1.0",
+    "1_2_document_overview": "This document formally defines the engineering specifications, design parameters, and verification baseline for Access Control Specification in the Remington College Admissions Portal. It ensures full alignment with school board requirements and regulatory standards.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, document management via Cloudinary, and application payments via Paystack. The system is designed as a modular monolith operated by a two-person ICT team with a total budget of 6,000,000 NGN."
+  },
+  "2_referenced_documents": [
+    "ISO/IEC 27001:2022 Annex A 5.15\u20135.18 \u2014 Access Control",
+    "NIST SP 800-162 \u2014 Guide to Attribute Based Access Control",
+    "Upstream ISMS (Doc 02)",
+    "Upstream Security Design (Doc 13)",
+    "Upstream SRS (Doc 12)",
+    "Upstream ADR-17 (Identity & Access)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "3_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "3_3_description_of_current_system_or_situation": "The current situation relies on paper-based application filing and manual bank transfers with no digital verification, logging, or systematic tracking of Access Control Specification concerns.",
+    "3_4_modes_of_operation_for_current_system": "The system operates under three main modes: Normal Mode (all components active), Degraded Mode (graceful degradation if non-critical integrations like email fall back), and Maintenance Mode.",
+    "3_5_operational_environment": "Target deployment is a containerized Docker environment running on a single Linux VPS (Ubuntu 22.04 LTS) fronted by Nginx acting as a reverse proxy for TLS termination.",
+    "3_6_support_environment": "Supported by the Remington College ICT department. Daily database backups, automatic error notifier emails, and structured logging ensure low-overhead operations.",
+    "3_7_deficiencies_and_limitations": "No RBAC, no least privilege, no access review cadence, no resource-level permissions, privilege escalation risk."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Current flat access model violates ISO 27001 Annex A 5.15 and creates insider threat and data exposure risk. RBAC enforces least privilege across all resources.",
+    "4_2_description_of_desired_changes": "Introduce: formal RBAC model with defined roles, permissions per resource, API-layer authorization middleware, role assignment workflow, quarterly access reviews.",
+    "4_3_priorities_among_changes": "Essential: role definitions, permission matrix, API enforcement. Desirable: UI permission-based rendering. Optional: attribute-based access control (ABAC).",
+    "4_4_changes_considered_but_not_included": "Full ABAC model (deferred: complexity for current scale). ACL-based access (rejected: does not scale to enterprise). No access control (rejected: unacceptable security risk).",
+    "4_5_assumptions_and_constraints": "Roles are mutually exclusive by default unless explicitly combined. Permissions must be checked at the API layer \u2014 UI permission hiding is supplementary only."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: enforce least privilege access to all system resources, ensuring each user can only perform actions their role explicitly permits.",
+    "5_2_operational_policies_and_constraints": "All API endpoints require role-based authorization check. No user may self-assign roles. Role elevation requires admin approval. All permission checks logged.",
+    "5_3_description_of_the_proposed_system": "RBAC model: Roles \u2192 Permissions \u2192 Resources. Authorization middleware enforces permissions on every API request. Permission matrix defines what each role can do on each resource.",
+    "5_4_operational_environment": "Authorization enforced in API gateway or service-level middleware. Role assignments stored in database. JWT claims carry role information. All enforcement server-side.",
+    "5_5_support_environment": "Role assignment workflow: admin-only. Access review: quarterly automated report of all role assignments. Access revocation: immediate on role change or termination.",
+    "5_6_modes_of_operation": "Normal: RBAC enforced on all requests. Emergency: break-glass access for designated admins (all actions logged). Maintenance: reduced access for maintenance operations.",
+    "5_7_operational_features": "Key features: role hierarchy, permission matrix, resource-level granularity, JWT role claims, API middleware enforcement, access review reports, break-glass audit trail."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Authorization Enforcement \u2014 Unauthorized Resource Access Attempt",
+      "6_x_1_scenarios_scenario_details": "A user with VIEWER role attempts to access an endpoint that requires EDITOR role. The RBAC middleware blocks the request and logs the attempt.",
+      "6_x_2_interactions": "User sends API request \u2192 JWT decoded \u2192 Role extracted \u2192 Authorization middleware checks permission \u2192 VIEWER lacks required permission \u2192 HTTP 403 returned \u2192 Attempt logged.",
+      "6_x_3_capabilities": "Authorization check must add \u22642ms to API response time. Denial must return HTTP 403 with no information disclosure about available permissions.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "User attempting to access a resource \u2014 may be unaware of their role restrictions."
+      },
+      "target_emotion": {
+        "emotional_state": "calm",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 5,
+          "rationale": "A clear, non-alarming 403 response with a helpful message ('You do not have permission to perform this action') minimizes user frustration."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Sends authenticated API request to a resource requiring EDITOR permission.",
+          "system_response": "JWT validated by auth middleware.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Authorization middleware extracts role (VIEWER) from JWT claims and checks permission matrix.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Permission denied. Returns HTTP 403 Forbidden.",
+          "system_response": "Detailed design specifications and operational constraints for Access Control Specification to guarantee a secure, reliable, and compliant admissions portal.",
+          "emotion_at_step": "frustrated"
+        },
+        {
+          "step_number": 4,
+          "actor": "System",
+          "action": "Access attempt logged in audit trail with user ID, role, resource, timestamp.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "user_choice",
+          "trigger_description": "User requests role elevation from their manager.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "User",
+              "action": "User submits role elevation request through the defined workflow.",
+              "system_response": "Role elevation request routed to admin for approval.",
+              "emotion_at_step": "neutral"
+            },
+            {
+              "step_number": 2,
+              "actor": "User",
+              "action": "Admin approves. User's role updated. Access granted on next request.",
+              "system_response": "Role assignment updated. JWT refresh triggers new role claims.",
+              "emotion_at_step": "relieved"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated \u2192 relieved through structured role elevation workflow"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "All API endpoints require authorization annotation. Role assignment becomes a managed operational process. Quarterly access reviews added to operational calendar.",
+    "7_2_organizational_impacts": "Admin role designated with role assignment authority. Access review process requires designated reviewer. Break-glass procedure defined for emergencies.",
+    "7_3_impacts_during_development": "Authorization middleware must be implemented before feature APIs. Permission matrix must be defined before UI development. All new endpoints require explicit permission annotation."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Least privilege enforcement reduces insider threat. Audit trail supports compliance reporting. Quarterly reviews prevent permission accumulation.",
+    "8_2_summary_of_disadvantages_and_limitations": "RBAC adds authorization overhead to every request. Role management requires admin involvement. Overly granular roles create management complexity.",
+    "8_3_alternatives_and_trade_offs_considered": "ABAC: deferred to future phase when attribute-based rules required. ACL: rejected, does not scale. No access control: rejected, unacceptable risk."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "RBAC",
+        "definition": "Role-Based Access Control"
+      },
+      {
+        "acronym": "ABAC",
+        "definition": "Attribute-Based Access Control"
+      },
+      {
+        "acronym": "ACL",
+        "definition": "Access Control List"
+      },
+      {
+        "acronym": "JWT",
+        "definition": "JSON Web Token"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Role",
+        "definition": "A named collection of permissions assigned to a user or group, defining what actions they may perform on which resources."
+      },
+      {
+        "term": "Permission",
+        "definition": "An explicit authorization to perform a specific action on a specific resource type."
+      },
+      {
+        "term": "Break-Glass Access",
+        "definition": "Emergency elevated access granted to designated personnel for incident response, with all actions logged for post-incident review."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track authorization denial rate to detect misconfigured roles or potential attack attempts.",
+        "metric_to_track": "HTTP 403 responses per hour per endpoint. Spike >10x baseline triggers alert."
+      },
+      {
+        "objective": "Monitor privilege accumulation through access review reports.",
+        "metric_to_track": "Number of users with more than one elevated role at each quarterly review."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Derived from ConOps (Doc 09) scale parameters.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "rbac_model": {
+    "roles": [
+      {
+        "role_id": "ROLE-001",
+        "role_name": "SUPER_ADMIN",
+        "description": "Full system access including user management, role assignment, and system configuration.",
+        "inherits_from": null
+      },
+      {
+        "role_id": "ROLE-002",
+        "role_name": "ADMIN",
+        "description": "Administrative access to manage content and users within their organizational unit.",
+        "inherits_from": "ROLE-003"
+      },
+      {
+        "role_id": "ROLE-003",
+        "role_name": "EDITOR",
+        "description": "Can create, read, update resources within their scope. Cannot delete or manage roles.",
+        "inherits_from": "ROLE-004"
+      },
+      {
+        "role_id": "ROLE-004",
+        "role_name": "VIEWER",
+        "description": "Read-only access to permitted resources.",
+        "inherits_from": null
+      }
+    ],
+    "permission_matrix": [
+      {
+        "resource": "RESOURCE_NAME",
+        "actions": {
+          "CREATE": [
+            "SUPER_ADMIN",
+            "ADMIN",
+            "EDITOR"
+          ],
+          "READ": [
+            "SUPER_ADMIN",
+            "ADMIN",
+            "EDITOR",
+            "VIEWER"
+          ],
+          "UPDATE": [
+            "SUPER_ADMIN",
+            "ADMIN",
+            "EDITOR"
+          ],
+          "DELETE": [
+            "SUPER_ADMIN",
+            "ADMIN"
+          ],
+          "MANAGE_ROLES": [
+            "SUPER_ADMIN"
+          ]
+        }
+      },
+      {
+        "resource": "USER_PROFILE",
+        "actions": {
+          "CREATE": [
+            "SUPER_ADMIN",
+            "SYSTEM_ADMIN"
+          ],
+          "READ": [
+            "SUPER_ADMIN",
+            "SYSTEM_ADMIN"
+          ],
+          "UPDATE": [
+            "SUPER_ADMIN",
+            "SYSTEM_ADMIN"
+          ],
+          "DELETE": [
+            "SUPER_ADMIN"
+          ],
+          "DISABLE": [
+            "SUPER_ADMIN",
+            "SYSTEM_ADMIN"
+          ],
+          "MANAGE_ROLES": [
+            "SUPER_ADMIN",
+            "SYSTEM_ADMIN"
+          ]
+        }
+      },
+      {
+        "resource": "PAYMENT_RECEIPT",
+        "actions": {
+          "CREATE": [
+            "SUPER_ADMIN",
+            "ADMIN",
+            "EDITOR"
+          ],
+          "READ": [
+            "SUPER_ADMIN",
+            "ADMIN",
+            "EDITOR",
+            "VIEWER"
+          ],
+          "UPDATE": [
+            "SUPER_ADMIN",
+            "ADMIN"
+          ],
+          "DELETE": [
+            "SUPER_ADMIN"
+          ]
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "SYS-31-001",
+      "parent_id": "ADR-17-001",
+      "title": "Formal System Requirement for Access Control Specification",
+      "description": "The system SHALL implement the defined design specifications and interfaces for Access Control Specification to guarantee a secure, reliable, and compliant portal.",
+      "rationale": "Adhering to ISO 15288 requires documenting Access Control Specification decisions and verifying compliance against requirements.",
+      "madm_scores": {
+        "G-REQ": 5.0,
+        "G-SEC": 5.0,
+        "G-REL": 5.0,
+        "G-MOD": 5.0,
+        "G-SCA": 5.0,
+        "G-UIX": 5.0
+      },
+      "validation": {
+        "test_case": "Verify Access Control Specification implementation runs without errors in the target VPS environment.",
+        "expected_result": "Component initializes, processes inputs, and meets the defined requirements for Access Control Specification."
+      }
+    }
+  ]
+}

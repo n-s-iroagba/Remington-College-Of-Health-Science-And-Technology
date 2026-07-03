@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Remington College - Head of Admissions Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "background": "#0b1326",
+                "secondary-fixed-dim": "#b9c7e0",
+                "on-surface-variant": "#d8c1c2",
+                "surface-container-low": "#131b2e",
+                "error-container": "#93000a",
+                "tertiary-container": "#04502a",
+                "outline": "#a18c8c",
+                "on-tertiary": "#00391c",
+                "surface-container-lowest": "#060e20",
+                "on-surface": "#dae2fd",
+                "on-primary-fixed-variant": "#753139",
+                "primary-container": "#722f37",
+                "primary": "#ffb2b8",
+                "on-secondary-container": "#abb9d2",
+                "inverse-on-surface": "#283044",
+                "surface-elevated": "#1e293b",
+                "outline-variant": "#534343",
+                "surface-container": "#171f33",
+                "secondary": "#b9c7e0",
+                "secondary-container": "#3c4a5e",
+                "tertiary-fixed": "#adf2be",
+                "primary-fixed": "#ffdadb",
+                "on-error": "#690005",
+                "surface-tint": "#ffb2b8",
+                "on-background": "#dae2fd",
+                "error": "#ffb4ab",
+                "inverse-surface": "#dae2fd",
+                "inverse-primary": "#92484f",
+                "text-primary": "#ffffff",
+                "on-tertiary-fixed": "#00210e",
+                "on-tertiary-fixed-variant": "#07522c",
+                "on-secondary": "#233144",
+                "on-primary-fixed": "#3c0610",
+                "surface-variant": "#2d3449",
+                "secondary-fixed": "#d5e3fd",
+                "on-secondary-fixed": "#0d1c2f",
+                "surface-dim": "#0b1326",
+                "tertiary-fixed-dim": "#92d6a4",
+                "text-secondary": "#94a3b8",
+                "surface-bright": "#31394d",
+                "accent-light": "#8B3A42",
+                "on-error-container": "#ffdad6",
+                "surface-container-highest": "#2d3449",
+                "surface-container-high": "#222a3d",
+                "surface": "#0b1326",
+                "primary-fixed-dim": "#ffb2b8",
+                "on-tertiary-container": "#7ec191",
+                "on-primary-container": "#f499a0",
+                "tertiary": "#92d6a4",
+                "on-secondary-fixed-variant": "#3a485c",
+                "on-primary": "#581b24",
+                "accent-dark": "#5C252C"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "stack-md": "16px",
+                "margin-desktop": "48px",
+                "container-max": "1440px",
+                "stack-sm": "8px",
+                "margin-mobile": "16px",
+                "sidebar-width": "280px",
+                "stack-lg": "32px",
+                "sidebar-collapsed": "80px"
+            },
+            "fontFamily": {
+                "headline-sm": ["Outfit"],
+                "headline-lg": ["Outfit"],
+                "headline-md": ["Outfit"],
+                "body-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "display-lg": ["Outfit"],
+                "body-md": ["Inter"],
+                "body-sm": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #131b2e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #534343;
+            border-radius: 2px;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid #334155;
+        }
+        .wine-glow {
+            box-shadow: 0 0 15px rgba(114, 47, 55, 0.2);
+        }
+        .nav-item-active {
+            border-left: 4px solid #722f37;
+            background: linear-gradient(90deg, rgba(114, 47, 55, 0.1) 0%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="font-body-md overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="fixed left-0 top-0 h-full w-sidebar-width bg-surface-container border-r border-outline-variant flex flex-col z-50">
+        <div class="p-gutter flex flex-col gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded-lg border-t border-white/10">
+                    <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+                </div>
+                <div>
+                    <h1 class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">Admissions Board</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-secondary-fixed-dim opacity-70">Head of Admissions</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 mt-6 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 nav-item-active text-primary transition-all" href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                <span class="font-label-md text-label-md font-bold">Admissions Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 text-secondary-fixed-dim px-4 py-3 hover:bg-surface-container-high transition-colors group" href="../admin_review/admin_review.html">
+                <span class="material-symbols-outlined group-hover:text-primary">description</span>
+                <span class="font-label-md text-label-md">Document Review</span>
+            </a>
+            <a class="flex items-center gap-3 text-secondary-fixed-dim px-4 py-3 hover:bg-surface-container-high transition-colors group" href="../score_entry_approval/score_entry_approval.html">
+                <span class="material-symbols-outlined group-hover:text-primary">edit_note</span>
+                <span class="font-label-md text-label-md">Scores Board</span>
+            </a>
+            <a class="flex items-center gap-3 text-secondary-fixed-dim px-4 py-3 hover:bg-surface-container-high transition-colors group" href="../board_dashboard/board_dashboard.html">
+                <span class="material-symbols-outlined group-hover:text-primary">analytics</span>
+                <span class="font-label-md text-label-md">Chairman Panel</span>
+            </a>
+        </nav>
+        <div class="p-gutter border-t border-outline-variant">
+            <div class="space-y-1">
+                <a class="flex items-center gap-3 text-secondary-fixed-dim px-4 py-2 text-body-sm hover:text-error transition-colors" href="../login_page/login_page.html">
+                    <span class="material-symbols-outlined text-[20px]">logout</span>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-sidebar-width min-h-screen flex flex-col bg-background relative overflow-hidden">
+        <div class="absolute -top-[20%] -right-[10%] w-[600px] h-[600px] bg-primary-container/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <!-- Top App Bar -->
+        <header class="h-20 w-full border-b border-outline-variant bg-background/50 backdrop-blur-md flex items-center justify-between px-gutter sticky top-0 z-40">
+            <div>
+                <h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Head of Admissions Workspace</h2>
+                <p class="font-body-sm text-body-sm text-secondary-fixed-dim">Configure Application Cycles, Exam Venues, and Approve Admission Candidacies</p>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-3 pl-2">
+                    <div class="text-right">
+                        <p class="text-body-sm font-semibold text-white">Dr. Sarah Vance</p>
+                        <p class="text-[10px] text-secondary-fixed-dim uppercase tracking-tighter">Head of Admissions</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg overflow-hidden border border-outline-variant">
+                        <span class="material-symbols-outlined text-4xl text-primary">account_circle</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Sub-Navigation -->
+        <nav class="px-gutter border-b border-outline-variant bg-surface-container-lowest/30 flex justify-between items-center">
+            <div class="flex gap-8" id="admissions-tabs">
+                <button class="py-4 border-b-2 border-primary text-primary font-label-md text-label-md flex items-center gap-2 tab-btn" data-target="windows-tab">
+                    <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    Application Windows
+                </button>
+                <button class="py-4 border-b-2 border-transparent text-secondary-fixed-dim hover:text-on-surface font-label-md text-label-md flex items-center gap-2 tab-btn transition-all" data-target="venues-tab">
+                    <span class="material-symbols-outlined text-[18px]">location_on</span>
+                    Exam Venues
+                </button>
+                <button class="py-4 border-b-2 border-transparent text-secondary-fixed-dim hover:text-on-surface font-label-md text-label-md flex items-center gap-2 tab-btn transition-all animate-pulse" data-target="approval-tab">
+                    <span class="material-symbols-outlined text-[18px]">gavel</span>
+                    Admission Decisions
+                    <span id="recs-badge" class="bg-primary text-background text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-1 hidden">0</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Tab Content -->
+        <div class="flex-1 p-gutter overflow-y-auto custom-scrollbar h-[calc(100vh-140px)]">
+            
+            <!-- Tab 1: Application Windows -->
+            <section id="windows-tab" class="tab-content space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Config Card -->
+                    <div class="col-span-1 bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+                        <h3 class="font-headline-sm text-headline-sm text-white">Modify Cycle Settings</h3>
+                        
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-body-sm font-semibold text-secondary-fixed-dim">Current Academic Session</label>
+                            <input type="text" id="cycle-session" value="2026/2027" class="bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-body-sm text-white focus:border-primary-container focus:outline-none"/>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-body-sm font-semibold text-secondary-fixed-dim">Target Intake Capacity</label>
+                            <input type="number" id="cycle-capacity" value="250" class="bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-body-sm text-white focus:border-primary-container focus:outline-none"/>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-body-sm font-semibold text-secondary-fixed-dim">Admissions Window Close Date</label>
+                            <input type="date" id="cycle-deadline" value="2026-07-10" class="bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-body-sm text-white focus:border-primary-container focus:outline-none"/>
+                        </div>
+
+                        <div class="flex items-center justify-between py-2 border-t border-outline-variant mt-2">
+                            <div>
+                                <span class="text-body-md font-semibold text-white">Window Status</span>
+                                <p class="text-[11px] text-text-secondary">Toggle registration open/closed</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="window-status-toggle" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <button id="save-cycle-btn" class="w-full bg-primary-container hover:brightness-110 text-white font-label-md py-3 rounded border-t border-white/10 transition-all">
+                            Save Cycle Parameters
+                        </button>
+                    </div>
+
+                    <!-- Display Card -->
+                    <div class="col-span-2 bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-headline-sm text-headline-sm text-white">Active Cycle Statistics</h3>
+                                <span id="window-status-badge" class="bg-tertiary/20 text-tertiary text-xs px-2.5 py-1 rounded-full border border-tertiary/30 flex items-center gap-1.5 font-semibold">
+                                    <span class="w-2 h-2 rounded-full bg-tertiary"></span> Active (Accepting Applications)
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                                <div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/50">
+                                    <p class="text-[11px] text-text-secondary uppercase">Total Candidates Registered</p>
+                                    <h4 class="text-2xl font-bold text-white mt-1">1,249</h4>
+                                </div>
+                                <div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/50">
+                                    <p class="text-[11px] text-text-secondary uppercase">Completed Applications</p>
+                                    <h4 class="text-2xl font-bold text-primary mt-1" id="completed-apps-count">103</h4>
+                                </div>
+                                <div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/50">
+                                    <p class="text-[11px] text-text-secondary uppercase">Pending Document Review</p>
+                                    <h4 class="text-2xl font-bold text-secondary mt-1">14</h4>
+                                </div>
+                                <div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/50">
+                                    <p class="text-[11px] text-text-secondary uppercase">Target Admitted Limit</p>
+                                    <h4 class="text-2xl font-bold text-white mt-1" id="cycle-capacity-val">250</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 p-4 bg-surface-container-high/40 rounded-lg border border-outline-variant/20">
+                            <h4 class="text-body-sm font-semibold text-white mb-2 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[16px] text-primary">info</span>
+                                Admissions Board Notice
+                            </h4>
+                            <p class="text-body-sm text-text-secondary">
+                                All application window changes are fully audited. Closing the admissions window will immediately prevent candidates from completing bio-data and submitting checkouts. Active sessions must always keep HMAC verification keys online.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Exam Venues -->
+            <section id="venues-tab" class="tab-content space-y-6 hidden">
+                <div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-headline-sm text-headline-sm text-white">Examination Centers & Capacity</h3>
+                        <button id="add-venue-btn" class="bg-primary-container text-white px-4 py-2 rounded text-body-sm font-semibold hover:brightness-110 flex items-center gap-1.5 transition-all">
+                            <span class="material-symbols-outlined text-[18px]">add_circle</span> Add Exam Center
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-outline-variant text-secondary-fixed-dim text-body-sm">
+                                    <th class="py-3 px-4">Center ID</th>
+                                    <th class="py-3 px-4">Venue Name</th>
+                                    <th class="py-3 px-4">Total Capacity</th>
+                                    <th class="py-3 px-4">Assigned Candidates</th>
+                                    <th class="py-3 px-4">Utilisation Bar</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-body-sm text-white" id="venues-table-body">
+                                <tr class="border-b border-outline-variant/40 hover:bg-surface-container-high/30">
+                                    <td class="py-4 px-4 font-mono">REM-CTR-A1</td>
+                                    <td class="py-4 px-4 font-semibold">ICT Lab C, North Wing, Main Campus</td>
+                                    <td class="py-4 px-4">120</td>
+                                    <td class="py-4 px-4">112</td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-24 bg-surface-container-low h-2 rounded-full overflow-hidden">
+                                                <div class="bg-primary h-full" style="width: 93%;"></div>
+                                            </div>
+                                            <span class="text-xs text-primary font-semibold">93%</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4"><span class="bg-tertiary/20 text-tertiary text-xs px-2 py-0.5 rounded-full font-semibold border border-tertiary/30">Near Capacity</span></td>
+                                    <td class="py-4 px-4">
+                                        <button class="text-text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-outline-variant/40 hover:bg-surface-container-high/30">
+                                    <td class="py-4 px-4 font-mono">REM-CTR-B2</td>
+                                    <td class="py-4 px-4 font-semibold">College Auditorium, West Block</td>
+                                    <td class="py-4 px-4">400</td>
+                                    <td class="py-4 px-4">184</td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-24 bg-surface-container-low h-2 rounded-full overflow-hidden">
+                                                <div class="bg-tertiary h-full" style="width: 46%;"></div>
+                                            </div>
+                                            <span class="text-xs text-text-secondary">46%</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4"><span class="bg-secondary/20 text-secondary text-xs px-2 py-0.5 rounded-full font-semibold border border-secondary/30">Optimal</span></td>
+                                    <td class="py-4 px-4">
+                                        <button class="text-text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Admission Decisions -->
+            <section id="approval-tab" class="tab-content space-y-6 hidden">
+                <div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+                    <h3 class="font-headline-sm text-headline-sm text-white mb-2">Checker Workflow - Final Candidacy Approvals</h3>
+                    <p class="text-body-sm text-text-secondary mb-6">Below are applicants recommended for admission by Admissions Officers. Review qualifications, verify scores, and grant final board approval.</p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-outline-variant text-secondary-fixed-dim text-body-sm">
+                                    <th class="py-3 px-4">Candidate ID</th>
+                                    <th class="py-3 px-4">Full Name</th>
+                                    <th class="py-3 px-4">Program</th>
+                                    <th class="py-3 px-4">Exam Score</th>
+                                    <th class="py-3 px-4">Credential Check</th>
+                                    <th class="py-3 px-4">Decision Authority</th>
+                                    <th class="py-3 px-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-body-sm text-white" id="admissions-approval-table">
+                                <!-- Will be loaded from localStorage via demo_coordinator.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Reset tab buttons
+                    tabs.forEach(t => {
+                        t.classList.remove('border-primary', 'text-primary');
+                        t.classList.add('border-transparent', 'text-secondary-fixed-dim');
+                    });
+                    
+                    // Activate selected
+                    tab.classList.add('border-primary', 'text-primary');
+                    tab.classList.remove('border-transparent', 'text-secondary-fixed-dim');
+
+                    // Switch panels
+                    const target = tab.getAttribute('data-target');
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    document.getElementById(target).classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+    <script src="../demo_coordinator.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+{
+  "artifact_id": 2,
+  "artifact_title": "ISMS Governance Policy",
+  "standard": "ISO 27001:2022",
+  "document_version": "1.0",
+  "project": "Remington Admissions Portal",
+  "organization": "Remington College of Health Science and Technology",
+  "release_date": "2026-09-01",
+  "1_scope": {
+    "1_1_identification": "ISMS Governance Policy v1.0 \u2014 Remington Admissions Portal | Remington College of Health Science and Technology | Organizational Unit: ICT Platform & Admissions Operations. This policy covers all information assets processed by the Remington Admissions Portal, including applicant PII, payment transaction records, examination scores, and admission decisions.",
+    "1_2_document_overview": "This ISMS Governance Policy establishes the information security management framework for the Remington Admissions Portal. It defines security objectives, controls, roles, and obligations in accordance with ISO 27001:2022. Authority: Head of ICT (ISMS Owner). Audience: all staff (Admissions Officers, ICT Officers, System Admin), developers, and third-party integrators (Paystack, Cloudinary).",
+    "1_3_system_overview": "The Remington Admissions Portal processes sensitive applicant data (PII, financial transactions, academic records) and is subject to NDPR (data privacy), PCI-DSS (payment \u2014 delegated to Paystack), and NUC/NBTE institutional standards. Data classification levels: PUBLIC (published exam dates, programme info), INTERNAL (system logs, configuration), CONFIDENTIAL (applicant PII, scores, decisions), SECRET (payment transaction records, audit chain hashes)."
+  },
+  "2_referenced_documents": [
+    "ISO/IEC 27001:2022 \u2014 Information Security Management Systems",
+    "ISO/IEC 27002:2022 \u2014 Security Controls",
+    "NDPR \u2014 Nigeria Data Protection Regulation",
+    "PCI-DSS v4.0 (Paystack handles direct card scope; delegation confirmed)",
+    "Upstream SEMP (Doc 01)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "No formal ISMS exists at Remington College. Admission records are stored in unencrypted spreadsheets. Payment receipts are paper-based. No access control policy governs who can modify scores or admission decisions. No incident response procedure exists.",
+    "3_2_operational_policies_and_constraints": "NDPR compliance is legally mandatory for any organization processing Nigerian citizens' personal data. NBTE requires 7-year retention for admission and financial records. PCI-DSS scope is delegated to Paystack (no card data on our servers). School Board Chairman must approve any fee waiver or bulk admission decision.",
+    "3_3_description_of_current_system_or_situation": "Current security posture: no MFA, no encrypted storage, no RBAC, no audit trail, no incident response plan. Access to admission data is uncontrolled \u2014 any officer can modify scores without oversight.",
+    "3_4_modes_of_operation_for_current_system": "Normal: data accessed ad hoc. Incident: verbal escalation only. Recovery: no defined procedure.",
+    "3_5_operational_environment": "Threat landscape: external applicants (payment fraud, application manipulation), malicious insiders (Admission Officers tampering scores, ICT Officers manipulating database), automated bots (brute force login, application spam). Attack surface: public registration/login endpoints, Paystack webhook receiver, Cloudinary upload proxy, admin dashboard.",
+    "3_6_support_environment": "No security tooling. No penetration testing history. No vulnerability management process.",
+    "3_7_deficiencies_and_limitations": "No MFA enforcement, no RBAC, no audit logging, no data classification, no incident response plan, no encryption at rest, no Paystack webhook signature verification, no rate limiting on authentication endpoints."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Current deficiencies expose Remington College to: (1) Payment fraud \u2014 unverified webhook allows applicants to fabricate payment status. (2) Academic fraud \u2014 scores and admission decisions can be changed by any insider without audit trail. (3) NDPR violations \u2014 unencrypted PII storage risks regulatory fines. (4) Reputational damage \u2014 a single data breach or fraud incident would undermine institutional credibility.",
+    "4_2_description_of_desired_changes": "Introduce: (1) Paystack HMAC-SHA512 webhook verification (server-side only). (2) Maker-checker workflow for all score entries and admission decisions with immutable audit log. (3) RBAC with principle of least privilege across all 7 user roles. (4) Backend-proxied Cloudinary uploads with signed presets. (5) Rate limiting on authentication endpoints. (6) MFA (Email OTP) for all Tier 1 and Tier 2 admin roles. (7) AES-256 encryption at rest for PII fields. (8) Chained SHA-256 HMAC on sequential audit log entries.",
+    "4_3_priorities_among_changes": "Essential: Paystack webhook HMAC-SHA512, maker-checker audit chain, RBAC, Cloudinary signed uploads, rate limiting. Desirable: MFA for all admin tiers, automated dependency scanning. Optional: third-party penetration testing at launch.",
+    "4_4_changes_considered_but_not_included": "Hardware security keys (FIDO2/YubiKey) for admin roles: deferred \u2014 cost and operational complexity for a 2-person team. Full SIEM platform (e.g., Splunk): deferred \u2014 replaced by structured JSON audit logging to relational AuditLog table. On-premises file storage for certificates: rejected \u2014 Cloudinary signed uploads provide equivalent security with lower operational burden.",
+    "4_5_assumptions_and_constraints": "All payments processed exclusively through Paystack \u2014 no card data ever stored server-side. All certificate uploads proxied through backend to Cloudinary \u2014 no direct client-to-Cloudinary uploads. All admin actions logged with actor ID, timestamp, IP address, and before/after state. NDPR-compliant data deletion certificates required upon decommission."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "ISMS mission: protect the confidentiality, integrity, and availability of all Remington Admissions Portal information assets. Objectives: zero payment fraud incidents, zero unauthorized score modifications, NDPR-compliant data handling from day 1, immutable audit trail for all state-changing operations.",
+    "5_2_operational_policies_and_constraints": "All Tier 1 and Tier 2 staff must complete security awareness orientation before platform access. MFA (Email OTP) mandatory for Head of Admissions, Head of ICT, System Admin, School Board Chairman. Secrets (API keys, JWT secrets) must never be committed to version control \u2014 managed via environment variables and secrets manager. No production database access without System Admin authorization and logged session.",
+    "5_3_description_of_the_proposed_system": "Proposed ISMS controls: (1) RBAC enforced at API middleware and database level. (2) JWT Bearer tokens (15-min TTL) with HttpOnly refresh cookies (7-day TTL, rotation). (3) Paystack webhook HMAC-SHA512 verification with idempotency key enforcement. (4) Cloudinary backend-proxied uploads with signed presets and file validation (type, size, malware scan). (5) Immutable AuditLog table with SHA-256 HMAC chaining \u2014 no UPDATE or DELETE on audit records. (6) Rate limiting: 10 req/min on /auth/login, 5 req/min on /auth/register, 1 req/min on Paystack webhook endpoint. (7) PostgreSQL parameterized queries (no raw SQL). (8) TLS 1.3 minimum on all connections.",
+    "5_4_operational_environment": "Cloud VPS (closest to West Africa). Nginx reverse proxy with TLS termination. Docker Compose network isolation between client, server, and database containers. Database: PostgreSQL in dedicated container with no public port exposure.",
+    "5_5_support_environment": "ISMS maintained by Head of ICT (Security Officer). Monthly security audit. Weekly payment reconciliation (Head of ICT). Daily automated integrity checks on scores and admission status tables. Patch SLA: Critical security 4 hours, High 24 hours, Medium 1 week.",
+    "5_6_modes_of_operation": "Normal: automated rate limiting, HMAC webhook verification, and RBAC enforcement active. Incident: incident response plan activated (see ISMS-004). Recovery: database snapshot restore within 4-hour rollback window. Maintenance: System Admin with Head of ICT approval required for all production changes.",
+    "5_7_operational_features": "Key features: server-side Paystack HMAC-SHA512 webhook verification, maker-checker audit chain for scores and admissions, RBAC least-privilege enforcement, signed Cloudinary URLs (time-limited), idempotent payment processing, chained SHA-256 HMAC audit log, MFA for admin roles, parameterized database queries."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Paystack Webhook Signature Validation Failure \u2014 Spoofed Payment",
+      "6_x_1_scenarios_scenario_details": "An attacker attempts to spoof a Paystack webhook to bypass the application fee requirement. The ISMS HMAC-SHA512 verification detects the invalid signature and rejects the request.",
+      "6_x_2_interactions": "Attacker sends forged webhook with fake payment status \u2192 Server computes HMAC-SHA512 of payload using Paystack secret \u2192 Signature mismatch detected \u2192 Request rejected with HTTP 400 \u2192 Incident logged in AuditLog \u2192 System Admin alerted.",
+      "6_x_3_capabilities": "System must verify HMAC-SHA512 signature on every Paystack webhook within 100ms. Invalid signatures must be rejected before any payment status change occurs.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "System Admin on routine monitoring duty."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 7,
+          "rationale": "Automated HMAC verification should prevent fraud without any manual intervention, giving System Admin confidence in the platform's integrity."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System",
+          "action": "Receives POST to /webhooks/paystack from attacker.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Computes HMAC-SHA512 of raw request body using PAYSTACK_SECRET_KEY.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Compares computed signature against x-paystack-signature header \u2014 mismatch detected.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 4,
+          "actor": "System",
+          "action": "Rejects request with HTTP 400. Logs incident to AuditLog with timestamp, source IP, and signature mismatch detail.",
+          "system_response": "AuditLog entry created. Security alert dispatched to System Admin.",
+          "emotion_at_step": "reassured"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 4",
+          "path_id": "Step 4a",
+          "trigger_type": "system_fault",
+          "trigger_description": "AuditLog write fails due to transient database error.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Falls back to writing incident to application error log (structured JSON). Alert still dispatched via secondary channel.",
+              "system_response": null,
+              "emotion_at_step": "focused"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Retries AuditLog write on database recovery. Incident record reconciled.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "focused \u2192 reassured by fallback logging and reconciliation guarantee"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "All payment flows require server-side HMAC verification. Maker-checker enforces dual-approval on every score entry and admission decision. MFA adds an extra authentication step for admin roles. AuditLog table is append-only \u2014 no corrections to historical records.",
+    "7_2_organizational_impacts": "Head of ICT assumes ISMS Owner role. Security awareness orientation mandatory for all staff before platform access. Annual security review required. Monthly payment reconciliation responsibility assigned to Head of ICT.",
+    "7_3_impacts_during_development": "No hardcoded credentials permitted. Pre-commit hooks run secret scanning. All development environments use synthetic data \u2014 no production PII in dev/staging. Certificate uploads require backend proxy implementation (no direct client uploads)."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "HMAC-SHA512 webhook verification eliminates payment fraud vector. Maker-checker eliminates single-actor academic fraud. Immutable audit chain provides irrefutable evidence for institutional governance. NDPR compliance established from day 1, avoiding regulatory fines.",
+    "8_2_summary_of_disadvantages_and_limitations": "Cloudinary proxy adds a backend processing step to all certificate uploads (latency impact mitigated by async upload design). MFA adds friction for admin logins. AuditLog immutability means corrections require a compensating entry (not a delete/update).",
+    "8_3_alternatives_and_trade_offs_considered": "Client-side Paystack integration considered: rejected \u2014 no HMAC verification possible client-side, trivially bypassable. Direct Cloudinary uploads from client: rejected \u2014 unsigned uploads allow arbitrary asset injection. Storing card data locally: rejected absolutely \u2014 PCI-DSS prohibits this; Paystack delegation is mandatory."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "ISMS",
+        "definition": "Information Security Management System"
+      },
+      {
+        "acronym": "MFA",
+        "definition": "Multi-Factor Authentication"
+      },
+      {
+        "acronym": "HMAC",
+        "definition": "Hash-based Message Authentication Code"
+      },
+      {
+        "acronym": "RBAC",
+        "definition": "Role-Based Access Control"
+      },
+      {
+        "acronym": "NDPR",
+        "definition": "Nigeria Data Protection Regulation"
+      },
+      {
+        "acronym": "PCI-DSS",
+        "definition": "Payment Card Industry Data Security Standard"
+      },
+      {
+        "acronym": "PII",
+        "definition": "Personally Identifiable Information"
+      },
+      {
+        "acronym": "TLS",
+        "definition": "Transport Layer Security"
+      },
+      {
+        "acronym": "JWT",
+        "definition": "JSON Web Token"
+      },
+      {
+        "acronym": "OTP",
+        "definition": "One-Time Password"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Maker-Checker",
+        "definition": "A governance pattern requiring one actor to initiate a state change and a second, higher-authority actor to approve it before it takes effect."
+      },
+      {
+        "term": "Idempotent Payment Processing",
+        "definition": "Processing a payment request such that duplicate webhooks for the same transaction produce no additional state changes."
+      },
+      {
+        "term": "Chained Hash",
+        "definition": "Each AuditLog entry includes the SHA-256 HMAC of the previous entry's hash, creating a tamper-evident chain."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Monitor failed authentication attempts per endpoint as an early indicator of credential-stuffing attacks.",
+        "metric_to_track": "Failed authentication events per hour per endpoint (/auth/login, /auth/register)."
+      },
+      {
+        "objective": "Track webhook signature validation failures to detect payment spoofing attempts.",
+        "metric_to_track": "Paystack webhook HMAC validation failure count per 24-hour window."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 0,
+      "peak_traffic_hours_description": "N/A \u2014 governance policy document, not user-facing system.",
+      "peak_traffic_percentage_of_daily": 0,
+      "average_session_duration_minutes": 0,
+      "average_requests_per_user_per_minute": 0
+    }
+  },
+  "items": [
+    {
+      "id": "ISMS-001",
+      "parent_id": null,
+      "title": "Information Security Policy Statement",
+      "description": "The Remington College of Health Science and Technology commits to protecting the confidentiality, integrity, and availability of all information assets processed by the Remington Admissions Portal. This policy is signed by the School Board Chairman (Executive Sponsor) and reviewed annually. Scope: all data processed by the admissions platform, including applicant PII (NDPR Confidential), payment records (PCI-DSS Secret), examination scores, and admission decisions.",
+      "rationale": "ISO 27001 Clause 5.2 mandates a documented information security policy signed by top management. NDPR Article 2.2 requires organizations to implement data protection policies.",
+      "validation": {
+        "test_case": "Verify the policy document contains a management statement with scope, objectives, NDPR compliance commitment, and a defined review date.",
+        "expected_result": "Policy present, signed by School Board Chairman, scoped to Remington Admissions Portal, NDPR-aligned, review date within 12 months of issuance."
+      }
+    },
+    {
+      "id": "ISMS-002",
+      "parent_id": "SEMP-003",
+      "title": "Asset Inventory and Classification",
+      "description": "Complete inventory of all Remington Admissions Portal information assets: (1) Applicant PII database records \u2014 Confidential, Owner: Head of Admissions. (2) Payment transaction records \u2014 Secret, Owner: Head of ICT. (3) Examination score records \u2014 Confidential, Owner: Head of Admissions. (4) Cloudinary certificate documents \u2014 Confidential, Owner: System Admin. (5) AuditLog records \u2014 Secret (append-only), Owner: Head of ICT. (6) GitHub source code repository \u2014 Internal, Owner: Head of ICT. (7) API keys and secrets \u2014 Secret, Owner: System Admin.",
+      "rationale": "ISO 27001 Annex A 5.9 requires an inventory of information and associated assets with owners and classification.",
+      "validation": {
+        "test_case": "Verify all production assets are listed with owner, classification level, and retention policy.",
+        "expected_result": "Asset register complete. All 7 asset categories classified. Payment records: 7-year NBTE retention. PII: 7-year NBTE retention. Audit logs: 7-year NBTE retention."
+      }
+    },
+    {
+      "id": "ISMS-003",
+      "parent_id": "SEMP-003",
+      "title": "Access Control Policy",
+      "description": "Principle of least privilege enforced via RBAC across all 7 user roles. Permission matrix: Applicant (own data read/write only), Admission Officer (application review, score entry \u2014 no approval), Head of Admissions (score approval and publishing, admission decisions, exam scheduling), ICT Officer (system health read, error logs), Head of ICT (audit log read, payment reconciliation, system configuration \u2014 with CCB approval), System Admin (user account management, deployment, database operations \u2014 all logged), School Board Chairman (board dashboards, aggregate reports, fee waiver approval). Privileged access: System Admin and Head of ICT require logged sessions for all database and production access.",
+      "rationale": "ISO 27001 Annex A 5.15\u20135.18 mandate access control policies, privileged access management, and access review.",
+      "validation": {
+        "test_case": "Attempt to publish examination scores as an Admission Officer (without Head of Admissions approval).",
+        "expected_result": "System returns HTTP 403 Forbidden. Score remains in PENDING_APPROVAL state. Unauthorized attempt logged in AuditLog with actor ID, timestamp, and attempted action."
+      }
+    },
+    {
+      "id": "ISMS-004",
+      "parent_id": "SEMP-003",
+      "title": "Incident Response Plan",
+      "description": "6-phase incident response lifecycle for the Remington Admissions Portal: (1) Preparation: incident response team = Head of ICT + System Admin. Response channels: dedicated incident Slack channel + phone escalation. (2) Identification: automated alerts from AuditLog anomalies and rate-limiting triggers. (3) Containment: isolate affected container, revoke compromised tokens, disable affected accounts. (4) Eradication: patch vulnerability, rotate compromised secrets, restore from clean snapshot if DB tampered. (5) Recovery: restore service from verified snapshot within 4-hour RTO. Verify AuditLog chain integrity post-restore. (6) Lessons Learned: post-incident report within 48 hours, CCB briefing, SEMP update if process change required. P1 incidents (payment fraud, score manipulation, data breach) require School Board Chairman notification within 2 hours.",
+      "rationale": "ISO 27001 Annex A 5.26 requires a documented incident management process. NDPR Article 2.9 requires breach notification within 72 hours.",
+      "validation": {
+        "test_case": "Simulate a P1 security incident (unauthorized score modification detected by AuditLog anomaly alert) and verify the response sequence.",
+        "expected_result": "Alert generated within 5 minutes of anomaly. System Admin and Head of ICT notified. Affected session revoked. Post-incident report produced within 48 hours. School Board Chairman briefed within 2 hours."
+      }
+    }
+  ]
+}

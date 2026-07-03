@@ -1,0 +1,205 @@
+{
+  "artifact_id": 15,
+  "artifact_title": "ICD (Interface Control Document)",
+  "standard": "IEEE 1016-2009 \u00a76.6",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Remington Admissions Portal Interface Control Document (ICD), Version 1.0",
+    "1_2_document_overview": "This document formally defines all interface agreements, formats, and protocols for internal REST APIs and third-party integrations (Paystack, Cloudinary, SMTP).",
+    "1_3_system_overview": "Governs connection boundaries between Next.js UI, the API Gateway, and integrations required for student enrollment."
+  },
+  "2_referenced_documents": [
+    "IEEE 1016-2009 \u00a76.6",
+    "SRS (Doc 12)",
+    "Security Design (Doc 13)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "No digital interfaces exist in the current manual office processes.",
+    "3_2_operational_policies_and_constraints": "Enforce secure webhook validation via digital signatures.",
+    "3_3_description_of_current_system_or_situation": "Manual paper documents handoff across local offices.",
+    "3_4_modes_of_operation_for_current_system": "Manual inspection modes.",
+    "3_5_operational_environment": "Physical registry desktop environment.",
+    "3_6_support_environment": "Manual administrative support.",
+    "3_7_deficiencies_and_limitations": "Lack of standardized API endpoints, zero contract validation, and no integration telemetry."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Directly enables secure web payment and structured data transmission across microservices.",
+    "4_2_description_of_desired_changes": "Establish REST HTTP interfaces with JSON payload structure and digital security parameters.",
+    "4_3_priorities_among_changes": "Critical: Paystack webhook receiver interface. High: Client-Server JWT authentication gateway.",
+    "4_4_changes_considered_but_not_included": "Async Message Broker deferred to future scaling phases; synchronous REST suffices for initial load.",
+    "4_5_assumptions_and_constraints": "Assumes consistent availability of third-party API endpoints."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Define strict API interface bindings to guarantee message delivery and format consistency.",
+    "5_2_operational_policies_and_constraints": "All interface requests must include rate limit attributes and correlation identifiers.",
+    "5_3_description_of_the_proposed_system": "REST endpoint interfaces utilizing JSON schemas, circuit breakers, and standard error envelopes.",
+    "5_4_operational_environment": "Cloud hosting environment running containerized Node.js services.",
+    "5_5_support_environment": "API traffic tracking and SLA violation alerts on APM dashboard.",
+    "5_6_modes_of_operation": "Normal API handling, degraded response under load, maintenance downtime.",
+    "5_7_operational_features": "Header authorization check, payload schema verification, response logging."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Interface Contract Test \u2014 Service A Calls Service B API",
+      "6_x_1_scenarios_scenario_details": "Service A sends a request to Service B's documented API endpoint. The interface contract is verified by the contract test to ensure Service A and Service B agree on the data format.",
+      "6_x_2_interactions": "Service A sends HTTP POST to Service B /v1/resource -> Service B validates request against OpenAPI contract -> Processes request -> Returns response conforming to contract -> Service A validates response.",
+      "6_x_3_capabilities": "Service B must respond within the interface SLA (<=200ms for synchronous interfaces). Response schema must conform exactly to the OpenAPI contract.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "Developer integrating Service A with Service B, following the formal interface contract."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "The formal interface contract should make integration predictable and straightforward, giving the developer full confidence in the integration."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System",
+          "action": "Service A constructs request per OpenAPI contract: correct endpoint, headers, and body schema.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Service B validates incoming request against OpenAPI schema before processing.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Service B returns response within SLA, conforming to documented response schema.",
+          "system_response": null,
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 1",
+          "path_id": "Step 1a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Service B is unavailable due to deployment or outage.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Service A circuit breaker opens after 3 consecutive failures. Fallback response returned.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Alert dispatched to on-call. Service A logs circuit open event. Retries on half-open interval.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated -> reassured by circuit breaker preventing cascade failure"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Introduction of contract testing prior to container deployments.",
+    "7_2_organizational_impacts": "Requires coordination during API endpoint version increments.",
+    "7_3_impacts_during_development": "Developers must generate OpenAPI spec files directly from code handlers."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Eliminates unexpected endpoint integration failures.",
+    "8_2_summary_of_disadvantages_and_limitations": "Requires coordination overhead between frontend and backend engineers.",
+    "8_3_alternatives_and_trade_offs_considered": "Chose REST over gRPC to enable direct Webhook integration without custom proxying."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "ICD",
+        "definition": "Interface Control Document"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Circuit Breaker",
+        "definition": "A mechanism to fast-fail calls to unresponsive external dependencies."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track interface error rate to detect contract violations in production.",
+        "metric_to_track": "HTTP 4xx and 5xx error rates per interface endpoint. Target: <=0.1%."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour between 12:00 PM and 1:00 PM.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "interfaces": [
+    {
+      "interface_id": "ICD-001",
+      "interface_name": "API Gateway -> Paystack Integration",
+      "protocol": "REST HTTP/1.1",
+      "authentication": "Bearer JWT | API Key",
+      "versioning": "/v1/",
+      "sla_latency_p95_ms": 200,
+      "sla_availability_percent": 99.9,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/transaction/initialize",
+          "description": "Initialize a payment request.",
+          "request_schema": {
+            "headers": {
+              "Authorization": "Bearer {JWT}",
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "email": "string",
+              "amount": "number"
+            }
+          },
+          "response_schema": {
+            "200": {
+              "description": "Success response containing payment url"
+            },
+            "400": {
+              "code": "VALIDATION_ERROR",
+              "message": "Invalid amount payload"
+            }
+          }
+        }
+      ],
+      "error_handling": {
+        "retry_strategy": "Exponential backoff: 1s, 2s, 4s. Max 3 retries.",
+        "circuit_breaker": "Opens after 5 consecutive failures.",
+        "fallback": "Return cash payment instructions."
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ICD-001",
+      "parent_id": "SRS-001",
+      "title": "API Gateway to Paystack Endpoint definition",
+      "description": "Formal interface specification for the Paystack billing and transaction status validation webhook.",
+      "rationale": "IEEE 1016 \u00a76.6 requires all software interfaces to be formally specified with data item descriptions and protocols.",
+      "validation": {
+        "test_case": "Trigger a mock Paystack webhook transaction confirmation call.",
+        "expected_result": "API validation checks verification header signature and returns HTTP 200 Success."
+      }
+    }
+  ]
+}

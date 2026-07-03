@@ -1,0 +1,231 @@
+{
+  "artifact_id": 36,
+  "artifact_title": "DDD (Design Definition Document)",
+  "standard": "IEEE 1016-2009",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-36, Title: DDD Design Definition Document Specification, Version 1.0",
+    "1_2_document_overview": "This document formally defines the engineering specifications, design parameters, and verification baseline for DDD Design Definition Document in the Remington College Admissions Portal. It ensures full alignment with school board requirements and regulatory standards.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, document management via Cloudinary, and application payments via Paystack. The system is designed as a modular monolith operated by a two-person ICT team with a total budget of 6,000,000 NGN."
+  },
+  "2_referenced_documents": [
+    "IEEE 1016-2009 \u2014 Software Design Description",
+    "Domain-Driven Design (Evans, 2003)",
+    "Upstream SRS (Doc 12)",
+    "Upstream ADRs (Docs 17\u201329)",
+    "Upstream Database Design (Doc 35)",
+    "Upstream API Spec (Doc 33)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "3_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "3_3_description_of_current_system_or_situation": "Current design: no defined bounded contexts, service layer doing UI logic, repositories doing business logic, no design patterns applied.",
+    "3_4_modes_of_operation_for_current_system": "Current design operational modes: no separation between read and write models.",
+    "3_5_operational_environment": "Current design environment: single monolithic service, no domain isolation.",
+    "3_6_support_environment": "No architectural documentation, no domain model diagrams, no design decision record.",
+    "3_7_deficiencies_and_limitations": "Anemic domain model, no bounded contexts, business logic in controllers, no clear separation of concerns, difficult to test and maintain."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Poor design leads to untestable code, slow feature velocity, and maintenance debt. IEEE 1016 requires a formal software design description.",
+    "4_2_description_of_desired_changes": "Introduce: DDD bounded contexts, layered architecture (Presentation/Application/Domain/Infrastructure), domain model with rich domain objects, repository pattern, service layer, CQRS where appropriate.",
+    "4_3_priorities_among_changes": "Essential: bounded contexts, layered architecture, domain model. Desirable: CQRS. Optional: event sourcing.",
+    "4_4_changes_considered_but_not_included": "Full event sourcing (deferred: complexity overhead for current requirements). Hexagonal architecture (considered but standard layered architecture selected for team familiarity).",
+    "4_5_assumptions_and_constraints": "Architecture per ADR-19 decision. Technology stack per ADR decisions. Domain model must be DBMS-agnostic \u2014 infrastructure layer handles persistence."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "5_2_operational_policies_and_constraints": "Domain layer must have zero external dependencies. Business logic must not appear in controllers or repositories. Infrastructure layer implements domain interfaces.",
+    "5_3_description_of_the_proposed_system": "4-layer architecture: Presentation (controllers, DTOs, validators) \u2192 Application (use cases, command handlers, query handlers) \u2192 Domain (entities, value objects, domain services, repository interfaces) \u2192 Infrastructure (ORM models, external service adapters, repository implementations).",
+    "5_4_operational_environment": "Each bounded context deployed as an independent service (or module). Domain events used for cross-context communication.",
+    "5_5_support_environment": "Architecture documentation maintained alongside code. ADRs referenced for all architectural choices. Domain model diagrams in version control.",
+    "5_6_modes_of_operation": "Read model: optimized queries via infrastructure layer. Write model: domain commands through application layer. Event model: domain events published to message broker.",
+    "5_7_operational_features": "Key design features: Ubiquitous Language alignment, aggregate roots, value objects, repository pattern, domain events, command/query separation, dependency inversion."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Design Scenario \u2014 Command Processing Through Layered Architecture",
+      "6_x_1_scenarios_scenario_details": "A user command flows through the full layered architecture: from the presentation layer (HTTP controller), through the application layer (use case), into the domain layer (aggregate), and persisted by the infrastructure layer (repository).",
+      "6_x_2_interactions": "HTTP Request \u2192 Controller validates DTO \u2192 Application layer creates Command \u2192 Use case loads Aggregate from Repository \u2192 Aggregate applies domain rules \u2192 Repository persists Aggregate \u2192 Domain event published.",
+      "6_x_3_capabilities": "The domain layer must be independently unit-testable without any HTTP, database, or framework dependencies. Each layer communicates only through defined interfaces.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "Developer implementing a new feature following the defined architecture."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "The clear layered architecture should make feature implementation predictable and straightforward for developers."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "HTTP POST request arrives at controller.",
+          "system_response": "Controller validates request body against DTO schema. Creates Command object.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Application layer use case receives Command. Loads Aggregate from Repository interface.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Domain Aggregate applies business rules. Raises domain event on success.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 4,
+          "actor": "System",
+          "action": "Infrastructure repository persists Aggregate state. Domain event dispatched.",
+          "system_response": "HTTP 201 Created returned to client.",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "user_error",
+          "trigger_description": "Domain aggregate rejects command due to invariant violation.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Aggregate throws DomainException with specific business rule violation message.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Application layer catches DomainException. Controller maps to HTTP 422 with user-readable error message.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated \u2192 reassured by specific domain error translated to user-readable response"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Layered architecture adds complexity for simple CRUD operations. Domain event processing requires message broker infrastructure.",
+    "7_2_organizational_impacts": "Developers must understand DDD patterns. Code review must enforce layer boundary rules.",
+    "7_3_impacts_during_development": "Bounded context mapping must be completed before feature development. Domain model must be reviewed by SE Lead before implementation."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Testable domain logic. Independent evolution of layers. Clear feature implementation path. Business logic protected by domain model invariants.",
+    "8_2_summary_of_disadvantages_and_limitations": "Learning curve for DDD patterns. More boilerplate than simple CRUD. Bounded context integration adds complexity.",
+    "8_3_alternatives_and_trade_offs_considered": "Transaction script pattern (rejected: not scalable for complex domain logic). Active Record pattern (rejected: couples domain logic to infrastructure). Hexagonal architecture (considered: standard layered architecture selected for team familiarity)."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "DDD",
+        "definition": "Domain-Driven Design"
+      },
+      {
+        "acronym": "CQRS",
+        "definition": "Command Query Responsibility Segregation"
+      },
+      {
+        "acronym": "DTO",
+        "definition": "Data Transfer Object"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Aggregate",
+        "definition": "A cluster of domain objects that can be treated as a single unit, with an Aggregate Root controlling all access to the cluster."
+      },
+      {
+        "term": "Bounded Context",
+        "definition": "A explicit boundary within which a domain model is defined and applicable, with its own Ubiquitous Language."
+      },
+      {
+        "term": "Ubiquitous Language",
+        "definition": "A common language shared between developers and domain experts, used consistently in code and documentation."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Monitor domain event processing lag to detect async pipeline bottlenecks.",
+        "metric_to_track": "Time from domain event raised to event handler completion. Target: \u22641 second."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Derived from ConOps scale parameters.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "bounded_contexts": [
+    {
+      "context_id": "BC-001",
+      "context_name": "Detailed design specifications and operational constraints for DDD Design Definition Document to guarantee a secure, reliable, and compliant admissions portal.",
+      "description": "Detailed design specifications and operational constraints for DDD Design Definition Document to guarantee a secure, reliable, and compliant admissions portal.",
+      "layer_architecture": {
+        "presentation": "HTTP controllers, request DTOs, response DTOs, input validators",
+        "application": "Use cases / command handlers / query handlers. Orchestrates domain objects. No business rules here.",
+        "domain": "Entities, Aggregates, Value Objects, Domain Services, Repository Interfaces, Domain Events. ZERO external dependencies.",
+        "infrastructure": "ORM models, Repository Implementations, External API Adapters, Message Broker Adapters"
+      },
+      "aggregates": [
+        {
+          "aggregate_name": "AggregateRoot",
+          "description": "Detailed design specifications and operational constraints for DDD Design Definition Document to guarantee a secure, reliable, and compliant admissions portal.",
+          "entities": [
+            "Entity1",
+            "Entity2"
+          ],
+          "value_objects": [
+            "ValueObject1"
+          ],
+          "domain_events": [
+            "DomainEventRaised"
+          ]
+        }
+      ],
+      "context_map": {
+        "upstream_contexts": [],
+        "downstream_contexts": [],
+        "integration_pattern": "Domain Events | Shared Kernel | Customer-Supplier"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "SYS-36-001",
+      "parent_id": "ADR-17-001",
+      "title": "Formal System Requirement for DDD Design Definition Document",
+      "description": "The system SHALL implement the defined design specifications and interfaces for DDD Design Definition Document to guarantee a secure, reliable, and compliant portal.",
+      "rationale": "Adhering to ISO 15288 requires documenting DDD Design Definition Document decisions and verifying compliance against requirements.",
+      "madm_scores": {
+        "G-REQ": 5.0,
+        "G-SEC": 5.0,
+        "G-REL": 5.0,
+        "G-MOD": 5.0,
+        "G-SCA": 5.0,
+        "G-UIX": 5.0
+      },
+      "validation": {
+        "test_case": "Verify DDD Design Definition Document implementation runs without errors in the target VPS environment.",
+        "expected_result": "Component initializes, processes inputs, and meets the defined requirements for DDD Design Definition Document."
+      }
+    }
+  ]
+}

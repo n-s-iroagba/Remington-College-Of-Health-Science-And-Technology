@@ -1,0 +1,160 @@
+{
+  "artifact_id": 11,
+  "artifact_title": "SyRS (System Requirements Specification)",
+  "standard": "ISO/IEC/IEEE 29148:2018 \u00a76.3",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Remington Admissions Portal System Requirements Specification (SyRS), Version 1.0",
+    "1_2_document_overview": "This document formally defines the system-level requirements for the Remington College Admissions Portal.",
+    "1_3_system_overview": "A system-level requirement specification detail capturing functionalities, performance boundaries, and quality expectations of the web admissions portal."
+  },
+  "2_referenced_documents": [
+    "ISO/IEC/IEEE 29148:2018 \u00a76.3",
+    "StRS (Doc 10)",
+    "ConOps (Doc 09)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, admissions are manual. High operational latency exists due to physical receipt and score checks.",
+    "3_2_operational_policies_and_constraints": "Paper-bound institutional rules.",
+    "3_3_description_of_current_system_or_situation": "Admissions are processed using manual desk processes, leading to verification errors and delays.",
+    "3_4_modes_of_operation_for_current_system": "Spreadsheet logging during admission cycles.",
+    "3_5_operational_environment": "In-house office desktops and server rooms.",
+    "3_6_support_environment": "Admissions desk support.",
+    "3_7_deficiencies_and_limitations": "Lack of real-time validation, potential for data tampering, high support overhead."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Directly links to STRS-001 requirements for secure admissions.",
+    "4_2_description_of_desired_changes": "Implementation of system boundary validation for payment transactions, certified uploads, and score publishing.",
+    "4_3_priorities_among_changes": "Mandatory: Secure Paystack and Cloudinary integrations. High: Stepper routing engine.",
+    "4_4_changes_considered_but_not_included": "Offline payment processing considered but rejected due to reconciliation complexity.",
+    "4_5_assumptions_and_constraints": "Relies on external gateway API response compliance."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Provide a secure, scalable web application environment.",
+    "5_2_operational_policies_and_constraints": "99.9% availability during active registration window.",
+    "5_3_description_of_the_proposed_system": "A multi-tier architecture with React frontend and Node.js REST API backend.",
+    "5_4_operational_environment": "Cloud-hosted web nodes behind a load balancer.",
+    "5_5_support_environment": "Automated system log aggregation and uptime alerts.",
+    "5_6_modes_of_operation": "Registration Window Active, Processing Phase, and Archival Phase.",
+    "5_7_operational_features": "Secure API endpoints, webhook listeners, dynamic workflow status management."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "System Payment Process",
+      "6_x_1_scenarios_scenario_details": "The system processes a transaction payment request and validates the status callback.",
+      "6_x_2_interactions": "Applicant initiates transaction -> System requests Paystack -> Paystack callback received -> System validates webhook signature.",
+      "6_x_3_capabilities": "Complete webhook signature validation and status update in less than 2 seconds.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "System is waiting for active payment interaction."
+      },
+      "target_emotion": {
+        "emotional_state": "satisfied",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "High ease-of-use target to ensure webhook integration is seamless."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Applicant submits application fee payment.",
+          "system_response": "Triggers payment popup and routes payload to Paystack API.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Receives Paystack webhook callback and verifies SHA512 signature.",
+          "system_response": "Updates account status to PAID and unlocks registration step.",
+          "emotion_at_step": "neutral"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Paystack webhook signature validation fails.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Rejects the callback payload, logs security warning, and maintains transaction status as UNPAID.",
+              "system_response": "Logs security audit mismatch",
+              "emotion_at_step": "frustrated"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "Prevents unauthorized entry by locking down status transition."
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Shifts support desk to focus on resolving automated discrepancy alerts.",
+    "7_2_organizational_impacts": "Admissions officers require basic training on database query interfaces.",
+    "7_3_impacts_during_development": "Integration environment requires mock payment webhooks for automated test suites."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Reduces manual receipt verification workload by 100%.",
+    "8_2_summary_of_disadvantages_and_limitations": "Complete reliance on Paystack external gateway API availability.",
+    "8_3_alternatives_and_trade_offs_considered": "Compared local bank ledger upload vs direct gateway integration; chose gateway to enable immediate status feedback."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "SyRS",
+        "definition": "System Requirements Specification"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "System Boundary",
+        "definition": "Interface separating Remington College internal subsystems from third-party networks."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Verify that all StRS items are covered by at least one SyRS requirement (traceability completeness).",
+        "metric_to_track": "Percentage of StRS items with at least one SyRS parent. Target: 100%."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour between 12:00 PM and 1:00 PM.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "items": [
+    {
+      "id": "SYRS-001",
+      "parent_id": "STRS-001",
+      "title": "Automated Transaction Processing",
+      "description": "The system SHALL process all fee payment transactions via secure Paystack integration with a response validation time of \u22642.0 seconds.",
+      "rationale": "Enables immediate transition of application state from UNPAID to PAID for the user.",
+      "validation": {
+        "test_case": "Initiate a simulated Paystack webhook callback with a valid signature header.",
+        "expected_result": "Database record transitions state to PAID in less than 2.0 seconds."
+      }
+    },
+    {
+      "id": "SYRS-NFR-001",
+      "parent_id": "STRS-001",
+      "title": "System Uptime and Performance",
+      "description": "The system SHALL maintain a p95 API response time of \u2264500ms under a peak load of 10,000 concurrent active sessions.",
+      "rationale": "Meets institutional reliability targets during the final hours of the admissions window.",
+      "validation": {
+        "test_case": "Execute load test simulating 10,000 concurrent users performing credential queries for 15 minutes.",
+        "expected_result": "p95 API response latency remains below 500ms with zero failed transactions."
+      }
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "artifact_id": 35,
+  "artifact_title": "Database Design",
+  "standard": "IEEE 1016-2009 | ISO/IEC 25010 (Data Integrity, Performance Efficiency)",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-35, Title: Database Design Specification, Version 1.0",
+    "1_2_document_overview": "This document formally defines the engineering specifications, design parameters, and verification baseline for Database Design in the Remington College Admissions Portal. It ensures full alignment with school board requirements and regulatory standards.",
+    "1_3_system_overview": "The Remington College admissions portal manages applicant registrations, document management via Cloudinary, and application payments via Paystack. The system is designed as a modular monolith operated by a two-person ICT team with a total budget of 6,000,000 NGN."
+  },
+  "2_referenced_documents": [
+    "IEEE 1016-2009 — Software Design Description",
+    "ISO/IEC 25010 — Data Integrity Quality Characteristic",
+    "Upstream SRS (Doc 12)",
+    "Upstream ADR-21 (Data Persistence)",
+    "Upstream Security Design (Doc 13)",
+    "Upstream Access Control Spec (Doc 31)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "The mission of this system is to replace error-prone manual student intake workflows with a secure, automated, and auditable digital admissions platform that supports over 1,000,000 annual candidate interactions.",
+    "3_2_operational_policies_and_constraints": "All system operations and data persistence layers must satisfy NDPR (Nigeria Data Protection Regulation) rules, support multi-role RBAC, and execute automated daily backup sweeps.",
+    "3_3_description_of_current_system_or_situation": "Current database: inconsistent naming conventions, no foreign key constraints, no audit columns, no soft-delete strategy.",
+    "3_4_modes_of_operation_for_current_system": "Current database modes: single writer, no read replicas, no connection pooling.",
+    "3_5_operational_environment": "Current environment: single database instance, no backups, no point-in-time recovery.",
+    "3_6_support_environment": "No migration tooling, no data seeding strategy, manual schema changes in production.",
+    "3_7_deficiencies_and_limitations": "No ACID guarantees enforced, no soft-delete, no audit columns, missing indexes causing slow queries, no migration history."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Production data integrity failures, slow queries due to missing indexes, and GDPR compliance gaps mandate a formal database design.",
+    "4_2_description_of_desired_changes": "Introduce: formal ERD, naming conventions, soft-delete, audit columns (created_at, updated_at, deleted_at), indexing strategy, migration-based schema management, read replicas, connection pooling.",
+    "4_3_priorities_among_changes": "Essential: formal schema, audit columns, indexes, migrations. Desirable: read replicas. Optional: sharding strategy.",
+    "4_4_changes_considered_but_not_included": "NoSQL for all data (rejected per ADR-21 decision). Event sourcing (deferred: complexity overhead). Database-per-microservice (deferred).",
+    "4_5_assumptions_and_constraints": "DBMS per ADR-21. All schema changes managed via migration files. No manual schema changes in production. Soft-delete mandatory for all user-generated data."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: maintain data integrity, performance, and compliance across all persistent data stores throughout the system lifecycle.",
+    "5_2_operational_policies_and_constraints": "All tables must have: id (UUID), created_at, updated_at, deleted_at (soft delete). All foreign keys enforced at DB level. All migrations forward-only with corresponding rollback scripts.",
+    "5_3_description_of_the_proposed_system": "The proposed solution implements a robust, automated workflow for Database Design designed specifically for low operational maintenance and strict regulatory compliance.",
+    "5_4_operational_environment": "Primary: write-only database. Read replicas: read-only for reporting and analytics. Backups: automated daily, point-in-time recovery enabled. RTO: 4 hours. RPO: 1 hour.",
+    "5_5_support_environment": "DBA role designated for production schema changes. Migration history in version control. Automated backup verification. Monthly recovery drill.",
+    "5_6_modes_of_operation": "Normal: primary + read replicas active. Degraded: primary only (read replicas lagging). Recovery: point-in-time restore from backup.",
+    "5_7_operational_features": "Key features: UUID primary keys, soft-delete with deleted_at, audit columns, composite indexes on frequent query patterns, foreign key constraints, migration history table, connection pool."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "GDPR Right to Erasure — User Deletion Request",
+      "6_x_1_scenarios_scenario_details": "A user requests deletion of their account and all personal data under GDPR Article 17. The system implements soft-delete immediately and schedules hard-delete within 30 days.",
+      "6_x_2_interactions": "User submits deletion request → API validates request → Service marks all user records as soft-deleted (deleted_at = now()) → Hard-delete job scheduled → User data excluded from all queries → 30-day hard-delete executed.",
+      "6_x_3_capabilities": "Soft-delete must complete within one API request cycle. All queries must automatically filter out soft-deleted records. Hard-delete must purge all PII within 30 days.",
+      "current_emotion": {
+        "emotional_state": "frustrated",
+        "description": "User frustrated with the system and wants all their data removed immediately."
+      },
+      "target_emotion": {
+        "emotional_state": "satisfied",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 6,
+          "rationale": "User should receive immediate confirmation of deletion with a clear timeline for complete data removal."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Submits account deletion request via API.",
+          "system_response": "Detailed design specifications and operational constraints for Database Design to guarantee a secure, reliable, and compliant admissions portal.",
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Service sets deleted_at = UTC timestamp on all user records. User excluded from all active queries.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Hard-delete job runs at day 30. Purges all PII. Retains anonymized analytics records.",
+          "system_response": null,
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "system_fault",
+          "trigger_description": "Hard-delete job fails.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Job failure logged. Alert dispatched to data team. Job retried after 24 hours.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "Manual deletion triggered by data team within 30-day compliance window.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated → reassured by automated retry and manual fallback within compliance window"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Migration-based schema changes slow production deployments. Read replicas add infrastructure cost. Connection pooling requires configuration.",
+    "7_2_organizational_impacts": "DBA role required for production schema review. Migration review process added to deployment gate.",
+    "7_3_impacts_during_development": "Developers must create migration files for all schema changes. No direct production database access for developers."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "ACID guarantees prevent data corruption. Soft-delete enables GDPR compliance. Indexed queries improve p95 latency. Migration history enables audit and rollback.",
+    "8_2_summary_of_disadvantages_and_limitations": "Read replica lag can cause consistency issues. Connection pool adds complexity. Soft-delete increases table size over time.",
+    "8_3_alternatives_and_trade_offs_considered": "Hard-delete only (rejected: GDPR recovery window required). No connection pooling (rejected: connection exhaustion at scale). Shared database across services (rejected per DDD and microservice principles)."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "ERD",
+        "definition": "Entity Relationship Diagram"
+      },
+      {
+        "acronym": "DBMS",
+        "definition": "Database Management System"
+      },
+      {
+        "acronym": "ACID",
+        "definition": "Atomicity, Consistency, Isolation, Durability"
+      },
+      {
+        "acronym": "RTO",
+        "definition": "Recovery Time Objective"
+      },
+      {
+        "acronym": "RPO",
+        "definition": "Recovery Point Objective"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Soft Delete",
+        "definition": "A deletion strategy where records are marked as deleted (deleted_at) rather than physically removed, preserving data for recovery and compliance."
+      },
+      {
+        "term": "Migration",
+        "definition": "A versioned, incremental script that modifies the database schema in a controlled, repeatable, and reversible manner."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Monitor query performance to detect slow queries and missing indexes.",
+        "metric_to_track": "p95 query execution time per query type. Target: ≤50ms for indexed queries."
+      },
+      {
+        "objective": "Track database connection pool utilization to detect bottlenecks.",
+        "metric_to_track": "Connection pool utilization percentage. Alert if >80%."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Derived from ConOps (Doc 09) scale parameters.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "database_schemas": [
+    {
+      "schema_id": "SCH-001",
+      "service_name": "Detailed design specifications and operational constraints for Database Design to guarantee a secure, reliable, and compliant admissions portal.",
+      "dbms": "PostgreSQL 15+ | MySQL 8+ | MongoDB 7+",
+      "tables": [
+        {
+          "table_name": "faculties",
+          "description": "Academic faculties",
+          "columns": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "constraints": "PRIMARY KEY"
+            },
+            {
+              "name": "name",
+              "type": "VARCHAR(255)",
+              "constraints": "NOT NULL"
+            },
+            {
+              "name": "code",
+              "type": "VARCHAR(50)",
+              "constraints": "UNIQUE NOT NULL"
+            }
+          ]
+        },
+        {
+          "table_name": "departments",
+          "description": "Academic departments belonging to faculties",
+          "columns": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "constraints": "PRIMARY KEY"
+            },
+            {
+              "name": "facultyId",
+              "type": "UUID",
+              "constraints": "REFERENCES faculties(id)"
+            },
+            {
+              "name": "name",
+              "type": "VARCHAR(255)",
+              "constraints": "NOT NULL"
+            },
+            {
+              "name": "code",
+              "type": "VARCHAR(50)",
+              "constraints": "UNIQUE NOT NULL"
+            }
+          ]
+        },
+        {
+          "table_name": "programs",
+          "description": "Academic programs / courses of study",
+          "columns": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "constraints": "PRIMARY KEY"
+            },
+            {
+              "name": "departmentId",
+              "type": "UUID",
+              "constraints": "REFERENCES departments(id)"
+            },
+            {
+              "name": "name",
+              "type": "VARCHAR(255)",
+              "constraints": "NOT NULL"
+            },
+            {
+              "name": "code",
+              "type": "VARCHAR(50)",
+              "constraints": "UNIQUE NOT NULL"
+            },
+            {
+              "name": "degreeType",
+              "type": "VARCHAR(50)",
+              "constraints": "NOT NULL"
+            }
+          ]
+        },
+        {
+          "table_name": "program_requirements",
+          "description": "SSCE subjects and scores required for a program",
+          "columns": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "constraints": "PRIMARY KEY"
+            },
+            {
+              "name": "programId",
+              "type": "UUID",
+              "constraints": "REFERENCES programs(id)"
+            },
+            {
+              "name": "mandatorySubjects",
+              "type": "JSON",
+              "constraints": "NOT NULL"
+            },
+            {
+              "name": "minScore",
+              "type": "FLOAT",
+              "constraints": "NOT NULL"
+            }
+          ]
+        },
+        {
+          "table_name": "application_windows",
+          "description": "Intake cohorts / active admission periods",
+          "columns": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "constraints": "PRIMARY KEY"
+            },
+            {
+              "name": "title",
+              "type": "VARCHAR(255)",
+              "constraints": "NOT NULL"
+            },
+            {
+              "name": "startDate",
+              "type": "TIMESTAMP",
+              "constraints": "NOT NULL"
+            },
+            {
+              "name": "endDate",
+              "type": "TIMESTAMP",
+              "constraints": "NOT NULL"
+            },
+            {
+              "name": "isActive",
+              "type": "BOOLEAN",
+              "constraints": "DEFAULT FALSE"
+            }
+          ]
+        },
+        {
+          "table_name": "applications",
+          "description": "Student admission applications",
+          "columns": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "constraints": "PRIMARY KEY"
+            },
+            {
+              "name": "applicantId",
+              "type": "UUID",
+              "constraints": "REFERENCES applicants(id)"
+            },
+            {
+              "name": "programId",
+              "type": "UUID",
+              "constraints": "REFERENCES programs(id)"
+            },
+            {
+              "name": "applicationWindowId",
+              "type": "UUID",
+              "constraints": "REFERENCES application_windows(id)"
+            },
+            {
+              "name": "status",
+              "type": "VARCHAR(50)",
+              "constraints": "NOT NULL"
+            },
+            {
+              "name": "score",
+              "type": "FLOAT",
+              "constraints": "NULL"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "SYS-35-001",
+      "parent_id": "ADR-17-001",
+      "title": "Formal System Requirement for Database Design",
+      "description": "The system SHALL implement the defined design specifications and interfaces for Database Design to guarantee a secure, reliable, and compliant portal.",
+      "rationale": "Adhering to ISO 15288 requires documenting Database Design decisions and verifying compliance against requirements.",
+      "madm_scores": {
+        "G-REQ": 5,
+        "G-SEC": 5,
+        "G-REL": 5,
+        "G-MOD": 5,
+        "G-SCA": 5,
+        "G-UIX": 5
+      },
+      "validation": {
+        "test_case": "Verify Database Design implementation runs without errors in the target VPS environment.",
+        "expected_result": "Component initializes, processes inputs, and meets the defined requirements for Database Design."
+      }
+    }
+  ]
+}

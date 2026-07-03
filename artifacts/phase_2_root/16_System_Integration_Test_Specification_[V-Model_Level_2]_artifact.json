@@ -1,0 +1,169 @@
+{
+  "artifact_id": 16,
+  "artifact_title": "System Integration Test Specification [V-Model Level 2]",
+  "standard": "ISO/IEC/IEEE 29119-1/2/3/4",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Remington Admissions Portal System Integration Test Specification [V-Model Level 2], Version 1.0",
+    "1_2_document_overview": "This document specifies the system-level integration tests, validating communication correctness between internal/external boundaries defined in the ICD.",
+    "1_3_system_overview": "Covers all integration test boundaries between UI, API gateway, databases, and third-party endpoints."
+  },
+  "2_referenced_documents": [
+    "ISO/IEC/IEEE 29119-2:2021",
+    "ISO/IEC/IEEE 29119-3:2021",
+    "ICD (Doc 15)",
+    "SyRS (Doc 11)",
+    "SRS (Doc 12)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, manual processes are validated during staging phase with no formal test harness.",
+    "3_2_operational_policies_and_constraints": "Integration environment sandbox endpoints must use isolated testing credentials.",
+    "3_3_description_of_current_system_or_situation": "Developers verify API changes using local CLI commands.",
+    "3_4_modes_of_operation_for_current_system": "Manual inspection runs.",
+    "3_5_operational_environment": "Local client browser environment.",
+    "3_6_support_environment": "Developer debugging support.",
+    "3_7_deficiencies_and_limitations": "Lack of automated API contract checks and database state checks after transaction callbacks."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Reduces risk of webhook failures and JWT authentication breakdowns during updates.",
+    "4_2_description_of_desired_changes": "Establish structured API Contract Validation tests verifying mocks, header/body schemas, and database mutations.",
+    "4_3_priorities_among_changes": "Critical: Paystack integration test suite. High: Token middleware auth verification tests.",
+    "4_4_changes_considered_but_not_included": "Live payment verification has been excluded to avoid transaction charges.",
+    "4_5_assumptions_and_constraints": "Assumes consistent availability of the Paystack webhook simulator."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Achieve robust verification of communication contracts and downstream database side-effects.",
+    "5_2_operational_policies_and_constraints": "Tests must execute on clean DB migrations before every release.",
+    "5_3_description_of_the_proposed_system": "API contract validation using MockRequest, expected response header checking, and post-mutation DB verification.",
+    "5_4_operational_environment": "Dedicated integration workspace containing containerized databases and mocks.",
+    "5_5_support_environment": "CI dashboard providing execution outputs and line-level test metrics.",
+    "5_6_modes_of_operation": "Automated build test runs, periodic regression tests, and manual debugging triggers.",
+    "5_7_operational_features": "Payload validation boundaries, mock server controls, auto-generated testing reports."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Integration Test \u2014 Authentication Service to User Service",
+      "6_x_1_scenarios_scenario_details": "Integration test verifies that the Authentication Service correctly calls the User Service API to validate user credentials and retrieve user profile data.",
+      "6_x_2_interactions": "Test harness sends login request -> Authentication Service validates credentials -> Calls User Service /v1/users/{id} -> User Service returns profile -> Authentication Service returns JWT -> Test validates JWT and profile data.",
+      "6_x_3_capabilities": "End-to-end authentication flow must complete within 500ms p95. User data returned must exactly match the ICD response schema.",
+      "current_emotion": {
+        "emotional_state": "neutral",
+        "description": "QA engineer running automated integration test suite in CI pipeline."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 7,
+          "rationale": "Integration tests should pass automatically with no manual intervention, giving the team full confidence in the service integration."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System",
+          "action": "Test harness sends POST /v1/auth/login with valid test credentials.",
+          "system_response": null,
+          "emotion_at_step": "neutral"
+        },
+        {
+          "step_number": 2,
+          "actor": "System",
+          "action": "Authentication Service validates credentials and calls User Service /v1/users/{id}.",
+          "system_response": null,
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "System",
+          "action": "Authentication Service returns HTTP 200 with JWT and user profile. Test validates schema and latency.",
+          "system_response": null,
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 2",
+          "path_id": "Step 2a",
+          "trigger_type": "system_fault",
+          "trigger_description": "User Service returns HTTP 503 \u2014 service unavailable.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Authentication Service triggers retry logic. Retries 3 times with exponential backoff.",
+              "system_response": null,
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "System",
+              "action": "After 3 failures, returns HTTP 503 to client with error body. Test validates error handling is correct.",
+              "system_response": null,
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "GRACEFUL_EXIT",
+          "emotion_impact": "frustrated -> reassured by correct error propagation and retry behaviour validated by test"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Increases execution duration of automation verification pipelines.",
+    "7_2_organizational_impacts": "Requires team maintenance of mock server endpoint definitions.",
+    "7_3_impacts_during_development": "Engineers must update mocked API payloads concurrently with API updates."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Guarantees database state integrity following third-party webhook updates.",
+    "8_2_summary_of_disadvantages_and_limitations": "Does not fully check visual client side-effects.",
+    "8_3_alternatives_and_trade_offs_considered": "Chose mock-based integration testing to run tests in isolated offline CI systems."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "ICD",
+        "definition": "Interface Control Document"
+      },
+      {
+        "acronym": "RTM",
+        "definition": "Requirements Traceability Matrix"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "API Contract Validation",
+        "definition": "A methodology validating request schemas, responses, and DB states."
+      }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track integration test pass rate to measure service integration quality.",
+        "metric_to_track": "Percentage of integration test cases passing per CI run. Target: 100% before merge to main."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour between 12:00 PM and 1:00 PM.",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "items": [
+    {
+      "id": "IT-001",
+      "parent_id": "ICD-001",
+      "title": "Integration Test Case \u2014 Paystack Initialize Happy Path",
+      "description": "Integration test case verifying the happy path of interface ICD-001. Preconditions: services deployed, test data seeded. Steps: 1. Mock Request POST /transaction/initialize 2. Expected Response Header HTTP 200 3. Verify DB State Mutation details.",
+      "rationale": "ISO 29119-3 requires integration test cases to be documented with preconditions, test steps, expected results, and ICD traceability.",
+      "validation": {
+        "test_case": "Execute automated integration test against ICD-defined interface in integration environment.",
+        "expected_result": "HTTP 200. Response matches ICD schema. Latency <=200ms p95. No schema violations."
+      }
+    }
+  ]
+}

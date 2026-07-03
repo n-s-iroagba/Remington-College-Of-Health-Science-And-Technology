@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remington College Portal | Admission Decision Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#3c0610",
+                        "surface-tint": "#ffb2b8",
+                        "surface-elevated": "#1e293b",
+                        "inverse-primary": "#92484f",
+                        "text-primary": "#ffffff",
+                        "surface-container-lowest": "#060e20",
+                        "on-primary": "#581b24",
+                        "secondary": "#b9c7e0",
+                        "primary-container": "#722f37",
+                        "on-primary-fixed-variant": "#753139",
+                        "text-secondary": "#94a3b8",
+                        "on-secondary": "#233144",
+                        "accent-dark": "#5C252C",
+                        "primary": "#ffb2b8",
+                        "on-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "tertiary-container": "#04502a",
+                        "surface-container-high": "#222a3d",
+                        "tertiary": "#92d6a4",
+                        "on-error": "#690005",
+                        "surface-variant": "#2d3449",
+                        "surface-container-highest": "#2d3449",
+                        "primary-fixed": "#ffdadb",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "error": "#ffb4ab",
+                        "accent-light": "#8B3A42",
+                        "on-tertiary-fixed-variant": "#07522c",
+                        "surface-dim": "#0b1326",
+                        "surface-container-low": "#131b2e",
+                        "secondary-container": "#3c4a5e",
+                        "outline": "#a18c8c",
+                        "on-tertiary-fixed": "#00210e",
+                        "outline-variant": "#534343",
+                        "on-tertiary-container": "#7ec191",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-secondary-container": "#abb9d2",
+                        "inverse-surface": "#dae2fd",
+                        "on-surface-variant": "#d8c1c2",
+                        "on-error-container": "#ffdad6",
+                        "background": "#0b1326",
+                        "primary-fixed-dim": "#ffb2b8",
+                        "tertiary-fixed-dim": "#92d6a4",
+                        "on-tertiary": "#00391c",
+                        "surface-bright": "#31394d",
+                        "surface-container": "#171f33",
+                        "secondary-fixed": "#d5e3fd",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#f499a0",
+                        "inverse-on-surface": "#283044",
+                        "surface": "#0b1326",
+                        "tertiary-fixed": "#adf2be"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "48px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "sidebar-width": "280px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "sidebar-collapsed": "80px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Outfit"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Outfit"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Outfit"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2d3449;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #722f37;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #2d3449;
+            border-radius: 2px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: #ffb2b8;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #722f37;
+            transform: scale(1.2);
+        }
+
+        .decision-bar-active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .decision-bar-hidden {
+            transform: translateY(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-surface-elevated border-r border-surface-container-highest z-50 flex flex-col py-stack-lg">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded-lg border border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-primary">Remington Health</h2>
+<p class="font-label-md text-label-md text-text-secondary uppercase tracking-widest">Admin Portal</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">description</span>
+<span class="font-label-md text-label-md">Applications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">edit_note</span>
+<span class="font-label-md text-label-md">Score Entry</span>
+</a>
+<!-- Active Tab: Admissions Board -->
+<a class="flex items-center gap-3 px-4 py-3 rounded border-l-4 border-primary bg-primary/10 text-primary font-bold transition-all duration-200 ease-in-out active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-md text-label-md">Admissions Board</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-text-primary hover:bg-surface-container-high transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-3 pt-6 border-t border-surface-container-highest">
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-error transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined group-hover:text-error">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Shell -->
+<main class="ml-sidebar-width flex flex-col h-screen overflow-hidden relative">
+<!-- TopAppBar -->
+<header class="w-full h-16 bg-surface border-b border-surface-container-highest flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Remington College Portal</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full border border-surface"></span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">help</span>
+<div class="flex items-center gap-3 pl-6 border-l border-surface-container-highest cursor-pointer group">
+<div class="text-right">
+<p class="font-label-md text-label-md text-text-primary group-hover:text-primary transition-colors">Dr. Sarah Remington</p>
+<p class="text-[10px] uppercase tracking-tighter text-text-secondary">Chief of Admissions</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface-container-highest group-hover:border-primary transition-all bg-cover bg-center" data-alt="A professional portrait of a female academic administrator in her late 40s, wearing a charcoal blazer over a medical-white blouse. She is set against a blurred background of a modern collegiate office with leather-bound books and soft daylight. The aesthetic is sharp, cinematic, and authoritative, matching a prestigious health science institution's brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAJQTAkC7o-YpE5zKMQLgUFyXHwvyf7J0BxXJb5wvA2rXAAc2rm5ZCBtsCczy0D4iuJ_OdJmQkC7zYy8HFbTVM48VHy07fmIjxwxF-nyijb68skRJpCRKZqwnhaRbzWDYAfdKq6Wf-xyj0cUY8Ub2-0vF-stvZbd6sVKo7kbRsMJmLxburbPggZw4BtOfejTKuvbQ9OBdVW4lffAXlvynmtdGoCQuVmaW_R7OoXmKRiMT4BtSOPHnh5ER_rwKVrj6R9zAe09RTIQA')"></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area Scrollable -->
+<div class="flex-1 overflow-y-auto custom-scrollbar bg-surface-container-lowest">
+<!-- Page Header -->
+<div class="px-margin-desktop pt-stack-lg pb-stack-md flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-2 mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-text-secondary">Portal</span>
+<span class="material-symbols-outlined text-xs text-text-secondary">chevron_right</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">Board Decisions</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-text-primary">Admission Decision Panel <span class="text-text-secondary font-light">2026/2027 Cycle</span></h1>
+<p class="text-text-secondary font-body-sm text-body-sm flex items-center gap-2 mt-1">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                        Last updated: 2 mins ago
+                    </p>
+</div>
+<button class="flex items-center gap-2 bg-surface-elevated border border-surface-container-highest px-4 py-2 text-text-primary font-label-md text-label-md hover:bg-surface-container-high transition-colors active:scale-95 group">
+<span class="material-symbols-outlined text-sm group-hover:rotate-180 transition-transform duration-500">refresh</span>
+                    Refresh Data
+                </button>
+</div>
+<!-- Filter & Bulk Actions Bar -->
+<div class="px-margin-desktop mb-stack-md">
+<div class="bg-surface-elevated border border-surface-container-highest p-4 flex flex-wrap items-center gap-6 shadow-sm">
+<!-- Programme Dropdown -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-secondary uppercase">Programme</label>
+<div class="relative">
+<select class="bg-surface-container-lowest border border-surface-container-highest text-text-primary font-body-sm text-body-sm px-4 py-2 pr-10 appearance-none focus:ring-1 focus:ring-primary-container outline-none min-w-[180px]">
+<option>All Programmes</option>
+<option>Nursing Science</option>
+<option>Medicine &amp; Surgery</option>
+<option>Pharmacy</option>
+<option>Medical Laboratory</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary">expand_more</span>
+</div>
+</div>
+<!-- Status Dropdown -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-text-secondary uppercase">Decision Status</label>
+<div class="relative">
+<select class="bg-surface-container-lowest border border-surface-container-highest text-text-primary font-body-sm text-body-sm px-4 py-2 pr-10 appearance-none focus:ring-1 focus:ring-primary-container outline-none min-w-[180px]">
+<option>Pending Approval</option>
+<option>Recommended</option>
+<option>Approved</option>
+<option>Rejected</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary">filter_list</span>
+</div>
+</div>
+<!-- Score Range Slider -->
+<div class="flex flex-col gap-1 flex-1 max-w-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-text-secondary uppercase">Score Range (70-100)</label>
+<span class="text-primary font-mono text-xs font-bold">75+ min</span>
+</div>
+<div class="pt-2">
+<input class="w-full" max="100" min="0" type="range" value="70"/>
+</div>
+</div>
+<!-- Search Input -->
+<div class="flex flex-col gap-1 flex-1">
+<label class="font-label-md text-label-md text-text-secondary uppercase">Search Candidate</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-surface-container-highest text-text-primary font-body-sm text-body-sm px-4 py-2 pl-10 focus:ring-1 focus:ring-primary-container focus:border-primary-container outline-none" placeholder="ID, Name or Email..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-sm">search</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Candidates Table -->
+<div class="px-margin-desktop pb-stack-lg">
+<div class="bg-surface-elevated border border-surface-container-highest overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-surface-container-highest">
+<th class="p-4 w-12">
+<input class="w-4 h-4 rounded-sm bg-surface-container-lowest border-surface-container-highest text-primary-container focus:ring-primary/20 cursor-pointer" id="select-all" type="checkbox"/>
+</th>
+<th class="p-4 font-label-md text-label-md text-text-secondary uppercase tracking-wider">Candidate ID</th>
+<th class="p-4 font-label-md text-label-md text-text-secondary uppercase tracking-wider">Candidate Name</th>
+<th class="p-4 font-label-md text-label-md text-text-secondary uppercase tracking-wider">Programme</th>
+<th class="p-4 font-label-md text-label-md text-text-secondary uppercase tracking-wider">Aggregate Score</th>
+<th class="p-4 font-label-md text-label-md text-text-secondary uppercase tracking-wider">Verification</th>
+<th class="p-4 font-label-md text-label-md text-text-secondary uppercase tracking-wider">Board Recommendation</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container hover:bg-opacity-50 transition-colors group">
+<td class="p-4">
+<input class="candidate-checkbox w-4 h-4 rounded-sm bg-surface-container-lowest border-surface-container-highest text-primary-container focus:ring-primary/20 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 font-mono text-sm text-text-secondary">RC-2026-0492</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-primary font-bold text-xs border border-primary/20">JS</div>
+<div>
+<p class="font-medium text-text-primary leading-none mb-1">Jonathan Sterling</p>
+<p class="text-[11px] text-text-secondary">j.sterling@edu.example.com</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[11px] font-bold uppercase rounded border border-surface-container-highest text-text-secondary">Medicine &amp; Surgery</span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-primary">94.2</span>
+<span class="material-symbols-outlined text-primary text-sm" title="Top 1% Percentile">verified</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs font-semibold">Fully Verified</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2 bg-tertiary-container/20 border border-tertiary-container/30 px-3 py-1.5 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-xs font-bold text-tertiary-fixed-dim">Recommended for Admission</span>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container hover:bg-opacity-50 transition-colors group">
+<td class="p-4">
+<input class="candidate-checkbox w-4 h-4 rounded-sm bg-surface-container-lowest border-surface-container-highest text-primary-container focus:ring-primary/20 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 font-mono text-sm text-text-secondary">RC-2026-1185</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs border border-outline/20">AM</div>
+<div>
+<p class="font-medium text-text-primary leading-none mb-1">Alicia Mendoza</p>
+<p class="text-[11px] text-text-secondary">a.mendoza@edu.example.com</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[11px] font-bold uppercase rounded border border-surface-container-highest text-text-secondary">Nursing Science</span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-text-primary">88.5</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs font-semibold">Fully Verified</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2 bg-tertiary-container/20 border border-tertiary-container/30 px-3 py-1.5 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-xs font-bold text-tertiary-fixed-dim">Recommended for Admission</span>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container hover:bg-opacity-50 transition-colors group">
+<td class="p-4">
+<input class="candidate-checkbox w-4 h-4 rounded-sm bg-surface-container-lowest border-surface-container-highest text-primary-container focus:ring-primary/20 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 font-mono text-sm text-text-secondary">RC-2026-0922</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-text-secondary font-bold text-xs border border-surface-container-highest">DB</div>
+<div>
+<p class="font-medium text-text-primary leading-none mb-1">David Belcher</p>
+<p class="text-[11px] text-text-secondary">d.belcher@edu.example.com</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[11px] font-bold uppercase rounded border border-surface-container-highest text-text-secondary">Pharmacy</span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-text-primary">76.0</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">pending</span>
+<span class="text-xs font-semibold">Verification Pending</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2 bg-secondary-container/20 border border-secondary-container/30 px-3 py-1.5 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold text-on-secondary-container">Under Board Review</span>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container hover:bg-opacity-50 transition-colors group">
+<td class="p-4">
+<input class="candidate-checkbox w-4 h-4 rounded-sm bg-surface-container-lowest border-surface-container-highest text-primary-container focus:ring-primary/20 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 font-mono text-sm text-text-secondary">RC-2026-3310</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-text-secondary font-bold text-xs border border-surface-container-highest">KR</div>
+<div>
+<p class="font-medium text-text-primary leading-none mb-1">Kimberly Rose</p>
+<p class="text-[11px] text-text-secondary">k.rose@edu.example.com</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[11px] font-bold uppercase rounded border border-surface-container-highest text-text-secondary">Medical Laboratory</span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-text-primary">62.4</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="text-xs font-semibold">Document Mismatch</span>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2 bg-error-container/20 border border-error-container/30 px-3 py-1.5 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="text-xs font-bold text-on-error-container">Rejected: Requirement Unmet</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 bg-surface-container-low flex justify-between items-center border-t border-surface-container-highest">
+<p class="text-xs text-text-secondary">Showing <span class="text-text-primary font-bold">1-4</span> of <span class="text-text-primary font-bold">248</span> candidates for current filters.</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center border border-surface-container-highest hover:bg-surface-container-high text-text-secondary transition-colors"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center border border-primary text-primary bg-primary/10 font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center border border-surface-container-highest hover:bg-surface-container-high text-text-secondary transition-colors font-bold text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center border border-surface-container-highest hover:bg-surface-container-high text-text-secondary transition-colors font-bold text-xs">3</button>
+<span class="text-text-secondary px-1">...</span>
+<button class="w-8 h-8 flex items-center justify-center border border-surface-container-highest hover:bg-surface-container-high text-text-secondary transition-colors font-bold text-xs">62</button>
+<button class="w-8 h-8 flex items-center justify-center border border-surface-container-highest hover:bg-surface-container-high text-text-secondary transition-colors"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-sidebar-width right-0 bg-surface-elevated border-t-2 border-primary-container p-6 shadow-[0_-10px_30px_rgba(0,0,0,0.5)] z-50 transition-all duration-300 decision-bar-hidden" id="sticky-action-bar">
+<div class="max-w-container-max mx-auto flex items-end gap-8">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-3">
+<span class="bg-primary text-on-primary-fixed font-bold px-2 py-0.5 rounded-full text-xs" id="selection-count">0</span>
+<h4 class="text-text-primary font-headline-sm text-headline-sm">Candidates Selected for Action</h4>
+</div>
+<div class="relative">
+<label class="absolute -top-2 left-4 px-2 bg-surface-elevated text-[10px] font-bold text-text-secondary uppercase tracking-widest">Decision Remarks/Notes</label>
+<textarea class="w-full bg-surface-container-lowest border border-surface-container-highest text-text-primary p-4 pt-5 h-20 outline-none focus:ring-1 focus:ring-primary-container resize-none custom-scrollbar font-body-sm text-body-sm" placeholder="Provide justification for bulk admission decision here..."></textarea>
+</div>
+</div>
+<div class="flex flex-col gap-3 min-w-[240px]">
+<button class="w-full bg-primary-container hover:bg-accent-light text-white py-3 font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 group" id="btn-approve">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                        Approve Admission
+                    </button>
+<button class="w-full bg-surface-container-highest hover:bg-error/10 hover:text-error hover:border-error border border-transparent text-text-secondary py-3 font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95" id="btn-decline">
+<span class="material-symbols-outlined text-sm">cancel</span>
+                        Decline Admission
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectAll = document.getElementById('select-all');
+            const checkboxes = document.querySelectorAll('.candidate-checkbox');
+            const actionBar = document.getElementById('sticky-action-bar');
+            const selectionCountEl = document.getElementById('selection-count');
+            const btnApprove = document.getElementById('btn-approve');
+            const btnDecline = document.getElementById('btn-decline');
+
+            const updateActionBar = () => {
+                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+                if (checkedCount > 0) {
+                    actionBar.classList.remove('decision-bar-hidden');
+                    actionBar.classList.add('decision-bar-active');
+                    selectionCountEl.textContent = checkedCount;
+                } else {
+                    actionBar.classList.add('decision-bar-hidden');
+                    actionBar.classList.remove('decision-bar-active');
+                }
+            };
+
+            selectAll.addEventListener('change', (e) => {
+                checkboxes.forEach(cb => cb.checked = e.target.checked);
+                updateActionBar();
+            });
+
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    updateActionBar();
+                    // Sync select all state
+                    const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+                    selectAll.checked = allChecked;
+                    selectAll.indeterminate = !allChecked && Array.from(checkboxes).some(cb => cb.checked);
+                });
+            });
+
+            // Demo action handlers
+            btnApprove.addEventListener('click', () => {
+                alert('Success: Admission recommendations submitted to the Senate for final approval.');
+                checkboxes.forEach(cb => cb.checked = false);
+                selectAll.checked = false;
+                updateActionBar();
+            });
+
+            btnDecline.addEventListener('click', () => {
+                if(confirm('Are you sure you want to decline the selected candidates? This action is recorded in the institutional audit log.')) {
+                    checkboxes.forEach(cb => cb.checked = false);
+                    selectAll.checked = false;
+                    updateActionBar();
+                }
+            });
+        });
+    </script>
+    <script src="../demo_coordinator.js"></script>
+</body></html>

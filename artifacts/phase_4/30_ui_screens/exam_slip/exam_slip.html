@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Entrance Examination Slip - Remington College</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#92d6a4",
+                        "error": "#ffb4ab",
+                        "accent-dark": "#5C252C",
+                        "on-tertiary-container": "#7ec191",
+                        "on-surface-variant": "#d8c1c2",
+                        "on-primary-fixed": "#3c0610",
+                        "surface-tint": "#ffb2b8",
+                        "tertiary": "#92d6a4",
+                        "on-primary": "#581b24",
+                        "surface-container-high": "#222a3d",
+                        "accent-light": "#8B3A42",
+                        "on-primary-container": "#f499a0",
+                        "on-secondary": "#233144",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "inverse-on-surface": "#283044",
+                        "surface-container-highest": "#2d3449",
+                        "primary-fixed": "#ffdadb",
+                        "primary-fixed-dim": "#ffb2b8",
+                        "surface-container-lowest": "#060e20",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-fixed": "#00210e",
+                        "text-secondary": "#94a3b8",
+                        "outline": "#a18c8c",
+                        "background": "#0b1326",
+                        "tertiary-container": "#04502a",
+                        "surface-variant": "#2d3449",
+                        "text-primary": "#ffffff",
+                        "inverse-surface": "#dae2fd",
+                        "surface-elevated": "#1e293b",
+                        "on-tertiary": "#00391c",
+                        "primary": "#ffb2b8",
+                        "on-primary-fixed-variant": "#753139",
+                        "tertiary-fixed": "#adf2be",
+                        "primary-container": "#722f37",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#d5e3fd",
+                        "outline-variant": "#534343",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "secondary": "#b9c7e0",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#abb9d2",
+                        "on-primary-fixed-variant": "#753139",
+                        "inverse-primary": "#92484f",
+                        "surface": "#0b1326",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "on-background": "#dae2fd",
+                        "surface-dim": "#0b1326",
+                        "surface-container-low": "#131b2e",
+                        "surface-container": "#171f33",
+                        "on-surface": "#dae2fd",
+                        "secondary-container": "#3c4a5e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-collapsed": "80px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "32px",
+                        "sidebar-width": "280px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "16px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Outfit"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @media print {
+            body { background: white !important; }
+            .no-print { display: none !important; }
+            .print-area {
+                width: 210mm;
+                height: 297mm;
+                padding: 20mm;
+                margin: 0;
+                box-shadow: none !important;
+                background: white !important;
+                color: black !important;
+            }
+            .dark { color-scheme: light; }
+            .dark .print-area { background: white !important; color: #000 !important; }
+            .dark .text-on-surface-variant { color: #444 !important; }
+            .dark .border-surface-variant { border-color: #ddd !important; }
+            .dark .bg-primary-container { background: #f3f4f6 !important; }
+            .dark .text-primary { color: #722F37 !important; }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .a4-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 2rem auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 8rem;
+            opacity: 0.03;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest font-body-md text-on-surface transition-colors duration-300">
+<!-- Top Action Bar (Non-Printable) -->
+<div class="no-print fixed top-0 left-0 right-0 z-[100] h-16 bg-surface-elevated border-b border-outline-variant flex items-center justify-between px-margin-desktop">
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-primary">description</span>
+<h1 class="font-headline-sm text-headline-sm text-text-primary">Print Preview: Examination Slip</h1>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="flex items-center gap-2 px-6 py-2 bg-primary-container text-on-primary-container rounded-lg font-label-md hover:brightness-110 transition-all" onclick="window.print()">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                PRINT SLIP
+            </button>
+</div>
+</div>
+<!-- Main Scrollable Canvas -->
+<main class="pt-24 pb-12 flex justify-center overflow-x-auto">
+<!-- A4 Document Page -->
+<div class="a4-container print-area p-[25mm] relative overflow-hidden dark:text-gray-900">
+<div class="watermark font-display-lg select-none">REMINGTON COLLEGE</div>
+<div class="relative z-10 flex flex-col h-full">
+<!-- Header -->
+<header class="flex justify-between items-start border-b-2 border-primary-container pb-stack-lg mb-stack-lg">
+<div class="flex items-center gap-stack-md">
+<div class="w-16 h-16 bg-primary-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container text-[40px]" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight leading-none">REMINGTON COLLEGE</h2>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">OFFICE OF ADMISSIONS &amp; RECORDS</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Entrance Examination Slip - 2026/2027 Academic Session</p>
+</div>
+</div>
+<div class="text-right">
+<div class="inline-block p-2 border border-surface-variant rounded">
+<div class="bg-gray-100 p-1">
+<img alt="Verification QR" class="w-16 h-16 mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVBxhuDsXrr2fZMeoD2Y-e4kGgS1JUsDozDwyDPs__wvjHk4uTh_I5fcekv0NyEARktu80R3k-y-yWmL019p8Njb-7He22gJ8-ji7Eo291XewhN67rc0iBRfNI2BVdvsuI-YLCnciaELRHdYGMKlJ88jjDEfunNua_kRB2PqwHKwIjHczqWfjTvaVtCBFNzPbomXPYNg10-_KUq92Xhyb2pJGyBsjcBpNS1kEcV40LJ9md8fLU4lesPFCFQeF741_jXyOzZjMxgNo"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Section 1: Candidate Information -->
+<section class="mb-stack-lg">
+<div class="flex justify-between">
+<div class="flex-grow pr-gutter">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-stack-md border-b border-outline-variant pb-1">Candidate Information</h3>
+<div class="grid grid-cols-2 gap-y-stack-md gap-x-stack-lg">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">FULL NAME</p>
+<p class="font-headline-sm text-headline-sm text-gray-900 font-bold">Alicia Mendoza</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">CANDIDATE ID</p>
+<p class="font-headline-sm text-headline-sm text-gray-900 font-bold">RC-2026-1185</p>
+</div>
+<div class="col-span-2">
+<p class="font-label-md text-label-md text-on-surface-variant">PROGRAMME CHOICE</p>
+<p class="font-headline-sm text-headline-sm text-gray-900 font-medium">Nursing Science</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">APPLICATION STATUS</p>
+<span class="inline-flex items-center text-label-md font-bold text-primary">VERIFIED</span>
+</div>
+</div>
+</div>
+<!-- Photo Placeholder -->
+<div class="flex-shrink-0">
+<div class="w-[140px] h-[160px] border-2 border-dashed border-outline-variant flex flex-col items-center justify-center bg-surface-container-low text-center p-4">
+<img class="w-full h-full object-cover" data-alt="A professional passport-style studio portrait of a focused young woman with dark hair pulled back, wearing a clean white medical uniform, against a neutral light grey background. The lighting is bright and even, typical of institutional ID photography, reflecting a serious and academic atmosphere suitable for a nursing candidate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_sLwXsyf_FQ9rTc8EF01i1RZPkwhqB2AeuCgxXbNbXMF3iOzMDdSjExz6SDEPIWOCZIya2jeU5EP3ioCq1ZljLXAx0QcqNa-BenswAjioeECbiZ4G5xXonuOyz1X7xnhF17-_GlLqVwzX-MyW3eCrXOlwoYmdWb0iYJjYPz0egqO_QP2M9CGkadGsgebxtVH9ZSAebT-uJgKwkZuflny-R4yulC39vN65jGZk0n1HSUL4Qd3QPiobTOM2fl2DyoQTaWsC7rCF8aw"/>
+</div>
+<p class="text-[10px] text-center mt-2 text-on-surface-variant uppercase font-bold">Passport Photo</p>
+</div>
+</div>
+</section>
+<!-- Section 2: Schedule Details -->
+<section class="mb-stack-lg bg-surface-container-low p-stack-md rounded-lg border border-surface-variant">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-stack-md border-b border-outline-variant pb-1">Examination Schedule</h3>
+<div class="grid grid-cols-3 gap-stack-lg">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<p class="font-label-md text-label-md text-on-surface-variant">VENUE</p>
+</div>
+<p class="font-body-md text-body-md text-gray-900 font-bold">CBT Center A, Main Campus</p>
+<p class="text-xs text-on-surface-variant">Remington Medical Complex</p>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_today</span>
+<p class="font-label-md text-label-md text-on-surface-variant">DATE</p>
+</div>
+<p class="font-body-md text-body-md text-gray-900 font-bold">July 15th, 2026</p>
+<p class="text-xs text-on-surface-variant">Wednesday</p>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[18px]">schedule</span>
+<p class="font-label-md text-label-md text-on-surface-variant">TIME</p>
+</div>
+<p class="font-body-md text-body-md text-gray-900 font-bold uppercase tracking-tight">9:00 AM Prompt</p>
+<p class="text-xs text-on-surface-variant">Late entry prohibited</p>
+</div>
+</div>
+</section>
+<!-- Section 3: Instructions -->
+<section class="mb-stack-lg flex-grow">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-stack-md border-b border-outline-variant pb-1">Candidate Instructions</h3>
+<ul class="space-y-stack-sm text-body-sm text-gray-800 ml-4 list-disc marker:text-primary">
+<li class="pl-2">You MUST present a physical printed copy of this slip at the entrance for verification.</li>
+<li class="pl-2">No calculators, mobile phones, smartwatches, or any electronic devices are permitted inside the hall.</li>
+<li class="pl-2">Candidates are advised to arrive at least 30 minutes before the scheduled time for biometric screening.</li>
+<li class="pl-2">Impersonation or any form of examination malpractice will lead to immediate disqualification.</li>
+<li class="pl-2">Use of writing materials: Only transparent pens are allowed if required. Scratch sheets will be provided.</li>
+</ul>
+</section>
+<!-- Section 4: Verification -->
+<footer class="mt-auto pt-stack-lg border-t-2 border-primary-container">
+<div class="flex justify-between items-end">
+<div class="w-64">
+<div class="h-12 border-b border-gray-400"></div>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2 text-center uppercase">Candidate's Signature</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-32 h-32 relative opacity-80">
+<span class="absolute inset-0 flex items-center justify-center text-primary/20 text-6xl material-symbols-outlined" style="font-variation-settings: 'wght' 200;">verified_user</span>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<p class="text-[8px] font-bold text-gray-400 tracking-tighter leading-none mb-1">OFFICIAL SEAL</p>
+<span class="material-symbols-outlined text-primary text-3xl">policy</span>
+</div>
+</div>
+</div>
+<div class="w-64">
+<div class="h-12 border-b border-gray-400 flex items-end justify-center pb-1">
+<span class="italic font-serif text-gray-400 text-sm opacity-50 select-none">Authorized Signatory</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2 text-center uppercase">Invigilator's Signature</p>
+</div>
+</div>
+<div class="mt-stack-lg pt-4 border-t border-surface-variant flex justify-between items-center text-[10px] text-on-surface-variant uppercase tracking-widest font-medium">
+<p>© 2026 Remington College - Medical Admissions Portal</p>
+<p>Ref ID: ADM-DOC-44910-X</p>
+</div>
+</footer>
+</div>
+</div>
+</main>
+<!-- Floating Help Button (Non-Printable) -->
+<div class="fixed bottom-8 right-8 no-print flex flex-col gap-2">
+<div class="bg-surface-elevated p-4 rounded-xl shadow-lg border border-outline-variant max-w-xs text-body-sm mb-2 transform transition-all hover:scale-105">
+<p class="font-bold text-primary mb-1">Pro Tip:</p>
+<p class="text-on-surface-variant">For best results, ensure "Background Graphics" is checked in your browser's print settings.</p>
+</div>
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-all" title="Help Center">
+<span class="material-symbols-outlined">support_agent</span>
+</button>
+</div>
+<script>
+        // Micro-interaction for the print button
+        document.querySelector('button[onclick="window.print()"]').addEventListener('mousedown', function() {
+            this.style.transform = 'scale(0.95)';
+        });
+        document.querySelector('button[onclick="window.print()"]').addEventListener('mouseup', function() {
+            this.style.transform = 'scale(1)';
+        });
+
+        // Auto-focus on preview when page loads
+        window.onload = () => {
+            console.log("Remington College Exam Slip Preview Generated.");
+        }
+    </script>
+</body></html>

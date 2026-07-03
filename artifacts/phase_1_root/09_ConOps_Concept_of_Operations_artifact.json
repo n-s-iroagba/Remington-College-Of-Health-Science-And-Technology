@@ -1,0 +1,187 @@
+{
+  "artifact_id": 9,
+  "artifact_title": "ConOps (Concept of Operations)",
+  "srs_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "Remington Admissions Portal, Version 1.0",
+    "1_2_document_overview": "This document defines the operational concepts and scenarios for the Remington College Admissions Portal.",
+    "1_3_system_overview": "A secure web-based admissions platform enabling prospective students to register, pay fees, and manage applications, while providing administrators with RBAC-controlled verification, scoring, and decision workflows."
+  },
+  "2_referenced_documents": [
+    "SEMP-001",
+    "ISMS-001"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, admissions are handled manually with paper and physical payments.",
+    "3_2_operational_policies_and_constraints": "Paper documentation and legacy spreadsheet policies.",
+    "3_3_description_of_current_system_or_situation": "As-is system is entirely manual and spreadsheet-based.",
+    "3_4_modes_of_operation_for_current_system": "Manual processing during admission window.",
+    "3_5_operational_environment": "Admissions office and bank queues.",
+    "3_6_support_environment": "In-person queries and phone calls.",
+    "3_7_deficiencies_and_limitations": "Lack of audit trails, vulnerable to internal and external fraud, payment status verification delays."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Directly links to the need for a secure, digitized admissions pipeline.",
+    "4_2_description_of_desired_changes": "Implementation of Paystack integration, Cloudinary certificate uploads, RBAC dashboards, and maker-checker scoring.",
+    "4_3_priorities_among_changes": "Essential: payment, uploads, security validation; Desirable: advanced dashboard analytics.",
+    "4_4_changes_considered_but_not_included": "Self-hosted SMS gateway was rejected due to cost constraints.",
+    "4_5_assumptions_and_constraints": "Relies on Paystack and Cloudinary external uptime."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Digitize, automate, and secure the application process.",
+    "5_2_operational_policies_and_constraints": "Enforces strict RBAC and NDPR compliance.",
+    "5_3_description_of_the_proposed_system": "Client-server architecture with Next.js frontend and Express backend.",
+    "5_4_operational_environment": "Web browsers on mobile and desktop platforms.",
+    "5_5_support_environment": "ICT Officer administration panels and email ticket system.",
+    "5_6_modes_of_operation": "Active Application Window, Assessment Phase, Admissions Review Phase, and Archival Phase.",
+    "5_7_operational_features": "Secure fee payments, cloud certificate uploads, Stepper wizard, and automated exam notification."
+  },
+  "operational_scenarios": [
+    {
+      "scenario_header": {
+        "id": "OS-001",
+        "name": "Applicant Admissions Application",
+        "type": "Normal"
+      },
+      "user_profile": {
+        "user_class": "Applicant",
+        "primary_motivation": "Successfully complete and submit the application including payment and document uploads."
+      },
+      "context_environment": {
+        "physical_location": "Home / Cybercafe",
+        "hardware_device": "Android Smartphone",
+        "network_conditions": "3G/4G cellular network",
+        "social_environment": "Distracting, high cognitive focus required"
+      },
+      "preconditions_trigger": {
+        "preconditions": "Application window is active and applicant is registered.",
+        "trigger": "Applicant initiates the application process."
+      },
+      "initial_state": {
+        "emotional_state": "anxious",
+        "cognitive_load": "High due to fear of payment failure or document upload rejection.",
+        "description": "Applicant is anxious about paying the application fee and completing the upload fields correctly."
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "User",
+          "action": "Selects pay fee and starts the transaction",
+          "system_response": "Displays Paystack inline payment form",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 2,
+          "actor": "User",
+          "action": "Enters card details and authorizes payment",
+          "system_response": "Receives payment confirmation from Paystack webhook and advances applicant to the bio-data step",
+          "emotion_at_step": "relieved"
+        },
+        {
+          "step_number": 3,
+          "actor": "User",
+          "action": "Enters biodata and uploads certificate images",
+          "system_response": "Proxies upload to Cloudinary and displays secure thumbnails",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 4,
+          "actor": "User",
+          "action": "Submits final application form",
+          "system_response": "Saves application, generates exam center/venue, and sends notification email",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "user_error",
+          "trigger_description": "Applicant uploads a certificate in an invalid format.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "System",
+              "action": "Validates file type server-side, rejects file, and displays clear error message indicating allowed formats (PDF, JPG, PNG)",
+              "system_response": "Shows error validation boundary",
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "User",
+              "action": "Uploads certificate in a valid PNG format",
+              "system_response": "Upload succeeds, displays secure thumbnail",
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "Rejoins at Step 4",
+          "emotion_impact": "frustrated -> reassured by clear error feedback"
+        }
+      ],
+      "post_conditions": {
+        "system_state": "Application marked as SUBMITTED and associated with transaction ledger.",
+        "data_state": "Certificate URLs stored securely; transaction receipt entry created."
+      },
+      "target_state": {
+        "emotional_state": "satisfied",
+        "validation_metric": {
+          "metric_type": "SUS",
+          "target_score": 85,
+          "rationale": "High satisfaction target to ensure applicants can self-service without administrative intervention."
+        }
+      }
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Transition from paper filing to digital database querying.",
+    "7_2_organizational_impacts": "Requires ICT Officers to handle basic support and Admissions Officers to use dashboard views.",
+    "7_3_impacts_during_development": "Significant effort required for external integration testing."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Immediate transparency, zero internal score tampering, automated audits.",
+    "8_2_summary_of_disadvantages_and_limitations": "Complete reliance on third-party gateways (Paystack/Cloudinary) for payment and uploads.",
+    "8_3_alternatives_and_trade_offs_considered": "Compared Stripe/AWS S3, but selected regional standard Paystack and Cloudinary due to local compliance and zero-infrastructure requirements."
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Understand user drop-off points to increase retention",
+        "metric_to_track": "Checkout failure rate and transaction drops"
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 1000000,
+      "peak_traffic_hours_description": "Lunch hour between 12:00 PM and 1:00 PM",
+      "peak_traffic_percentage_of_daily": 0.4,
+      "average_session_duration_minutes": 10,
+      "average_requests_per_user_per_minute": 3
+    }
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      {
+        "acronym": "ConOps",
+        "definition": "Concept of Operations"
+      }
+    ],
+    "9_2_glossary": [
+      {
+        "term": "Applicant",
+        "definition": "A prospective student applying for admissions"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "CONOPS-001",
+      "parent_id": "SEMP-001",
+      "title": "Admissions Stepper Pipeline",
+      "description": "The system must guide applicants sequentially through: fee payment, biodata entry, SSC entry, programme qualification, and final submission.",
+      "rationale": "Prevents incomplete data capture and guarantees payment before any data is entered.",
+      "validation": {
+        "test_case": "Attempt to access biodata entry without valid fee payment status.",
+        "expected_result": "System redirects applicant to fee payment page with an error."
+      }
+    }
+  ]
+}

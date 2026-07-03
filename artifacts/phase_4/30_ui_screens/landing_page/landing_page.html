@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remington College | Admissions Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#222a3d",
+                    "on-surface-variant": "#d8c1c2",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "surface-variant": "#2d3449",
+                    "accent-dark": "#5C252C",
+                    "surface-elevated": "#1e293b",
+                    "surface-container-low": "#131b2e",
+                    "outline": "#a18c8c",
+                    "on-surface": "#dae2fd",
+                    "error": "#ffb4ab",
+                    "secondary-container": "#3c4a5e",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-container": "#04502a",
+                    "secondary": "#b9c7e0",
+                    "on-tertiary-container": "#7ec191",
+                    "primary": "#ffb2b8",
+                    "error-container": "#93000a",
+                    "surface-container-lowest": "#060e20",
+                    "background": "#0b1326",
+                    "inverse-primary": "#92484f",
+                    "tertiary": "#92d6a4",
+                    "surface-container-highest": "#2d3449",
+                    "text-primary": "#ffffff",
+                    "secondary-fixed": "#d5e3fd",
+                    "on-primary-container": "#f499a0",
+                    "on-background": "#dae2fd",
+                    "on-tertiary": "#00391c",
+                    "text-secondary": "#94a3b8",
+                    "surface-container": "#171f33",
+                    "surface": "#0b1326",
+                    "inverse-on-surface": "#283044",
+                    "tertiary-fixed-dim": "#92d6a4",
+                    "outline-variant": "#534343",
+                    "on-primary-fixed-variant": "#753139",
+                    "on-tertiary-fixed-variant": "#07522c",
+                    "on-primary": "#581b24",
+                    "tertiary-fixed": "#adf2be",
+                    "surface-dim": "#0b1326",
+                    "on-tertiary-fixed": "#00210e",
+                    "accent-light": "#8B3A42",
+                    "surface-tint": "#ffb2b8",
+                    "on-secondary": "#233144",
+                    "primary-fixed-dim": "#ffb2b8",
+                    "on-secondary-container": "#abb9d2",
+                    "primary-fixed": "#ffdadb",
+                    "surface-bright": "#31394d",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "primary-container": "#722f37",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "on-primary-fixed": "#3c0610",
+                    "inverse-surface": "#dae2fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "container-max": "1440px",
+                    "stack-lg": "32px",
+                    "sidebar-collapsed": "80px",
+                    "gutter": "24px",
+                    "sidebar-width": "280px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Outfit"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Outfit"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Outfit"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Outfit"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Outfit"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(114, 47, 55, 0.15), transparent),
+                        radial-gradient(circle at bottom left, rgba(114, 47, 55, 0.05), transparent);
+        }
+        .glass-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: #722f37;
+            transform: translateY(-4px);
+        }
+        .chiseled-btn {
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-background border-b border-surface-variant">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">
+                Remington College
+            </div>
+<nav class="hidden md:flex gap-stack-lg items-center">
+<a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1 transition-all cursor-pointer" href="#">Admissions</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#">Academics</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#">Research</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#">Campus Life</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#">About</a>
+</nav>
+<button class="bg-primary-container text-white px-6 py-2 rounded-lg font-label-md text-label-md chiseled-btn hover:opacity-90 transition-all cursor-pointer">
+                Apply Now
+            </button>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex items-center justify-center hero-gradient overflow-hidden">
+
+<div class="relative z-10 max-w-container-max mx-auto px-margin-desktop text-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-on-primary-container mb-8">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">2024 Enrollment Open</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-white mb-6 leading-tight max-w-4xl mx-auto">
+                    Remington College of <span class="text-primary">Health Science</span> and Technology Admissions Portal
+                </h1>
+<p class="font-body-lg text-body-lg text-text-secondary max-w-2xl mx-auto mb-10">
+                    Your journey toward medical excellence begins here. Access our streamlined administrative portal to manage applications, track credentials, and connect with faculty.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary-container text-white px-8 py-4 rounded-xl font-headline-sm text-headline-sm chiseled-btn hover:scale-105 active:scale-95 transition-all">
+                        Start Application
+                    </button>
+<button class="border border-surface-variant hover:bg-surface-elevated text-white px-8 py-4 rounded-xl font-headline-sm text-headline-sm transition-all flex items-center justify-center gap-2">
+                        View Programs <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Feature Overview -->
+<section class="py-stack-lg bg-background">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="mb-16">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Admissions Path</h2>
+<div class="w-20 h-1 bg-primary-container"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Major Program Card -->
+<div class="md:col-span-8 glass-card p-8 rounded-xl flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="bg-primary-container/20 text-primary px-3 py-1 rounded text-label-md font-bold">Priority Status</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Academic Programs</h3>
+<p class="font-body-md text-body-md text-text-secondary mb-6">Explore our diverse range of health science degrees, from Nursing Excellence to Advanced Radiography. Each program is curated for high-efficiency clinical training.</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-lg border border-surface-variant">
+<div class="text-primary font-bold mb-1">BSN</div>
+<div class="text-body-sm text-on-surface-variant">Bachelor of Nursing</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-surface-variant">
+<div class="text-primary font-bold mb-1">DPT</div>
+<div class="text-body-sm text-on-surface-variant">Physical Therapy</div>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<a class="text-primary font-bold inline-flex items-center gap-2 group-hover:gap-4 transition-all" href="#">
+                                Download Prospectus <span class="material-symbols-outlined">download</span>
+</a>
+</div>
+</div>
+<!-- Steps Card -->
+<div class="md:col-span-4 glass-card p-8 rounded-xl flex flex-col">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">assignment_turned_in</span>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Steps to Apply</h3>
+<ul class="space-y-6 flex-grow">
+<li class="flex gap-4">
+<span class="flex-shrink-0 w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center font-bold text-sm">1</span>
+<div>
+<p class="text-white font-bold">Profile Creation</p>
+<p class="text-body-sm text-on-surface-variant">Setup your portal credentials.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="flex-shrink-0 w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center font-bold text-sm">2</span>
+<div>
+<p class="text-white font-bold">Document Upload</p>
+<p class="text-body-sm text-on-surface-variant">Transcripts and Certifications.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="flex-shrink-0 w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center font-bold text-sm">3</span>
+<div>
+<p class="text-white font-bold">Faculty Interview</p>
+<p class="text-body-sm text-on-surface-variant">Virtual department assessment.</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Requirements Card -->
+<div class="md:col-span-4 glass-card p-8 rounded-xl">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">fact_check</span>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Requirements</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Ensure your eligibility before starting the transactional phase.</p>
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-body-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span>3.0 Minimum GPA</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span>MCAT / GRE Scores</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span>Letters of Recommendation</span>
+</div>
+</div>
+</div>
+<!-- Campus Visual Card -->
+<div class="md:col-span-8 glass-card rounded-xl overflow-hidden relative min-h-[300px]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-110" data-alt="A cinematic, high-angle photograph of a modern medical college campus at dusk. The architecture features sleek glass facades and warm interior lighting. Deep blue twilight sky contrasts with the warm mahogany and brick tones of the heritage buildings. Professional, wide-angle lens, sharp focus, architectural photography style for an elite institution." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdrhaMVUW_d8VsEROw_S-VCnHdO9x_gRySKywmlHeXkuctD4UIlRV-605vm6q3fwqKGR-VirPiDiOFM-lZw51RtqWuyv-moW9P1vIPyYMobBv1v_F214S6yQRhsf3umh2gZd2cfTQE6qye7oWnYtVpgDlGtseNB1n2-SGVJ2p1wcUx8Qrfo_QafLwf7U1HqMWxt5Ej93wceiox27mjBG4mgTObIdOZes5rNSUn-2kJWgpJaNiGw2UEdDCb-MgnXLa407V9uLk3Tgw')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-80"></div>
+<div class="absolute bottom-8 left-8">
+<h4 class="font-headline-md text-headline-md text-white">Campus Environment</h4>
+<p class="text-body-md text-on-surface-variant">State-of-the-art simulation labs and research facilities.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Portal Status Section -->
+<section class="py-stack-lg bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="bg-surface-elevated border border-surface-variant rounded-2xl p-margin-mobile md:p-stack-lg flex flex-col md:flex-row items-center gap-12">
+<div class="w-full md:w-1/3">
+<div class="relative w-full aspect-square bg-background rounded-xl border border-surface-variant overflow-hidden flex items-center justify-center">
+
+<div class="absolute inset-0 border-[20px] border-primary-container/20 rounded-full m-8"></div>
+</div>
+</div>
+<div class="w-full md:w-2/3">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Admissions Dashboard Live</h2>
+<p class="font-body-md text-body-md text-text-secondary mb-8">
+                            Once your application is submitted, you will gain access to our real-time tracking system. Our automated credential engine processes your data with clinical precision, ensuring you are never left wondering about your status.
+                        </p>
+<div class="flex flex-wrap gap-stack-md">
+<div class="flex items-center gap-3 bg-background px-4 py-2 rounded-lg border border-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Average Response: 48h</span>
+</div>
+<div class="flex items-center gap-3 bg-background px-4 py-2 rounded-lg border border-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface">Secure SSL Portal</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-container/10"></div>
+<div class="max-w-container-max mx-auto px-margin-desktop text-center relative z-10">
+<h2 class="font-headline-lg text-headline-lg text-white mb-6">Ready to Lead in Health Science?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto">
+                    Join an institution committed to surgical precision, administrative excellence, and human compassion.
+                </p>
+<button class="bg-primary-container text-white px-12 py-5 rounded-full font-headline-md text-headline-md chiseled-btn hover:shadow-2xl transition-all">
+                    Initialize Enrollment Portal
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-surface-variant">
+<div class="flex flex-col md:flex-row justify-between items-center py-stack-lg px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-6 md:mb-0">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface mb-2">Remington College</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Remington College. All rights reserved. Built for Medical Excellence.</div>
+</div>
+<div class="flex flex-wrap justify-center gap-stack-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#">Accessibility</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('bg-background/95', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                header.classList.remove('bg-background/95', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // Micro-interaction: Card hover glow
+        const cards = document.querySelectorAll('.glass-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+    <script src="../demo_coordinator.js"></script>
+</body></html>

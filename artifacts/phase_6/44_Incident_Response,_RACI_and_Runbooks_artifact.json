@@ -1,0 +1,41 @@
+{
+  "artifact_id": 44,
+  "artifact_title": "Incident Response, RACI and Runbooks",
+  "standard": "ISO 27001",
+  "document_version": "1.0",
+  "1_scope": {
+    "1_1_identification": "DOC-44, Title: Incident Response, RACI and Runbooks, Version 1.0",
+    "1_2_document_overview": "This document formally defines the incident response protocols, RACI matrices, and operational runbooks for the Remington College Admissions Portal.",
+    "1_3_system_overview": "The Remington College admissions portal handles critical workflows including Paystack payments, Cloudinary document uploads, and Maker-Checker score approvals."
+  },
+  "2_referenced_documents": [
+    "Upstream Seeding Spec (Doc 43)",
+    "Upstream Security Design (Doc 13)"
+  ],
+  "3_incident_response_protocol": {
+    "3_1_severity_levels": {
+      "SEV1": "Critical service outage (e.g., Paystack integration failure, database down).",
+      "SEV2": "Degraded performance or localized failure (e.g., Email service unreachable).",
+      "SEV3": "Minor bug or cosmetic issue."
+    },
+    "3_2_escalation_path": "ICT Officer -> System Admin -> Head of ICT -> School Board Chairman (if data breach)."
+  },
+  "4_raci_matrix": {
+    "4_1_payment_failures": {
+      "Responsible": "System Admin",
+      "Accountable": "Head of ICT",
+      "Consulted": "ICT Officer",
+      "Informed": "School Board Chairman"
+    },
+    "4_2_data_breach": {
+      "Responsible": "System Admin",
+      "Accountable": "Head of ICT",
+      "Consulted": "Legal Counsel",
+      "Informed": "School Board Chairman"
+    }
+  },
+  "5_runbooks": {
+    "5_1_paystack_webhook_failure": "1. Check webhook logs in the admin dashboard. 2. Verify Paystack IP whitelist. 3. Re-sync pending transactions via the 'Re-sync' button in the ICT Officer portal.",
+    "5_2_cloudinary_upload_failure": "1. Check Cloudinary signature validity. 2. Verify environment variables. 3. Retry upload via background job."
+  }
+}

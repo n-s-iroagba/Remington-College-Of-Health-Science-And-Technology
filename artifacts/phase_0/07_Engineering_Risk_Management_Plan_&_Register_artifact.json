@@ -1,0 +1,220 @@
+{
+  "artifact_id": 7,
+  "artifact_title": "Engineering Risk Management Plan & Register",
+  "standard": "ISO 15288 §6.3.4 | ISO 31000",
+  "document_version": "1.0",
+  "project": "Remington Admissions Portal",
+  "organization": "Remington College of Health Science and Technology",
+  "release_date": "2026-09-01",
+  "1_scope": {
+    "1_1_identification": "Engineering Risk Management Plan & Register v1.0 — Remington Admissions Portal | Remington College of Health Science and Technology | Release Date: 2026-09-01. This plan governs risk identification, scoring, and mitigation.",
+    "1_2_document_overview": "This document defines the process to identify, analyze, prioritize, treat, and monitor engineering and operational risks for the Remington Admissions Portal. It establishes the 5x5 scoring matrix, escalation thresholds, and owner assignments. Audience: School Board Chairman, Head of ICT (SE Lead), System Admin, and Head of Admissions.",
+    "1_3_system_overview": "The Remington Admissions Portal handles sensitive student data and financial transactions. Due to the high potential for financial fraud and score manipulation, this plan implements strict risk controls, mapping specific mitigations to each risk category."
+  },
+  "2_referenced_documents": [
+    "ISO 31000:2018 — Risk Management Guidelines",
+    "ISO 15288 §6.3.4 — Risk Management Process",
+    "Upstream SEMP (Doc 01)",
+    "Upstream ISMS (Doc 02)",
+    "Upstream ConOps (Doc 09)"
+  ],
+  "3_current_system_or_situation": {
+    "3_1_background_mission_and_objectives": "Currently, Remington College manages engineering risks informally. There is no risk register, no probability/impact matrix, and mitigations are only developed after issues occur.",
+    "3_2_operational_policies_and_constraints": "Constraints: Budget envelope of ₦6,000,000 NGN. Mandatory compliance with NDPR data privacy laws. Execution must complete before the next admissions intake window.",
+    "3_3_description_of_current_system_or_situation": "The current state is reactive. Past software failures were addressed by developer patches without structured post-mortems or preventive registers.",
+    "3_4_modes_of_operation_for_current_system": "Risk tracking is absent during development, and only operational issues are verbally reported to management.",
+    "3_5_operational_environment": "No central dashboard or repository is configured to log and track project risks.",
+    "3_6_support_environment": "There is no designated Risk Manager or formal risk review schedule.",
+    "3_7_deficiencies_and_limitations": "Lack of risk scoring, missing ownership, no mitigation plan traceability, and no escalation path for high-impact threats."
+  },
+  "4_justification_for_and_nature_of_changes": {
+    "4_1_justification_for_change": "Unmitigated security and fraud risks can lead to financial loss, legal penalties under NDPR, and severe reputational damage. A formal Risk Management Plan is required to satisfy ISO 15288 §6.3.4.",
+    "4_2_description_of_desired_changes": "Create a 5x5 risk matrix (Probability × Impact = Risk Score). Define escalation rules for scores >= 12. Establish the Risk Register. Assign owners for all identified risks.",
+    "4_3_priorities_among_changes": "Essential: Risk matrix setup, risk register creation, owner assignments, and security risk mitigations. Desirable: automated vulnerability scanning alerts. Optional: formal third-party risk audit.",
+    "4_4_changes_considered_but_not_included": "Quantitative Monte Carlo simulation was considered but rejected because historical project data is not available. Standardizing on third-party risk management software was rejected due to cost.",
+    "4_5_assumptions_and_constraints": "Risk Appetite: Low tolerance for security, data privacy, and financial fraud risks. Medium tolerance for schedule/UX risks. All risks with a score of 12 or higher require immediate escalation to the CCB."
+  },
+  "5_concept_for_a_new_or_modified_system": {
+    "5_1_background_mission_and_objectives": "Mission: Proactively identify and control all risks to ensure the portal is delivered on time, within the ₦6,000,000 NGN budget, and with zero security vulnerabilities.",
+    "5_2_operational_policies_and_constraints": "All new risks must be added to the register within 24 hours. High-priority mitigations must be reviewed during weekly team syncs. Escalation triggers must activate immediately.",
+    "5_3_description_of_the_proposed_system": "5x5 Risk Matrix: Probability (1-5) and Impact (1-5). Risk categories: Security, Financial, Academic, Operational, and Resources. Treatment options: Avoid, Mitigate, Transfer, or Accept.",
+    "5_4_operational_environment": "The Risk Register is maintained in the project repository. Risk reviews occur monthly. Escalation alerts are sent directly to the CCB.",
+    "5_5_support_environment": "The Head of ICT is designated as the Risk Lead. Weekly risk status summaries are presented to the School Board Chairman.",
+    "5_6_modes_of_operation": "Identification: continuous during design and coding. Analysis: monthly review. Treatment: ongoing execution. Escalation: immediate when triggers breach thresholds.",
+    "5_7_operational_features": "Key features: 5x5 matrix scoring, owner allocation, clear mitigation pathways, CCB escalation triggers, and automated dependency vulnerability reports."
+  },
+  "6_operational_scenarios": [
+    {
+      "6_x_scenario_id": "OS-001",
+      "6_x_scenario_name": "Risk Identification — Third-Party Dependency Vulnerability Discovered",
+      "6_x_1_scenarios_scenario_details": "A critical CVE vulnerability is discovered in an npm package used by the portal. The risk must be logged, scored, escalated, and resolved.",
+      "6_x_2_interactions": "Dependabot scanner alerts developer → Developer logs risk (P:4, I:4, Score:16) → Owner notified → Treatment applied (patch package) → CI verifies and scanner clears vulnerability → Risk closed.",
+      "6_x_3_capabilities": "Dependency scanning must run on every commit. Any risk score >= 12 must trigger a notification to the Head of ICT.",
+      "current_emotion": {
+        "emotional_state": "anxious",
+        "description": "Developer discovering a critical vulnerability on a release candidate branch."
+      },
+      "target_emotion": {
+        "emotional_state": "confident",
+        "validation_metric": {
+          "metric_type": "POST_TASK_EASE",
+          "target_score": 5,
+          "rationale": "A clear, structured mitigation workflow guides the developer to a fast solution, reducing deployment anxiety."
+        }
+      },
+      "main_success_path": [
+        {
+          "step_number": 1,
+          "actor": "System",
+          "action": "Dependabot scanner detects CVE vulnerability in express package and raises alert.",
+          "system_response": "Creates notification card in the developer dashboard.",
+          "emotion_at_step": "anxious"
+        },
+        {
+          "step_number": 2,
+          "actor": "User",
+          "action": "Developer logs the risk in the register, and the system calculates a score of 16.",
+          "system_response": "Risk register updated. Alert sent to Head of ICT (owner) due to score >= 12.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 3,
+          "actor": "User",
+          "action": "Developer updates the package version and runs regression tests in the CI environment.",
+          "system_response": "Tests pass successfully and Snyk scanner confirms the vulnerability is fixed.",
+          "emotion_at_step": "focused"
+        },
+        {
+          "step_number": 4,
+          "actor": "User",
+          "action": "Head of ICT signs off and changes the risk status to CLOSED in the register.",
+          "system_response": "Risk status updated and archived in the project database.",
+          "emotion_at_step": "relieved"
+        }
+      ],
+      "alternative_paths": [
+        {
+          "fork_from": "Step 3",
+          "path_id": "Step 3a",
+          "trigger_type": "system_fault",
+          "trigger_description": "No patch version is available from the package maintainer.",
+          "recovery_steps": [
+            {
+              "step_number": 1,
+              "actor": "User",
+              "action": "Developer proposes substituting the package with a secure alternative.",
+              "system_response": "System logs substitution proposal and triggers CCB review.",
+              "emotion_at_step": "frustrated"
+            },
+            {
+              "step_number": 2,
+              "actor": "User",
+              "action": "Developer implements the alternative package and pushes code.",
+              "system_response": "Tests pass and scanner confirms zero vulnerabilities.",
+              "emotion_at_step": "reassured"
+            }
+          ],
+          "convergence": "Rejoins at Step 4",
+          "emotion_impact": "frustrated → reassured by clear substitution procedure and test verification"
+        }
+      ]
+    }
+  ],
+  "7_summary_of_impacts": {
+    "7_1_operational_impacts": "Risk reviews are mandatory at every phase gate. High-risk items block portal deployment. Mitigations are traced directly to implementation tickets.",
+    "7_2_organizational_impacts": "The Head of ICT is appointed as Risk Lead. CCB escalations require formal responses. Risk status is reported weekly to the School Board Chairman.",
+    "7_3_impacts_during_development": "Developers must log newly identified risks within 24 hours. Automated dependency scanning is integrated into the CI/CD pipeline."
+  },
+  "8_analysis_of_the_proposed_system": {
+    "8_1_summary_of_advantages": "Ensures all critical vulnerabilities, payment fraud, and score manipulation vectors are actively monitored. Aligns technical tasks with institutional security needs.",
+    "8_2_summary_of_disadvantages_and_limitations": "Scoring relies on team estimations. Small team size (2 developers) can cause resource strain during concurrent risk treatment execution.",
+    "8_3_alternatives_and_trade_offs_considered": "No risk register was rejected as it would violate NBTE compliance. Third-party audit software was rejected due to budget constraints."
+  },
+  "9_notes": {
+    "9_1_acronyms_and_abbreviations": [
+      { "acronym": "CVE", "definition": "Common Vulnerabilities and Exposures" },
+      { "acronym": "CCB", "definition": "Change Control Board" },
+      { "acronym": "NDPR", "definition": "Nigeria Data Protection Regulation" }
+    ],
+    "9_2_glossary": [
+      { "term": "Risk Matrix", "definition": "A 5x5 grid defining probability and impact levels used to calculate risk severity scores." },
+      { "term": "Risk Mitigation", "definition": "The implementation of controls or actions to reduce the probability or impact of a threat." }
+    ]
+  },
+  "business_scale_and_analytics": {
+    "analytics_objectives": [
+      {
+        "objective": "Track open High/Critical risks to measure overall security posture.",
+        "metric_to_track": "Number of open risks with score >= 12."
+      },
+      {
+        "objective": "Measure risk remediation cycle efficiency.",
+        "metric_to_track": "Average time (in days) from risk identification to closure."
+      }
+    ],
+    "scale_parameters": {
+      "target_active_users_year_1": 0,
+      "peak_traffic_hours_description": "N/A — internal engineering risk management document.",
+      "peak_traffic_percentage_of_daily": 0,
+      "average_session_duration_minutes": 0,
+      "average_requests_per_user_per_minute": 0
+    }
+  },
+  "items": [
+    {
+      "id": "RISK-001",
+      "parent_id": null,
+      "title": "Payment Fraud via Webhook Spoofing",
+      "description": "An attacker spoofs Paystack webhook payloads to bypass the application fee. Probability: 3 (Possible). Impact: 5 (Catastrophic). Score: 15 (CRITICAL). Owner: Head of ICT. Mitigation: Implement server-side signature validation using HMAC-SHA512 with the Paystack private key.",
+      "rationale": "Directly mitigates payment bypass threats, securing institutional admissions revenue.",
+      "validation": {
+        "test_case": "Send a spoofed payment webhook with an invalid HMAC signature to the server.",
+        "expected_result": "Server rejects the payload with HTTP 400. Internal payment ledger remains unchanged."
+      }
+    },
+    {
+      "id": "RISK-002",
+      "parent_id": null,
+      "title": "Admission Score Manipulation",
+      "description": "An insider unauthorizedly alters student exam scores. Probability: 2 (Unlikely). Impact: 5 (Catastrophic). Score: 10 (HIGH). Owner: Head of Admissions. Mitigation: Enforce a maker-checker workflow where one officer enters the score and a second approves it, writing to an append-only audit trail.",
+      "rationale": "Ensures academic integrity and compliance with NUC guidelines.",
+      "validation": {
+        "test_case": "Attempt to directly publish exam scores using an Admission Officer account without Head of Admissions approval.",
+        "expected_result": "Request is rejected with HTTP 403. Scores remain in pending approval state."
+      }
+    },
+    {
+      "id": "RISK-003",
+      "parent_id": null,
+      "title": "Certificate Forgery via Direct Cloudinary Upload",
+      "description": "An applicant uploads forged or malicious certificates directly to Cloudinary. Probability: 3 (Possible). Impact: 4 (Major). Score: 12 (CRITICAL). Owner: System Admin. Mitigation: Proxy all Cloudinary uploads through the backend, performing type and size checks and signing upload presets.",
+      "rationale": "Protects against direct storage injection and file upload exploitation.",
+      "validation": {
+        "test_case": "Attempt to upload a non-PDF file or make an unsigned client upload directly to Cloudinary.",
+        "expected_result": "Upload fails. Backend rejects files not matching PDF/image requirements."
+      }
+    },
+    {
+      "id": "RISK-004",
+      "parent_id": null,
+      "title": "Application Window Bypass",
+      "description": "Applicants submit applications outside the defined intake dates. Probability: 3 (Possible). Impact: 3 (Moderate). Score: 9 (MEDIUM). Owner: Head of ICT. Mitigation: Enforce window check logic server-side based on database configurations, rejecting submissions outside valid ranges.",
+      "rationale": "Ensures admissions windows are strictly enforced according to institutional calendar rules.",
+      "validation": {
+        "test_case": "Attempt to submit an application when the date is outside the start/end bounds.",
+        "expected_result": "Server rejects submission with a clear error indicating the window is closed."
+      }
+    },
+    {
+      "id": "RISK-005",
+      "parent_id": null,
+      "title": "Key Personnel Departure",
+      "description": "The departure of the lead developer or Head of ICT during a critical phase. Probability: 2 (Unlikely). Impact: 4 (Major). Score: 8 (MEDIUM). Owner: School Board Chairman. Mitigation: Enforce strict in-repo Markdown documentation, pair programming practices, and standard coding patterns to maintain a low bus factor.",
+      "rationale": "Reduces key person dependency risks for a 2-developer team.",
+      "validation": {
+        "test_case": "Verify that all 50 waterfall engineering documents are completed and committed, enabling onboarding of new developers.",
+        "expected_result": "Documentation is fully complete and structured in the repository."
+      }
+    }
+  ]
+}
